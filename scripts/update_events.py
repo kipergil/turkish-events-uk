@@ -186,7 +186,7 @@ def from_eventbrite(r):
         "lat": None if online else lat,
         "lng": None if online else lng,
         "category": eventbrite_category(r, title, summary, tags),
-        "summary": summary[:280],
+        "summary": summary[:600],
         "url": canonical_url(url),
         "source": "Eventbrite",
     }
@@ -390,7 +390,7 @@ def scrape_londrakultur():
                 "address": address.strip(),
                 "online": False,
                 "category": categorize(f"{title} {text}"),
-                "summary": (f"{text} {note}".strip())[:280],
+                "summary": (f"{text} {note}".strip())[:600],
                 "url": link.group(1),
                 "source": "Londra Kültür Kulübü",
             })

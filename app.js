@@ -503,7 +503,41 @@
     if (state.view === "list") renderList();
     else if (state.view === "calendar") renderCalendar();
     else renderMap();
+    addReadMore();
   }
+
+  // ---------- "Show more" for summaries cut off at two lines ----------
+  // Only summaries that actually overflow get the toggle; it is re-checked when the width changes.
+  let sumSeq = 0;
+  function addReadMore() {
+    document.querySelectorAll(".ev-sum").forEach((p) => {
+      if (!p.offsetParent) return; // hidden view: measure it when it is shown
+      if (!p.id) p.id = `sum-${++sumSeq}`; // unique per render (the same event can be in the list and calendar)
+      let btn = p.nextElementSibling && p.nextElementSibling.classList.contains("more-btn") ? p.nextElementSibling : null;
+      if (p.classList.contains("open")) return; // already expanded by the visitor
+      const cut = p.scrollHeight > p.clientHeight + 1;
+      if (cut && !btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "more-btn";
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-controls", p.id);
+        btn.textContent = "Show more";
+        p.after(btn);
+      } else if (!cut && btn) {
+        btn.remove();
+      }
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".more-btn"); if (!btn) return;
+    const p = btn.previousElementSibling; if (!p || !p.classList.contains("ev-sum")) return;
+    const open = p.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Show less" : "Show more";
+  });
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(addReadMore, 150); });
 
   // Filters live in the URL (?when=weekend&cat=Music&view=calendar) so a filtered page can be shared.
   function syncUrl() {

@@ -344,6 +344,13 @@ main { padding-top: 8px; padding-bottom: 48px; outline: none; }
   margin: 6px 0 0; color: var(--muted); font-size: .9375rem; max-width: 62ch;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
+.ev-sum.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.more-btn {
+  display: inline-block; margin-top: 4px; padding: 2px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .875rem; font-weight: 650; color: var(--cobalt);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.more-btn:hover { text-decoration-thickness: 2px; }
 .ev-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: .8125rem; color: var(--muted); }
 .ev-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; color: var(--ink); }
 .ev-tag.plain { color: var(--muted); font-weight: 450; }
