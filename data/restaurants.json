@@ -1,0 +1,332 @@
+[
+ {
+  "name": "Mangal 1",
+  "area": "Dalston",
+  "address": "10 Arcola Street, E8 2DJ",
+  "lat": 51.552092,
+  "lng": -0.07382,
+  "note": "Dalston's original ocakbaşı: charcoal-grilled kebabs and lamb sweetbreads. Bring your own drinks.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Mangal II",
+  "area": "Dalston",
+  "address": "4 Stoke Newington Road, N16 7XN",
+  "lat": 51.550984,
+  "lng": -0.074805,
+  "note": "Inventive modern ocakbaşı, known for sourdough pide and seasonal grills.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Cirrik",
+  "area": "Dalston",
+  "address": "34 Stoke Newington Road, N16 7XJ",
+  "lat": 51.551577,
+  "lng": -0.074765,
+  "note": "Dalston's high-end ocakbaşı, with big mixed grills that suit groups.",
+  "website": "",
+  "sources": [
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "19 Numara Bos Cirrik 2",
+  "area": "Stoke Newington",
+  "address": "194 Stoke Newington High Street, N16 7JD",
+  "lat": 51.56204,
+  "lng": -0.073386,
+  "note": "Quiet ocakbaşı with superbly grilled kebabs and lamb ribs.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Umut 2000",
+  "area": "Dalston",
+  "address": "6 Crossway, N16 8HX",
+  "lat": 51.550602,
+  "lng": -0.0756,
+  "note": "Adana and shish kebabs; the charred lamb ribs are the must-order.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Ustun Lahmacun & Pide Salonu",
+  "area": "Stoke Newington",
+  "address": "107 Green Lanes, N16 9BX",
+  "lat": 51.554212,
+  "lng": -0.089007,
+  "note": "Tiny lahmacun and pide shop baking to order in a wood-fired oven.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Gökyüzü",
+  "area": "Harringay",
+  "address": "26-28 Grand Parade, Green Lanes, N4 1LG",
+  "lat": 51.580488,
+  "lng": -0.098991,
+  "note": "Big, busy Green Lanes favourite: generous mezze, charcoal grills, doner and manti.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Hala",
+  "area": "Harringay",
+  "address": "29-31 Grand Parade, Green Lanes, N4 1LG",
+  "lat": 51.580488,
+  "lng": -0.098991,
+  "note": "Family-run since 2002: grills, soups and griddled gözleme.",
+  "website": "",
+  "sources": [
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/",
+   "https://www.timeout.com/london/restaurants/hala"
+  ]
+ },
+ {
+  "name": "Diyarbakır Kitchen",
+  "area": "Harringay",
+  "address": "52-53 Grand Parade, Green Lanes, N4 1AG",
+  "lat": 51.579164,
+  "lng": -0.098858,
+  "note": "Lamb ribs, adana köfte and lahmacun; good for large groups.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Antepliler",
+  "area": "Harringay",
+  "address": "43 Grand Parade, Green Lanes, N4 1AG",
+  "lat": 51.579164,
+  "lng": -0.098858,
+  "note": "Gaziantep cooking: iskender doner on flatbread with tomato sauce and hot butter.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Antepliler Künefe & Patisserie",
+  "area": "Harringay",
+  "address": "443 Green Lanes, N4 1HA",
+  "lat": 51.57911,
+  "lng": -0.099409,
+  "note": "Künefe, the cheese pastry in syrup, with Turkish tea.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Enfes Ocakbaşı",
+  "area": "Harringay",
+  "address": "485 Green Lanes, N4 1AJ",
+  "lat": 51.580453,
+  "lng": -0.099598,
+  "note": "Grilled meats and flatbread; the adana and lamb's liver stand out.",
+  "website": "https://enfesocakbasiharingey.co.uk/",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Köfteci Metin",
+  "area": "Harringay",
+  "address": "553 Green Lanes, N8 0RL",
+  "lat": 51.582636,
+  "lng": -0.100027,
+  "note": "Köfte specialist with piyaz salad and aubergine with feta.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Haringey Çorbacısı",
+  "area": "Harringay",
+  "address": "7 Salisbury Promenade, Green Lanes, N8 0RX",
+  "lat": 51.582744,
+  "lng": -0.099445,
+  "note": "No-menu soup and stew counter, from lamb soups to yoghurt soup.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Durak Tantuni",
+  "area": "West Green",
+  "address": "390 West Green Road, N15 3PX",
+  "lat": 51.58653,
+  "lng": -0.095058,
+  "note": "Late-night canteen for tantuni wraps with pickled peppers. Cash only.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Ishtar",
+  "area": "Marylebone",
+  "address": "10-12 Crawford Street, W1U 6AZ",
+  "lat": 51.520159,
+  "lng": -0.158282,
+  "note": "Smart Turkish restaurant in Marylebone: manti, mezze and grills.",
+  "website": "https://www.ishtarrestaurant.com/",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Yeni",
+  "area": "Soho",
+  "address": "53-55 Beak Street, W1F 9RJ",
+  "lat": 51.512597,
+  "lng": -0.13671,
+  "note": "London sibling of Istanbul's Yeni Lokanta: modern Turkish sharing plates.",
+  "website": "",
+  "sources": [
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Zahter",
+  "area": "Soho",
+  "address": "30-32 Foubert's Place, W1F 7PS",
+  "lat": 51.513789,
+  "lng": -0.138765,
+  "note": "Modern Anatolian cooking from an open kitchen, including charcoal-grilled octopus.",
+  "website": "",
+  "sources": [
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Kid",
+  "area": "Soho",
+  "address": "53-55 Bateman Street, W1D 4SJ",
+  "lat": 51.513887,
+  "lng": -0.131887,
+  "note": "Grilled pide, içli köfte and meze in Soho.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london"
+  ]
+ },
+ {
+  "name": "Haz",
+  "area": "City of London",
+  "address": "14 Finsbury Square, EC2A 1AH",
+  "lat": 51.522082,
+  "lng": -0.086288,
+  "note": "Smart modern Turkish: mezze, chargrilled kebabs, lamb chops and whole fish.",
+  "website": "",
+  "sources": [
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Dükkan",
+  "area": "Hoxton",
+  "address": "227-229 Hoxton Street, N1 5LG",
+  "lat": 51.533721,
+  "lng": -0.08045,
+  "note": "Turkish-technique mezze with British produce; open on selected days.",
+  "website": "",
+  "sources": [
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Kismet",
+  "area": "London Bridge",
+  "address": "8 Bedale Street, SE1 9AL",
+  "lat": 51.505409,
+  "lng": -0.090128,
+  "note": "Turkish-Cypriot meyhane: lamb neck, monkfish skewers and baklava.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "The Mantl",
+  "area": "Knightsbridge",
+  "address": "142 Brompton Road, SW3 1HY",
+  "lat": 51.498697,
+  "lng": -0.165991,
+  "note": "Mixed grills, manti and pulled-lamb hummus near Harrods.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Londöner by Best Mangal",
+  "area": "West Kensington",
+  "address": "104 North End Road, W14 9EX",
+  "lat": 51.489756,
+  "lng": -0.206554,
+  "note": "Doner specialist from the Best Mangal family; try the iskender.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london"
+  ]
+ },
+ {
+  "name": "FM Mangal",
+  "area": "Camberwell",
+  "address": "54 Camberwell Church Street, SE5 8QZ",
+  "lat": 51.473561,
+  "lng": -0.088737,
+  "note": "Juicy adana kebab, smoky aubergine and grilled spiced flatbread.",
+  "website": "https://fmmangal.co.uk/",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
+   "https://www.londontravelgeek.co.uk/articles/best-turkish-restaurants-london/"
+  ]
+ },
+ {
+  "name": "Güneş",
+  "area": "Walthamstow",
+  "address": "328 Hoe Street, E17 9PX",
+  "lat": 51.581084,
+  "lng": -0.018713,
+  "note": "Skewers and rotisserie lamb doner in Walthamstow.",
+  "website": "",
+  "sources": [
+   "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london"
+  ]
+ }
+]

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event: Turkish Events UK</title>
+  <meta name="description" content="Event details from Turkish Events UK: date, time, venue, map, and well-known Turkish restaurants nearby.">
+  <meta name="theme-color" content="#2348B8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- UserReport launcher, disabled for now. Remove the comment markers to switch it back on.
+  <script src="https://sak.userreport.com/toolsforturks/launcher.js" async id="userreport-launcher-script"></script>
+  -->
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="masthead masthead-slim">
+    <div class="lattice" aria-hidden="true"></div>
+    <div class="wrap masthead-inner">
+      <p class="masthead-title"><a class="home-link" href="./">Turkish Events UK</a></p>
+      <p class="lede">The daily feed of Turkish events across the UK, currently covering London.</p>
+    </div>
+  </header>
+
+  <main class="wrap event-page" id="content" tabindex="-1">
+    <p class="back"><a href="./">Back to all events</a></p>
+    <div id="eventRoot" aria-live="polite"><p class="empty">Loading event…</p></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors, so always check the organiser's page before you go or buy tickets: use the <strong>View</strong> button.</p>
+      <p class="foot-links"><a href="./">All events</a><a href="about.html">About this site</a><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="data/events.js"></script>
+  <script src="data/restaurants.js"></script>
+  <script src="event.js"></script>
+</body>
+</html>
