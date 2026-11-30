@@ -41,9 +41,15 @@
     week: [today, sunday],
     month: [today, addDays(today, 30)],
   };
-  const allEvents = ((window.EVENTS_DATA || {}).events || [])
+  // Only web links may reach href/src, whatever ends up in the data files.
+  const safeUrl = (u, httpsOnly) => {
+    try { const x = new URL(u); return x.protocol === "https:" || (!httpsOnly && x.protocol === "http:") ? x.href : ""; } catch { return ""; }
+  };
+  const cleanEvent = (e) => ({ ...e, url: safeUrl(e.url), image: safeUrl(e.image, true) });
+  const cleanRest = (r) => ({ ...r, website: safeUrl(r.website) || null, google_maps_url: safeUrl(r.google_maps_url) || null });
+  const allEvents = ((window.EVENTS_DATA || {}).events || []).map(cleanEvent)
     .filter((e) => (e.end || e.start) >= todayIso);
-  const restaurants = (window.RESTAURANTS_DATA || []).filter((r) => r.lat != null && r.lng != null);
+  const restaurants = (window.RESTAURANTS_DATA || []).map(cleanRest).filter((r) => r.lat != null && r.lng != null);
 
   const state = { when: "any", events: true, rest: true };
   try {

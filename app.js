@@ -70,12 +70,18 @@
   let events = [];
 
   // ---------- data ----------
+  // Only web links may reach href/src, whatever ends up in the data files.
+  const safeUrl = (u, httpsOnly) => {
+    try { const x = new URL(u); return x.protocol === "https:" || (!httpsOnly && x.protocol === "http:") ? x.href : ""; } catch { return ""; }
+  };
+  const cleanEvent = (e) => ({ ...e, url: safeUrl(e.url), image: safeUrl(e.image, true) });
+  const cleanRest = (r) => ({ ...r, website: safeUrl(r.website) || null, google_maps_url: safeUrl(r.google_maps_url) || null });
   async function load() {
     let feed = window.EVENTS_DATA;
     if (!feed) {
       try { feed = await (await fetch("data/events.json", { cache: "no-store" })).json(); } catch { feed = { events: [] }; }
     }
-    events = (feed.events || []).filter((e) => (e.end || e.start) >= todayIso);
+    events = (feed.events || []).map(cleanEvent).filter((e) => (e.end || e.start) >= todayIso);
     if (feed.updated) {
       const u = new Date(feed.updated);
       $("#updated").textContent = `Updated ${fmtLong.format(u)} at ${u.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
@@ -197,7 +203,7 @@
       const u = new URL(raw);
       for (const [k, v] of Object.entries(UTM)) if (!u.searchParams.has(k)) u.searchParams.set(k, v);
       return u.toString();
-    } catch { return raw; }
+    } catch { return ""; }
   }
 
   const detailUrl = (e) => `event.html?id=${encodeURIComponent(e.id)}`;
