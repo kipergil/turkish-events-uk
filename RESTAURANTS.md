@@ -58,7 +58,7 @@ For every restaurant, look at an authoritative page: the restaurant's own websit
 
 Also fill in these when you can confirm them; otherwise use `null`:
 
-`area` (neighbourhood), `borough`, `postcode`, `lat`, `lng`, `style` (one of `"Ocakbaşı / grill"`, `"Meyhane"`, `"Modern Turkish"`, `"Anatolian home cooking"`, `"Pide & lahmacun"`, `"Turkish Cypriot"`, `"Kebab house"`, `"Fine dining"`), `group`, `established` (year), `google_rating`, `google_reviews`, `price` (`"£"` to `"££££"`), `accolades` (a list such as `["Michelin Bib Gourmand 2026"]`), `phone`, `sources` (a list of the URLs you used to check it), `last_verified` (today, `YYYY-MM-DD`).
+`note` (one or two plain sentences on what the place is known for; the event pages show it in their "Turkish restaurants nearby" list, so keep it filled in), `area` (neighbourhood), `borough`, `postcode`, `lat`, `lng`, `style` (one of `"Ocakbaşı / grill"`, `"Meyhane"`, `"Modern Turkish"`, `"Anatolian home cooking"`, `"Pide & lahmacun"`, `"Turkish Cypriot"`, `"Kebab house"`, `"Fine dining"`), `group`, `established` (year), `google_rating`, `google_reviews`, `price` (`"£"` to `"££££"`), `accolades` (a list such as `["Michelin Bib Gourmand 2026"]`), `phone`, `sources` (a list of the URLs you used to check it), `last_verified` (today, `YYYY-MM-DD`).
 
 **Google Maps link.** If you found the restaurant's Google Maps place page, use its link, in `https://www.google.com/maps/place/...` or `https://maps.google.com/?cid=...` form. Otherwise build a search link that resolves to the place:
 
@@ -134,7 +134,7 @@ Generate the page from the JSON with a small Python script, `scripts/build_resta
 - Follow the system light or dark setting through CSS variables and `prefers-color-scheme`.
 - Escape all data as HTML so a stray `<` or `&` in a name can't break the page.
 
-Then run `python3 scripts/build_restaurants_html.py`.
+Then run `python3 scripts/build_restaurants_html.py`. It also rewrites `data/restaurants.js`, which the event pages read for their nearby-restaurants list.
 
 ## 7. Check the output
 
@@ -155,15 +155,15 @@ for x in r:
     assert x["website"] is None or x["website"].startswith("https://"), x["id"]
 print("OK", len(r), "restaurants")
 EOF
-grep -c "<tr" restaurants.html
+grep -c '^<tr><td class="name">' restaurants.html
 ```
 
-The number of table rows should equal `count` plus one for the header.
+The script writes the table rows into the HTML (the page's JavaScript then takes over for search and sorting), so the `grep` count should equal `count`.
 
 ## 8. Commit and push
 
 ```bash
-git add data/restaurants.json restaurants.html scripts/build_restaurants_html.py
+git add data/restaurants.json data/restaurants.js restaurants.html scripts/build_restaurants_html.py
 git commit -m "Turkish restaurants refresh YYYY-MM-DD"
 git push
 ```
