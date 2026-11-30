@@ -207,7 +207,7 @@
   // Event image, or a placeholder in the category colour with its icon. Broken images swap to the
   // placeholder too (see the error listener below).
   const media = (e, cls) => e.image
-    ? `<span class="${cls}"><img class="ev-img" src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cat="${esc(e.category)}"></span>`
+    ? `<span class="${cls} has-img"><img class="ev-bg" src="${esc(e.image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><img class="ev-img" src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cat="${esc(e.category)}"></span>`
     : `<span class="${cls} ph" style="--c: ${cvar(e.category)}">${window.CAT_ICON ? window.CAT_ICON(e.category) : ""}</span>`;
 
   const EXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg>';

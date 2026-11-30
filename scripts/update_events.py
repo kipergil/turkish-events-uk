@@ -473,6 +473,16 @@ OG_IMAGE = re.compile(
     r'|<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']', re.I)
 
 
+def looks_like_logo(image, page_url):
+    """A site's own logo or default share picture, e.g. galleriesnow.net/.../GalleriesNow.png."""
+    name = urllib.parse.urlparse(image).path.rsplit("/", 1)[-1].lower()
+    host = urllib.parse.urlparse(page_url).hostname or ""
+    parts = host.lower().removeprefix("www.").split(".")
+    brand = parts[0] if parts else ""
+    return bool(re.search(r"logo|favicon|default[-_]?(share|og|image)|placeholder", name)) or \
+        (len(brand) > 3 and brand in re.sub(r"[^a-z0-9]", "", name))
+
+
 def fill_images(events, today):
     path = DATA / "image_cache.json"
     cache = json.loads(path.read_text()) if path.exists() else {}
@@ -508,7 +518,7 @@ def fill_images(events, today):
     for e in from_page:
         titles_by_image.setdefault(e["image"], set()).add(e["title"].strip().lower())
     for e in from_page:
-        if len(titles_by_image[e["image"]]) > 1:
+        if len(titles_by_image[e["image"]]) > 1 or looks_like_logo(e["image"], e["url"]):
             e["image"] = ""
     print(f"  images: {sum(1 for e in events if e.get('image'))}/{len(events)} have one ({fetched} pages looked up)")
 

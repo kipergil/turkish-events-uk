@@ -122,7 +122,7 @@
   root.innerHTML = `
     <article class="event-detail" style="--c: ${cvar(ev.category)}">
       ${ev.image
-        ? `<span class="hero-media"><img class="ev-img" src="${esc(ev.image)}" alt="" decoding="async" referrerpolicy="no-referrer"></span>`
+        ? `<span class="hero-media has-img"><img class="ev-bg" src="${esc(ev.image)}" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer"><img class="ev-img" src="${esc(ev.image)}" alt="" decoding="async" referrerpolicy="no-referrer"></span>`
         : `<span class="hero-media ph">${window.CAT_ICON ? window.CAT_ICON(ev.category) : ""}</span>`}
       <p class="ev-tag cat"><span class="dot" aria-hidden="true"></span>${esc(ev.category)}</p>
       <h1 class="event-title">${esc(ev.title)}</h1>
