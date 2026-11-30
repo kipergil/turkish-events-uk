@@ -473,6 +473,25 @@ OG_IMAGE = re.compile(
     r'|<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']', re.I)
 
 
+def safe_link(u, https_only=False):
+    """Keep only absolute web links: scraped or hand-added data must never carry
+    javascript:, data: or other schemes into the site's href/src attributes."""
+    u = (u or "").strip()
+    p = urllib.parse.urlparse(u)
+    ok = ("https",) if https_only else ("http", "https")
+    return u if p.scheme.lower() in ok and p.netloc and not re.search(r"[\s\x00-\x1f]", u) else ""
+
+
+def looks_like_logo(image, page_url):
+    """A site's own logo or default share picture, e.g. galleriesnow.net/.../GalleriesNow.png."""
+    name = urllib.parse.urlparse(image).path.rsplit("/", 1)[-1].lower()
+    host = urllib.parse.urlparse(page_url).hostname or ""
+    parts = host.lower().removeprefix("www.").split(".")
+    brand = parts[0] if parts else ""
+    return bool(re.search(r"logo|favicon|default[-_]?(share|og|image)|placeholder", name)) or \
+        (len(brand) > 3 and brand in re.sub(r"[^a-z0-9]", "", name))
+
+
 def fill_images(events, today):
     path = DATA / "image_cache.json"
     cache = json.loads(path.read_text()) if path.exists() else {}
@@ -508,7 +527,7 @@ def fill_images(events, today):
     for e in from_page:
         titles_by_image.setdefault(e["image"], set()).add(e["title"].strip().lower())
     for e in from_page:
-        if len(titles_by_image[e["image"]]) > 1:
+        if len(titles_by_image[e["image"]]) > 1 or looks_like_logo(e["image"], e["url"]):
             e["image"] = ""
     print(f"  images: {sum(1 for e in events if e.get('image'))}/{len(events)} have one ({fetched} pages looked up)")
 
@@ -611,6 +630,11 @@ def main():
         seen_keys.update({key, url_key, slot_key})
         merged.append(ev)
 
+    for ev in merged:
+        if "url" in ev:
+            ev["url"] = safe_link(ev["url"])
+        if "image" in ev:
+            ev["image"] = safe_link(ev["image"], https_only=True)
     merged.sort(key=lambda e: (e["start"], e.get("time") or "99:99", e["title"]))
     stamp = dt.datetime.now(LONDON).isoformat(timespec="minutes")
     feed = {"updated": stamp, "count": len(merged), "events": merged}
@@ -622,6 +646,10 @@ def main():
         rest = json.loads(rest_path.read_text(encoding="utf-8"))
         if isinstance(rest, dict):  # {"updated", "count", "restaurants": [...]} (see RESTAURANTS.md)
             rest = rest.get("restaurants", [])
+        for r in rest:
+            for k in ("website", "google_maps_url"):
+                if r.get(k):
+                    r[k] = safe_link(r[k]) or None
         (DATA / "restaurants.js").write_text(
             "// Generated from data/restaurants.json - edit that file instead.\n"
             "window.RESTAURANTS_DATA = " + json.dumps(rest, ensure_ascii=False) + ";\n"

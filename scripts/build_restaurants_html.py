@@ -6,6 +6,7 @@ so it also works when opened straight from disk.
 """
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,6 +50,10 @@ def main():
     keep = ["id", "name", "area", "borough", "address", "style", "group", "google_rating",
             "google_reviews", "price", "website", "website_type", "google_maps_url", "accolades", "note"]
     slim = [{k: r.get(k) for k in keep} for r in rows]
+    for r in slim:  # only web links reach href attributes
+        for k in ("website", "google_maps_url"):
+            if r.get(k) and not re.match(r"https?://[^\s]+$", r[k], re.I):
+                r[k] = None
     blob = json.dumps(slim, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
     prerendered = "\n".join(row_html(r) for r in sorted(rows, key=lambda r: (r.get("area") or "", r["name"])))

@@ -27,7 +27,7 @@
       const u = new URL(raw);
       for (const [k, v] of Object.entries(UTM)) if (!u.searchParams.has(k)) u.searchParams.set(k, v);
       return u.toString();
-    } catch { return raw; }
+    } catch { return ""; }
   }
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "the organiser's site"; } };
   const hasPlace = (e) => !e.online && (e.venue || e.address || e.lat != null);
@@ -67,8 +67,15 @@
     cup: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/></g></svg>',
   };
 
-  const feed = window.EVENTS_DATA || { events: [] };
-  const restaurants = (window.RESTAURANTS_DATA || []).filter((r) => r.lat != null && r.lng != null);
+  // Only web links may reach href/src, whatever ends up in the data files.
+  const safeUrl = (u, httpsOnly) => {
+    try { const x = new URL(u); return x.protocol === "https:" || (!httpsOnly && x.protocol === "http:") ? x.href : ""; } catch { return ""; }
+  };
+  const cleanEvent = (e) => ({ ...e, url: safeUrl(e.url), image: safeUrl(e.image, true) });
+  const cleanRest = (r) => ({ ...r, website: safeUrl(r.website) || null, google_maps_url: safeUrl(r.google_maps_url) || null });
+  const rawFeed = window.EVENTS_DATA || { events: [] };
+  const feed = { ...rawFeed, events: (rawFeed.events || []).map(cleanEvent) };
+  const restaurants = (window.RESTAURANTS_DATA || []).map(cleanRest).filter((r) => r.lat != null && r.lng != null);
   const id = new URLSearchParams(location.search).get("id");
   const ev = (feed.events || []).find((e) => e.id === id);
   const root = $("#eventRoot");
@@ -122,7 +129,7 @@
   root.innerHTML = `
     <article class="event-detail" style="--c: ${cvar(ev.category)}">
       ${ev.image
-        ? `<span class="hero-media"><img class="ev-img" src="${esc(ev.image)}" alt="" decoding="async" referrerpolicy="no-referrer"></span>`
+        ? `<span class="hero-media has-img"><img class="ev-bg" src="${esc(ev.image)}" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer"><img class="ev-img" src="${esc(ev.image)}" alt="" decoding="async" referrerpolicy="no-referrer"></span>`
         : `<span class="hero-media ph">${window.CAT_ICON ? window.CAT_ICON(ev.category) : ""}</span>`}
       <p class="ev-tag cat"><span class="dot" aria-hidden="true"></span>${esc(ev.category)}</p>
       <h1 class="event-title">${esc(ev.title)}</h1>
