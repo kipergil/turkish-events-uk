@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turkish London Map: Turkish Events UK</title>
+  <meta name="description" content="Every upcoming Turkish event and our guide-backed Turkish restaurants in London, together on one big map.">
+  <meta property="og:title" content="Turkish London Map: Turkish Events UK">
+  <meta property="og:description" content="Upcoming Turkish events and well-known Turkish restaurants in London on one map.">
+  <meta name="theme-color" content="#2348B8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="explore-body">
+  <a class="skip" href="#bigMap">Skip to the map</a>
+
+  <header class="masthead masthead-slim explore-head">
+    <div class="lattice" aria-hidden="true"></div>
+    <div class="wrap masthead-inner">
+      <p class="masthead-title"><a class="home-link" href="./">Turkish Events UK</a></p>
+      <p class="lede">Turkish London on one map: every upcoming event and the Turkish restaurants we recommend.</p>
+    </div>
+  </header>
+
+  <main class="explore" id="content">
+    <div id="bigMap" class="big-map" role="region" aria-label="Map of Turkish events and restaurants in London" tabindex="-1"></div>
+
+    <section class="map-panel" aria-label="What to show on the map">
+      <div class="map-panel-row">
+        <label class="layer-toggle"><input type="checkbox" id="showEvents" checked><span class="layer-key key-event" aria-hidden="true"></span><span>Events <b id="nEvents">0</b></span></label>
+        <label class="layer-toggle"><input type="checkbox" id="showRest" checked><span class="layer-key key-rest" aria-hidden="true"></span><span>Restaurants <b id="nRest">0</b></span></label>
+      </div>
+      <label class="map-when"><span>Events</span>
+        <select id="when">
+          <option value="any">Any time</option>
+          <option value="today">Today</option>
+          <option value="weekend">This weekend</option>
+          <option value="week">This week</option>
+          <option value="month">Next 30 days</option>
+        </select>
+      </label>
+      <p class="map-panel-note" id="panelNote" aria-live="polite"></p>
+      <a class="map-panel-back" href="./">Back to the list</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Events are gathered automatically from public event pages and refreshed every morning, so always check the organiser's page before you go. Restaurants come from well-known London food guides; check opening hours before you visit.</p>
+      <p class="foot-links"><a href="./">All events</a><a href="about.html">About this site</a><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+  <script src="data/events.js"></script>
+  <script src="data/restaurants.js"></script>
+  <script src="explore.js"></script>
+</body>
+</html>
