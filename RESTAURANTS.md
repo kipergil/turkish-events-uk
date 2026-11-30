@@ -19,7 +19,7 @@ If `data/restaurants.json` exists, load it. Treat it as the starting list: re-ch
 
 **Turkish** means Turkish, Ottoman, Anatolian, Kurdish-Anatolian, or Turkish Cypriot cooking: ocakbaşı grills, meyhane, kebab and grill houses, pide and lahmacun salons, mangal restaurants, and modern Turkish fine dining. Leave out generic "Mediterranean" or "Middle Eastern" places unless the restaurant calls its food Turkish. Leave out takeaway-only shops, dessert-only shops and cafés.
 
-**London** means Greater London (all 32 boroughs and the City).
+**London** means all of Greater London: the 32 boroughs and the City, out to the edges (Enfield, Barnet, Harrow, Hillingdon, Hounslow, Kingston, Sutton, Croydon, Bromley, Bexley, Havering and Redbridge). Outer London counts just as much as the centre. Guides cover the centre and north-east much more than the outer boroughs, so step 3 searches borough by borough to make up for that.
 
 **Popular and well-established** means the restaurant meets all of these:
 
@@ -29,8 +29,9 @@ If `data/restaurants.json` exists, load it. Treat it as the starting list: re-ch
    - a Google rating of 4.2 or higher with 500 or more reviews (when you can see these numbers)
    - a mention in a respected guide or publication in the last 3 years: Michelin Guide (any distinction, including Bib Gourmand), Time Out London, Evening Standard, The Infatuation, Hot Dinners, Harden's, Eater London, Condé Nast Traveller, The Guardian or Observer food pages, the Good Food Guide, or SquareMeal
    - several "best Turkish restaurants in London" round-ups from different publications
+   - for outer-borough places that the big guides don't cover: a recommendation in a local or borough-level publication from the last 3 years (for example MyLondon, Enfield Dispatch, Harrow Online, the Croydon Advertiser, the Ham & High, local council or BID food guides), together with a strong rating you can actually see on a booking or review site (for example OpenTable 4.5 or higher from 300+ reviews, or a Tripadvisor Travellers' Choice award)
 
-Aim for about 40 to 80 restaurants. Quality matters more than count.
+Aim for about 50 to 100 restaurants, with at least one in every borough that has a qualifying restaurant. Quality matters more than count: don't add a weak restaurant just to fill a borough. Quality matters more than count.
 
 **Chains and groups** (for example Haz, Tas, Gökyüzü or Skewd): add one entry per branch, because each branch has its own address and map link. Fill in the `group` field. Only include branches that meet the rules on their own; a weak branch of a strong brand doesn't qualify.
 
@@ -41,7 +42,11 @@ Search the web, and fetch pages where you can. Cover at least:
 - "best Turkish restaurants London", together with the current year and the previous year
 - Michelin Guide London, filtered for Turkish cuisine
 - Time Out, The Infatuation, Hot Dinners, Evening Standard and Eater London Turkish round-ups
-- Neighbourhood searches: Green Lanes (Harringay), Dalston and Stoke Newington (Kingsland Road and Stoke Newington High Street), Wood Green, Palmers Green, Edmonton, Enfield, Southgate, Walthamstow, Islington, Camden, Soho, Mayfair, Marylebone, Fitzrovia, Shoreditch, Borough and Southwark, Hammersmith, Fulham, Kensington, Clapham, Lewisham and Croydon
+- **A sweep of every borough.** Search "best Turkish restaurant <borough or town>" and "Turkish restaurant <town>" for each one, and use local press where it exists. Check every borough, even ones you expect to have nothing, and note the result:
+  - Central: City of London, Westminster, Camden, Islington, Kensington and Chelsea, Hammersmith and Fulham, Lambeth, Southwark, Wandsworth
+  - North and north-east: Hackney (Dalston, Stoke Newington), Haringey (Green Lanes, Wood Green, Tottenham), Enfield (Palmers Green, Edmonton, Enfield Town, Southgate, Winchmore Hill), Barnet (Cockfosters, Finchley, Barnet, Edgware, Mill Hill), Waltham Forest (Walthamstow, Leyton, Chingford), Redbridge (Ilford, Woodford, Wanstead), Newham (Stratford, East Ham), Tower Hamlets, Havering (Romford, Hornchurch, Upminster), Barking and Dagenham
+  - West and north-west: Brent (Wembley, Kilburn, Willesden), Harrow (Harrow, Stanmore, Pinner), Ealing (Ealing, Acton, Southall), Hillingdon (Uxbridge, Ruislip, Hayes), Hounslow (Hounslow, Chiswick, Brentford, Feltham)
+  - South and south-east: Richmond (Richmond, Twickenham, Teddington), Kingston (Kingston, Surbiton, New Malden), Merton (Wimbledon, Raynes Park, Morden), Sutton (Sutton, Cheam), Croydon (Croydon, Purley, South Norwood), Bromley (Bromley, Beckenham, Orpington), Lewisham (Lewisham, Catford, Brockley), Greenwich (Greenwich, Eltham, Woolwich), Bexley (Bexleyheath, Sidcup)
 - Turkish-language searches: "Londra'nın en iyi Türk restoranları", "Londra ocakbaşı", "Londra meyhane"
 - Well-known names to check (verify each one; don't assume it is still open): Mangal 2, Mangal 1 Ocakbaşı, Gökyüzü, Diyarbakır Kitchen, Antepliler, Hala, Testi, 19 Numara Bos Cirrik, Black Axe Mangal, Oklava, Kyseri, Yosma, Tas, Haz, Skewd Kitchen, Cirrik, Mangal Ocakbaşı, Fez Mangal, Tosla, Bodrum Kitchen, Efes. Treat this as a starting point only: remove any that fail the rules, and add the ones it misses.
 
@@ -172,4 +177,4 @@ If nothing changed apart from `updated` and `last_verified`, still commit, so th
 
 ## 9. Run summary
 
-End with a short summary covering: the total count; the restaurants added, removed and changed (with reasons); entries that are missing a website or have only a search-style map link; and any sources that failed to load.
+End with a short summary covering: the total count; a count per borough, naming the boroughs with no qualifying restaurant; the restaurants added, removed and changed (with reasons); entries that are missing a website or have only a search-style map link; and any sources that failed to load.

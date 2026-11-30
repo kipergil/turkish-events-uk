@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T12:00+00:00",
-  "count": 39,
+  "updated": "2026-11-30T14:00+00:00",
+  "count": 42,
   "criteria": "Turkish, Ottoman, Anatolian or Turkish Cypriot restaurants in Greater London, open at least 3 years, and a Google rating of at least 4.2 from 500+ reviews or recent recognition from a major guide.",
   "restaurants": [
     {
@@ -57,6 +57,36 @@
       "sources": [
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://www.galatapera.co.uk/brentford/"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "havet-bromley",
+      "name": "Havet",
+      "address": "195-197 High Street, Bromley BR1 1NN",
+      "area": "Bromley",
+      "borough": "Bromley",
+      "postcode": "BR1 1NN",
+      "lat": 51.406104,
+      "lng": 0.013887,
+      "website": "https://www.havetrestaurant.com/",
+      "website_type": "official",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Havet%2C%20195-197%20High%20Street%2C%20Bromley%20BR1%201NN",
+      "google_maps_url_type": "search",
+      "style": "Turkish Cypriot",
+      "group": null,
+      "established": 2012,
+      "google_rating": null,
+      "google_reviews": null,
+      "price": null,
+      "accolades": [],
+      "phone": null,
+      "note": "Family-run Turkish Cypriot grill on Bromley High Street, known for its iskender, şeftali and cocktails.",
+      "sources": [
+        "https://www.hardens.com/az/restaurants/bromley/br1/havet-restaurant.htm",
+        "https://www.designmynight.com/london/turkish-restaurants-london",
+        "https://wanderlog.com/place/details/2696730/havet-restaurant",
+        "https://www.havetrestaurant.com/"
       ],
       "last_verified": "2026-11-30"
     },
@@ -607,6 +637,34 @@
       "last_verified": "2026-11-30"
     },
     {
+      "id": "shish-meze-hornchurch",
+      "name": "Shish Meze",
+      "address": "2 Berther Road, Hornchurch RM11 3HS",
+      "area": "Hornchurch",
+      "borough": "Havering",
+      "postcode": "RM11 3HS",
+      "lat": 51.568925,
+      "lng": 0.221813,
+      "website": "https://www.shishmeze.com/",
+      "website_type": "official",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Shish%20Meze%2C%202%20Berther%20Road%2C%20Hornchurch%20RM11%203HS",
+      "google_maps_url_type": "search",
+      "style": "Ocakbaşı / grill",
+      "group": null,
+      "established": 2013,
+      "google_rating": null,
+      "google_reviews": null,
+      "price": null,
+      "accolades": [],
+      "phone": null,
+      "note": "Hornchurch's best-loved Turkish grill and bar since 2013: big mixed grills and meze in a smart dining room.",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/1289448/best-turkish-foods-and-restaurants-in-upminster",
+        "https://www.shishmeze.com/"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
       "id": "gallipoli-again-islington",
       "name": "Gallipoli Again",
       "address": "120 Upper Street, London N1 1QP",
@@ -1062,6 +1120,35 @@
       "note": "Skewers and rotisserie lamb doner in Walthamstow.",
       "sources": [
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "mezze-grill-wembley-park",
+      "name": "Mezze Grill",
+      "address": "131 Wembley Park Drive, Wembley HA9 8HQ",
+      "area": "Wembley Park",
+      "borough": "Brent",
+      "postcode": "HA9 8HQ",
+      "lat": 51.56217,
+      "lng": -0.281456,
+      "website": "https://mezzegrillrestaurant.co.uk/",
+      "website_type": "official",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Mezze%20Grill%2C%20131%20Wembley%20Park%20Drive%2C%20Wembley%20HA9%208HQ",
+      "google_maps_url_type": "search",
+      "style": "Ocakbaşı / grill",
+      "group": null,
+      "established": null,
+      "google_rating": null,
+      "google_reviews": null,
+      "price": null,
+      "accolades": [],
+      "phone": null,
+      "note": "Informal Turkish grill by Wembley Park station, good for meze and grills before an event at the stadium or arena.",
+      "sources": [
+        "https://www.timeout.com/london/restaurants/londons-best-turkish-restaurants",
+        "https://wanderlog.com/place/details/1393525/mezze-grill",
+        "https://mezzegrillrestaurant.co.uk/"
       ],
       "last_verified": "2026-11-30"
     },
