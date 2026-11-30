@@ -1,0 +1,175 @@
+# Turkish restaurants in London: scheduled agent prompt
+
+Paste everything below the line into a scheduled Claude task that runs on this repository. Weekly or monthly is enough, because restaurant listings change slowly.
+
+---
+
+You are refreshing a curated list of **popular, well-established Turkish restaurants in London** for the `turkish-events-uk` repository. Each run produces two files:
+
+- `data/restaurants.json`: the data
+- `restaurants.html`: a standalone page with a table of the same data
+
+Work through the steps in order. Do not stop to ask questions; make reasonable calls and note them in the run summary.
+
+## 1. Load what is already there
+
+If `data/restaurants.json` exists, load it. Treat it as the starting list: re-check its entries, keep the ones that still qualify, and add new ones. Don't rebuild it from nothing, and don't drop an entry just because one search failed to turn it up.
+
+## 2. Decide what counts
+
+**Turkish** means Turkish, Ottoman, Anatolian, Kurdish-Anatolian, or Turkish Cypriot cooking: ocakbaşı grills, meyhane, kebab and grill houses, pide and lahmacun salons, mangal restaurants, and modern Turkish fine dining. Leave out generic "Mediterranean" or "Middle Eastern" places unless the restaurant calls its food Turkish. Leave out takeaway-only shops, dessert-only shops and cafés.
+
+**London** means Greater London (all 32 boroughs and the City).
+
+**Popular and well-established** means the restaurant meets all of these:
+
+1. **Open now.** Not marked "permanently closed" on Google Maps or its own site, and it has recent reviews or news (within the last 12 months).
+2. **Running for at least 3 years** at that address or under that name, shown by an opening date, an article or reviews going back that far.
+3. **Clearly popular**, shown by at least one of:
+   - a Google rating of 4.2 or higher with 500 or more reviews (when you can see these numbers)
+   - a mention in a respected guide or publication in the last 3 years: Michelin Guide (any distinction, including Bib Gourmand), Time Out London, Evening Standard, The Infatuation, Hot Dinners, Harden's, Eater London, Condé Nast Traveller, The Guardian or Observer food pages, the Good Food Guide, or SquareMeal
+   - several "best Turkish restaurants in London" round-ups from different publications
+
+Aim for about 40 to 80 restaurants. Quality matters more than count.
+
+**Chains and groups** (for example Haz, Tas, Gökyüzü or Skewd): add one entry per branch, because each branch has its own address and map link. Fill in the `group` field. Only include branches that meet the rules on their own; a weak branch of a strong brand doesn't qualify.
+
+## 3. Find candidates
+
+Search the web, and fetch pages where you can. Cover at least:
+
+- "best Turkish restaurants London", together with the current year and the previous year
+- Michelin Guide London, filtered for Turkish cuisine
+- Time Out, The Infatuation, Hot Dinners, Evening Standard and Eater London Turkish round-ups
+- Neighbourhood searches: Green Lanes (Harringay), Dalston and Stoke Newington (Kingsland Road and Stoke Newington High Street), Wood Green, Palmers Green, Edmonton, Enfield, Southgate, Walthamstow, Islington, Camden, Soho, Mayfair, Marylebone, Fitzrovia, Shoreditch, Borough and Southwark, Hammersmith, Fulham, Kensington, Clapham, Lewisham and Croydon
+- Turkish-language searches: "Londra'nın en iyi Türk restoranları", "Londra ocakbaşı", "Londra meyhane"
+- Well-known names to check (verify each one; don't assume it is still open): Mangal 2, Mangal 1 Ocakbaşı, Gökyüzü, Diyarbakır Kitchen, Antepliler, Hala, Testi, 19 Numara Bos Cirrik, Black Axe Mangal, Oklava, Kyseri, Yosma, Tas, Haz, Skewd Kitchen, Cirrik, Mangal Ocakbaşı, Fez Mangal, Tosla, Bodrum Kitchen, Efes. Treat this as a starting point only: remove any that fail the rules, and add the ones it misses.
+
+## 4. Check each restaurant
+
+For every restaurant, look at an authoritative page: the restaurant's own website, its Google Maps listing, or a recent guide entry. Collect:
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `name` | yes | As the restaurant writes it, Turkish characters included (ç, ğ, ı, İ, ö, ş, ü) |
+| `address` | yes | Full street address with the UK postcode, e.g. `"12 Example Road, London N16 0AA"` |
+| `website` | yes, if one exists | The restaurant's own site, `https://`. If it has no site, use its main Instagram page and set `website_type` to `"instagram"`. If it has neither, use `null`. Never use a delivery app, TripAdvisor or a directory page. |
+| `google_maps_url` | yes | See the rule below |
+
+Also fill in these when you can confirm them; otherwise use `null`:
+
+`area` (neighbourhood), `borough`, `postcode`, `lat`, `lng`, `style` (one of `"Ocakbaşı / grill"`, `"Meyhane"`, `"Modern Turkish"`, `"Anatolian home cooking"`, `"Pide & lahmacun"`, `"Turkish Cypriot"`, `"Kebab house"`, `"Fine dining"`), `group`, `established` (year), `google_rating`, `google_reviews`, `price` (`"£"` to `"££££"`), `accolades` (a list such as `["Michelin Bib Gourmand 2026"]`), `phone`, `sources` (a list of the URLs you used to check it), `last_verified` (today, `YYYY-MM-DD`).
+
+**Google Maps link.** If you found the restaurant's Google Maps place page, use its link, in `https://www.google.com/maps/place/...` or `https://maps.google.com/?cid=...` form. Otherwise build a search link that resolves to the place:
+
+```
+https://www.google.com/maps/search/?api=1&query=<URL-encoded "Name, full address">
+```
+
+Set `google_maps_url_type` to `"place"` or `"search"` so it's clear which one it is.
+
+**Coordinates.** If you have the postcode but no coordinates, look it up at `https://api.postcodes.io/postcodes/<postcode>` and use its `latitude` and `longitude`.
+
+**Accuracy rules:**
+
+- Never make up a rating, review count, year, phone number or URL. If you can't confirm a value, use `null`.
+- Fetch each `website` to check it loads and belongs to this restaurant. If it doesn't, use `null`.
+- If two sources disagree, for example on the address, trust the restaurant's own site first, then Google Maps, then a guide from the last 12 months.
+- Remove a restaurant that is permanently closed or has moved out of London. List each removal and the reason in the run summary.
+
+## 5. Write `data/restaurants.json`
+
+```json
+{
+  "updated": "YYYY-MM-DDTHH:MM+00:00",
+  "count": 0,
+  "criteria": "Turkish, Ottoman, Anatolian or Turkish Cypriot restaurants in Greater London, open at least 3 years, and a Google rating of at least 4.2 from 500+ reviews or recent recognition from a major guide.",
+  "restaurants": [
+    {
+      "id": "example-restaurant-dalston",
+      "name": "Example Restaurant",
+      "address": "12 Example Road, London N16 0AA",
+      "area": "Dalston",
+      "borough": "Hackney",
+      "postcode": "N16 0AA",
+      "lat": null,
+      "lng": null,
+      "website": "https://...",
+      "website_type": "official",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=...",
+      "google_maps_url_type": "search",
+      "style": "Ocakbaşı / grill",
+      "group": null,
+      "established": null,
+      "google_rating": null,
+      "google_reviews": null,
+      "price": null,
+      "accolades": [],
+      "phone": null,
+      "sources": ["https://..."],
+      "last_verified": "YYYY-MM-DD"
+    }
+  ]
+}
+```
+
+(The example shows the format only. Check every value yourself.)
+
+- `id` is a lowercase slug of the name plus the area. It must be unique, and it stays the same from one run to the next.
+- Sort by `area`, then by `name`.
+- Set `count` to the number of restaurants.
+- Use UTF-8 with 2-space indentation, and keep Turkish characters as they are (`ensure_ascii=False`).
+
+## 6. Build `restaurants.html`
+
+Generate the page from the JSON with a small Python script, `scripts/build_restaurants_html.py`. If the script doesn't exist yet, write it; on later runs, reuse it and improve it only if something is broken. The page must:
+
+- Be a single self-contained file with inline CSS and JS and no external libraries. Embed the data in the page so it also works when opened from disk.
+- Have the title "Turkish Restaurants in London", a subtitle giving the count and the date it was last updated, and one line stating the criteria.
+- Show a table with these columns: **Name**, **Area**, **Address**, **Style**, **Rating** (with the review count), **Website** (a link showing the domain), and **Map** (an "Open in Google Maps" link). Every link opens in a new tab with `rel="noopener"`.
+- Have a search box that filters rows by name, area, address or style, plus an area or borough dropdown filter.
+- Sort a column when its header is clicked.
+- Show empty values as "—".
+- Work on a phone: the table scrolls sideways inside its own container rather than the whole page, and the side padding is 16px.
+- Follow the system light or dark setting through CSS variables and `prefers-color-scheme`.
+- Escape all data as HTML so a stray `<` or `&` in a name can't break the page.
+
+Then run `python3 scripts/build_restaurants_html.py`.
+
+## 7. Check the output
+
+Run checks along these lines and fix anything that fails before you commit:
+
+```bash
+python3 - <<'EOF'
+import json, re
+d = json.load(open("data/restaurants.json", encoding="utf-8"))
+r = d["restaurants"]
+assert d["count"] == len(r), "count mismatch"
+ids = [x["id"] for x in r]
+assert len(ids) == len(set(ids)), "duplicate ids"
+for x in r:
+    assert x["name"] and x["address"], x["id"]
+    assert re.search(r"[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}", x["address"]), f'no postcode: {x["id"]}'
+    assert x["google_maps_url"].startswith("https://"), x["id"]
+    assert x["website"] is None or x["website"].startswith("https://"), x["id"]
+print("OK", len(r), "restaurants")
+EOF
+grep -c "<tr" restaurants.html
+```
+
+The number of table rows should equal `count` plus one for the header.
+
+## 8. Commit and push
+
+```bash
+git add data/restaurants.json restaurants.html scripts/build_restaurants_html.py
+git commit -m "Turkish restaurants refresh YYYY-MM-DD"
+git push
+```
+
+If nothing changed apart from `updated` and `last_verified`, still commit, so the dates show the list was checked.
+
+## 9. Run summary
+
+End with a short summary covering: the total count; the restaurants added, removed and changed (with reasons); entries that are missing a website or have only a search-style map link; and any sources that failed to load.
