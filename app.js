@@ -200,6 +200,8 @@
     } catch { return raw; }
   }
 
+  const detailUrl = (e) => `event.html?id=${encodeURIComponent(e.id)}`;
+
   const EXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg>';
 
   // "View" (far right) opens the organiser's own page, which is the place to confirm details and buy tickets.
@@ -218,7 +220,8 @@
     const time = long
       ? `<b>Until</b><span>${esc(fmtShort.format(parse(e.end)))}</span>`
       : `<b>${esc(e.time || "All day")}</b>`;
-    const title = e.url ? `<a href="${esc(eventUrl(e.url))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title);
+    // The title opens our details page (shareable link, map, nearby restaurants); "View" goes to the organiser.
+    const title = `<a href="${detailUrl(e)}">${esc(e.title)}</a>`;
     const where = hasPlace(e)
       ? `<a href="${esc(gmapsUrl(e))}" target="_blank" rel="noopener">${esc(place(e))}</a>`
       : esc(place(e));
@@ -238,11 +241,9 @@
     const inner = `<span class="tile-until">${e.start > todayIso ? `From ${esc(fmtShort.format(parse(e.start)))} to` : "Until"} ${esc(fmtShort.format(parse(e.end)))}</span>
       <span class="tile-title">${esc(e.title)}</span>
       <span class="tile-where">${esc(place(e))}</span>
-      <span class="tile-foot"><span class="ev-tag cat">${dot(e.category)}${esc(e.category)}</span>${e.url ? `<span class="tile-view">View${EXT_SVG}</span>` : ""}</span>`;
-    const style = `style="--c: ${cvar(e.category)}"`;
-    return e.url
-      ? `<a class="tile" ${style} href="${esc(eventUrl(e.url))}" target="_blank" rel="noopener">${inner}</a>`
-      : `<div class="tile" ${style}>${inner}</div>`;
+      <span class="tile-foot"><span class="ev-tag cat">${dot(e.category)}${esc(e.category)}</span><span class="tile-view">Details</span></span>`;
+    // Tiles open the details page, like event titles.
+    return `<a class="tile" style="--c: ${cvar(e.category)}" href="${detailUrl(e)}">${inner}</a>`;
   }
 
   function relLabel(dIso) {
@@ -425,7 +426,7 @@
     const items = evs.map((e) => `<div class="pop-ev">
         <div class="pop-when">${esc(whenText(e))}</div>
         <div class="pop-cat">${dot(e.category)}${esc(e.category)}</div>
-        <div class="pop-title">${e.url ? `<a href="${esc(eventUrl(e.url))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</div>
+        <div class="pop-title"><a href="${detailUrl(e)}">${esc(e.title)}</a></div>
         ${e.summary ? `<div class="pop-sum">${esc(e.summary.length > 140 ? e.summary.slice(0, 140) + "…" : e.summary)}</div>` : ""}
         <div class="pop-actions">
           ${e.url ? `<a href="${esc(eventUrl(e.url))}" target="_blank" rel="noopener">View</a>` : ""}

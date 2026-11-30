@@ -4,6 +4,7 @@ The daily feed of Turkish events across the UK, currently covering London, refre
 
 - **List view:** events grouped by day. Exhibitions and courses that are already running sit under "On now". Each event has a link to its page and a "+ Calendar" (Google Calendar) button.
 - **Calendar view:** month grid starting on Monday. Click a day to see its events. On phones, days show dots instead of titles.
+- **Event pages:** each event has its own shareable page (`event.html?id=…`) with the full description, a map, Add to calendar / Venue on map / Copy link / View, more events of the same type, and **well-known Turkish restaurants nearby** (hand-picked from London food guides in `data/restaurants.json`).
 - **Map view:** one pin per venue, grouped into clusters when zoomed out. Click a pin for an info box with each event's date, time, summary, a details link, an add-to-calendar link and an "Open in Google Maps" link. Grey pins are exhibitions and courses.
 - **Quick date filters:** Any time, Today, Tomorrow, This weekend (Friday to Sunday), This week, Next week and This month.
 - **Filters:** click a selected filter again (or its ✕) to clear it. The heading above the results describes the current selection, for example "Parties this weekend" with the dates and count.
@@ -19,6 +20,8 @@ The daily feed of Turkish events across the UK, currently covering London, refre
 | `data/events.json` | The generated feed |
 | `data/events.js` | The same feed as a script, so the page also works when opened from disk |
 | `data/curated.json` | Hand-checked events from sources other than Eventbrite |
+| `data/restaurants.json` | Hand-picked, well-known Turkish restaurants (from London food guides) shown near event venues; `data/restaurants.js` is generated from it |
+| `event.html`, `event.js` | The event details page |
 | `data/excluded.json` | Eventbrite event ids to hide (false matches) |
 | `scripts/update_events.py` | Scrapes Eventbrite (venue coordinates included), filters for Turkish events, merges curated events, geocodes curated venues by postcode via postcodes.io, writes the feed |
 | `REFRESH.md` | Steps for the daily morning refresh |
