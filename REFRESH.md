@@ -134,6 +134,7 @@ For each event that is **not** already in `data/events.json`, add an object to `
   "category": "Music | Party | Talk | Workshop | Exhibition | Tour | Film | Theatre & comedy | Sport | Faith & spiritual | Festival | Official & embassy | Business | Community | Food & drink | Culture",
   "summary": "One or two plain sentences.",
   "url": "Most specific event or ticket page",
+  "image": "https://… the event's own picture (optional)",
   "source": "Where you found it"
 }
 ```
@@ -142,6 +143,11 @@ Rules:
 
 - Include only events whose date and year you have confirmed on a page. Skip listings with no year, or with a weekday that doesn't match the date.
 - Leave fields empty rather than guessing.
+- **Images:**
+  - Set `"image"` to the event's own picture when the page has one. Usually that's the page's share image (`og:image`) or the poster or flyer on the event page.
+  - Use an absolute `https://` link to the image file, and only an image of that event, its artist or its venue.
+  - Never use a logo, a generic stock photo or an image from a news article about several events.
+  - If you leave it out, the script looks up the page's `og:image` itself (cached in `data/image_cache.json`). Events that still have no image get a placeholder in their category colour with the category icon.
 - Only list events that the public can attend, by ticket, registration or free entry. Skip invitation-only receptions.
 - `lat`/`lng` are optional. Include the postcode in `address` and the script looks it up on postcodes.io, or reuses the location of an Eventbrite event at the same venue. Only set `lat`/`lng` yourself for a venue with no postcode, and only if you've checked them.
 - Remove curated events that ended before today.

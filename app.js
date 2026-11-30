@@ -202,6 +202,14 @@
 
   const detailUrl = (e) => `event.html?id=${encodeURIComponent(e.id)}`;
 
+  const NEXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // Event image, or a placeholder in the category colour with its icon. Broken images swap to the
+  // placeholder too (see the error listener below).
+  const media = (e, cls) => e.image
+    ? `<span class="${cls}"><img class="ev-img" src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cat="${esc(e.category)}"></span>`
+    : `<span class="${cls} ph" style="--c: ${cvar(e.category)}">${window.CAT_ICON ? window.CAT_ICON(e.category) : ""}</span>`;
+
   const EXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg>';
 
   // "View" (far right) opens the organiser's own page, which is the place to confirm details and buy tickets.
@@ -209,7 +217,7 @@
     return `<div class="ev-actions">
       <a class="act" href="${esc(gcalLink(e))}" target="_blank" rel="noopener" aria-label="Add ${esc(e.title)} to Google Calendar">${CAL_SVG}<span class="long">Add to calendar</span><span class="short" aria-hidden="true">Calendar</span></a>
       ${hasPlace(e) ? `<a class="act" href="${esc(gmapsUrl(e))}" target="_blank" rel="noopener" aria-label="Open ${esc(e.venue || "the venue")} in Google Maps">${MAP_SVG}<span class="long">Venue on map</span><span class="short" aria-hidden="true">Map</span></a>` : ""}
-      ${e.url ? `<a class="act primary" href="${esc(eventUrl(e.url))}" target="_blank" rel="noopener" aria-label="View event: ${esc(e.title)} (opens the organiser's page)">View${EXT_SVG}</a>` : ""}
+      <a class="act primary" href="${detailUrl(e)}" aria-label="View details: ${esc(e.title)}">View${NEXT_SVG}</a>
     </div>`;
   }
 
@@ -226,6 +234,7 @@
       ? `<a href="${esc(gmapsUrl(e))}" target="_blank" rel="noopener">${esc(place(e))}</a>`
       : esc(place(e));
     return `<article class="row" style="--c: ${cvar(e.category)}">
+      <a class="row-media-link" href="${detailUrl(e)}" tabindex="-1" aria-hidden="true">${media(e, "row-media")}</a>
       <div class="time">${time}<span class="ev-tag cat" title="${esc(e.category)}">${dot(e.category)}${esc(TAG_LABEL[e.category] || e.category)}</span></div>
       <div class="ev-main">
         <h3 class="ev-title">${title}</h3>
@@ -243,7 +252,7 @@
       ? esc(e.schedule || "Bookable any day")
       : `${e.start > todayIso ? `From ${esc(fmtShort.format(parse(e.start)))} to` : "Until"} ${esc(fmtShort.format(parse(e.end)))}`;
     const extra = [e.duration, e.price].filter(Boolean).join(", ");
-    const inner = `<span class="tile-until">${when}</span>
+    const inner = `${media(e, "tile-media")}<span class="tile-until">${when}</span>
       <span class="tile-title">${esc(e.title)}</span>
       <span class="tile-where">${esc(place(e))}</span>
       ${extra ? `<span class="tile-extra">${esc(extra)}</span>` : ""}
@@ -513,6 +522,16 @@
     else renderMap();
     addReadMore();
   }
+
+  // A hotlinked image that fails to load becomes the category placeholder.
+  document.addEventListener("error", (ev) => {
+    const img = ev.target;
+    if (!(img instanceof HTMLImageElement) || !img.classList.contains("ev-img")) return;
+    const box = img.parentElement, cat = img.dataset.cat;
+    box.classList.add("ph");
+    box.style.setProperty("--c", cvar(cat));
+    box.innerHTML = window.CAT_ICON ? window.CAT_ICON(cat) : "";
+  }, true);
 
   // ---------- "Show more" for summaries cut off at two lines ----------
   // Only summaries that actually overflow get the toggle; it is re-checked when the width changes.

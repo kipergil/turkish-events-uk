@@ -189,6 +189,7 @@ def from_eventbrite(r):
         "category": eventbrite_category(r, title, summary, tags),
         "summary": summary[:600],
         "url": canonical_url(url),
+        "image": (r.get("image") or {}).get("url") or "",
         "source": "Eventbrite",
     }
 
@@ -363,6 +364,7 @@ def scrape_londrakultur():
             break
         for card in cards:
             link = re.search(r'<h2><a href="([^"]+)">(.*?)</a></h2>', card, re.S)
+            img = re.search(r'<img[^>]+src="(https://[^"]+)"', card)
             spans = [clean(re.sub(r"<[^>]+>", " ", x)) for x in re.findall(r"<span>(.*?)</span>", card, re.S)]
             summary = re.search(r"</div>\s*<p>(.*?)</p>", card, re.S)
             if not link or not spans:
@@ -393,6 +395,7 @@ def scrape_londrakultur():
                 "category": categorize(f"{title} {text}"),
                 "summary": (f"{text} {note}".strip())[:600],
                 "url": link.group(1),
+                "image": img.group(1) if img else "",
                 "source": "Londra Kültür Kulübü",
             })
     print(f"  {len(found)} event(s)")
@@ -457,6 +460,57 @@ def add_coordinates(curated, scraped):
 
 def norm_title(t):
     return re.sub(r"[^a-z0-9ğüşöçı]+", "", t.lower())[:40]
+
+
+# ---------- Event images ----------
+# Listings without an image get the event page's share image (og:image / twitter:image).
+# Results are cached in data/image_cache.json so pages aren't fetched every day.
+IMAGE_FETCH_LIMIT = 30          # new pages to look at per run
+IMAGE_RETRY_DAYS = 14           # look again at pages that had no image after this long
+IMAGE_SKIP_HOSTS = ("getyourguide.", "espn.com")  # block automated access / no useful image
+OG_IMAGE = re.compile(
+    r'<meta[^>]+(?:property|name)=["\'](?:og:image(?::secure_url)?|twitter:image)["\'][^>]*content=["\']([^"\']+)["\']'
+    r'|<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']', re.I)
+
+
+def fill_images(events, today):
+    path = DATA / "image_cache.json"
+    cache = json.loads(path.read_text()) if path.exists() else {}
+    fetched = 0
+    for ev in events:
+        url = ev.get("url") or ""
+        if ev.get("image") or not url.startswith("http") or any(h in url for h in IMAGE_SKIP_HOSTS):
+            continue
+        hit = cache.get(url)
+        if hit and (hit.get("image") or (dt.date.fromisoformat(today) - dt.date.fromisoformat(hit["checked"])).days < IMAGE_RETRY_DAYS):
+            ev["image"] = hit.get("image", "")
+            continue
+        if fetched >= IMAGE_FETCH_LIMIT:
+            continue
+        fetched += 1
+        image = ""
+        try:
+            m = OG_IMAGE.search(fetch(url)[:200000])
+            if m:
+                cand = html.unescape(m.group(1) or m.group(2)).strip()
+                cand = urllib.parse.urljoin(url, cand)
+                if cand.startswith("https://"):
+                    image = cand
+        except Exception as e:
+            print(f"  ! image lookup failed for {url}: {e}", file=sys.stderr)
+        cache[url] = {"image": image, "checked": today}
+        ev["image"] = image
+    path.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    # A page image shared by differently titled events (e.g. one news article announcing several
+    # concerts) probably shows only one of them, so those events fall back to the placeholder.
+    from_page = [e for e in events if e.get("image") and e.get("url") in cache]
+    titles_by_image = {}
+    for e in from_page:
+        titles_by_image.setdefault(e["image"], set()).add(e["title"].strip().lower())
+    for e in from_page:
+        if len(titles_by_image[e["image"]]) > 1:
+            e["image"] = ""
+    print(f"  images: {sum(1 for e in events if e.get('image'))}/{len(events)} have one ({fetched} pages looked up)")
 
 
 RECURRING_WINDOW_DAYS = 30   # how far ahead a bookable-any-day tour is shown
@@ -537,6 +591,8 @@ def main():
     scraped = scraped + fixtures
 
     apply_category_overrides(curated + scraped)
+    print("Images:")
+    fill_images(curated + scraped, today)
 
     # Curated first so hand-checked details win over scraped duplicates.
     merged, seen_keys = [], set()
