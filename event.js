@@ -18,7 +18,7 @@
   const CAT_VAR = {
     Music: "music", Party: "party", Talk: "talk", Workshop: "workshop", Exhibition: "exhibition", Film: "film",
     Business: "business", Festival: "festival", Community: "community", "Food & drink": "food",
-    "Theatre & comedy": "comedy", "Faith & spiritual": "faith", "Official & embassy": "official", Sport: "sport", Culture: "culture",
+    "Theatre & comedy": "comedy", "Faith & spiritual": "faith", "Official & embassy": "official", Sport: "sport", Tour: "tour", Culture: "culture",
   };
   const cvar = (cat) => `var(--c-${CAT_VAR[cat] || "culture"})`;
   const UTM = { utm_source: "turkish-events-uk", utm_medium: "referral" };
@@ -81,7 +81,9 @@
 
   document.title = `${ev.title}: Turkish Events UK`;
   const long = spanDays(ev) >= 2;
-  const when = long
+  const when = ev.recurring
+    ? (ev.schedule || "Bookable any day")
+    : long
     ? `${fmtShort.format(parse(ev.start))} to ${fmtLong.format(parse(ev.end))}`
     : `${fmtLong.format(parse(ev.start))}${ev.time ? `, ${ev.time}` : ""}`;
   const place = ev.online ? "Online event" : [ev.venue, ev.address, ev.area].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", ");
@@ -121,7 +123,10 @@
       <p class="ev-tag cat"><span class="dot" aria-hidden="true"></span>${esc(ev.category)}</p>
       <h1 class="event-title">${esc(ev.title)}</h1>
       <dl class="event-facts">
-        <div><dt>When</dt><dd>${esc(when)}${long && ev.start <= iso(today) ? " (on now)" : ""}</dd></div>
+        <div><dt>When</dt><dd>${esc(when)}${long && !ev.recurring && ev.start <= iso(today) ? " (on now)" : ""}</dd></div>
+        ${ev.duration ? `<div><dt>Duration</dt><dd>${esc(ev.duration)}</dd></div>` : ""}
+        ${ev.price ? `<div><dt>Price</dt><dd>${esc(ev.price)}</dd></div>` : ""}
+        ${ev.language ? `<div><dt>Language</dt><dd>${esc(ev.language)}</dd></div>` : ""}
         <div><dt>Where</dt><dd>${hasPlace(ev) ? `<a href="${esc(mapsSearch([ev.venue, ev.address].filter(Boolean).join(", ") + ", London"))}" target="_blank" rel="noopener">${esc(place)}</a>` : esc(place)}</dd></div>
         ${ev.source ? `<div><dt>Listed by</dt><dd>${esc(ev.source)}</dd></div>` : ""}
       </dl>

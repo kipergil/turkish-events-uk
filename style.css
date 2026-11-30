@@ -33,6 +33,7 @@
   --c-faith: #8A5A12;
   --c-official: #3A4A6B;
   --c-sport: #1A7FBF;
+  --c-tour: #8C4A2F;
   --c-culture: #566079;
 
   --radius-sheet: 14px;
@@ -70,6 +71,7 @@
     --c-faith: #E2B36A;
     --c-official: #B4C2E0;
     --c-sport: #79C6F2;
+    --c-tour: #E39A7A;
     --c-culture: #A6AEC6;
     color-scheme: dark;
   }
@@ -302,6 +304,7 @@ main { padding-top: 8px; padding-bottom: 48px; outline: none; }
 .tile .ev-tag { font-size: .8125rem; }
 .tile-title { font-weight: 680; font-size: 1.0625rem; line-height: 1.25; }
 .tile-where { color: var(--muted); font-size: .875rem; margin-top: auto; }
+.tile-extra { color: var(--ink); font-size: .8125rem; font-weight: 600; }
 
 /* ---------- Agenda ---------- */
 .day {

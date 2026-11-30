@@ -75,7 +75,8 @@ CATEGORIES = [  # first match wins, so the more specific kinds come first
              r"söyleşi|soyleşi|konferans|sunum|kitap tanıtım|imza günü"),
     ("Film", r"film|cinema|sinema|screening|movie|documentary"),
     ("Festival", r"festival|\bfair\b|bazaar|şenlik|carnival|karnaval|kermes|street party"),
-    ("Exhibition", r"exhibition|gallery|museum|\btour\b|installation|on view|retrospective|sergi|galeri|müze"),
+    ("Tour", r"walking tour|city tour|guided tour|museum tour|gallery tour|food tour|day trip|\btour\b|gezi turu|rehberli|şehir turu"),
+    ("Exhibition", r"exhibition|gallery|museum|installation|on view|retrospective|sergi|galeri|müze"),
     ("Workshop", r"workshop|class|course|lesson|masterclass|atölye|atolye|learn|craft|ebru|calligraphy|mosaic"),
     ("Party", r"party|club|night|dj|rave|house|disco|dance|eve\b|gala|meyhane|parti"),
     ("Music", r"concert|music|live|band|sing|recital|sufi|sema|jazz|orchestra|konser|şarkı|acoustic|performance|listening"),
@@ -127,7 +128,7 @@ EVENTBRITE_FORMATS = {
     "Screening": "Film",
     "Festival or Fair": "Festival",
     "Party or Social Gathering": "Party",
-    "Tour": "Exhibition",
+    "Tour": "Tour",
     "Expo": "Business",
     "Networking": "Business",
 }
@@ -458,6 +459,33 @@ def norm_title(t):
     return re.sub(r"[^a-z0-9ğüşöçı]+", "", t.lower())[:40]
 
 
+RECURRING_WINDOW_DAYS = 30   # how far ahead a bookable-any-day tour is shown
+RECURRING_RECHECK_DAYS = 90  # drop a recurring listing nobody has re-checked for this long
+
+
+def roll_recurring(curated, today):
+    """Tours and other experiences bookable on any day have "recurring": true and a "checked" date
+    (YYYY-MM-DD) instead of fixed dates. They are shown from today across a rolling window, and
+    dropped once their "checked" date is older than RECURRING_RECHECK_DAYS, so a tour that stops
+    running can't linger on the site."""
+    out = []
+    t = dt.date.fromisoformat(today)
+    for ev in curated:
+        if not ev.get("recurring"):
+            out.append(ev)
+            continue
+        try:
+            checked = dt.date.fromisoformat(ev.get("checked", ""))
+        except ValueError:
+            print(f"  ! recurring listing without a valid 'checked' date, skipped: {ev.get('id')}", file=sys.stderr)
+            continue
+        if (t - checked).days > RECURRING_RECHECK_DAYS:
+            print(f"  ! recurring listing not re-checked for over {RECURRING_RECHECK_DAYS} days, dropped: {ev.get('id')}", file=sys.stderr)
+            continue
+        out.append({**ev, "start": today, "end": (t + dt.timedelta(days=RECURRING_WINDOW_DAYS)).isoformat()})
+    return out
+
+
 def apply_category_overrides(events):
     """data/overrides.json fixes categories the automatic rules get wrong, e.g. an organiser
     filing a talk series as a party. Each rule: {"title": "<regex>", "category": "<name>"}
@@ -497,6 +525,7 @@ def main():
 
     curated_path = DATA / "curated.json"
     curated = json.loads(curated_path.read_text()) if curated_path.exists() else []
+    curated = roll_recurring(curated, today)
     for ev in curated:
         ev.setdefault("end", ev["start"])
         ev.setdefault("source", "Curated")

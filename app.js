@@ -22,7 +22,7 @@
   const CAT_VAR = {
     Music: "music", Party: "party", Talk: "talk", Workshop: "workshop", Exhibition: "exhibition", Film: "film",
     Business: "business", Festival: "festival", Community: "community", "Food & drink": "food",
-    "Theatre & comedy": "comedy", "Faith & spiritual": "faith", "Official & embassy": "official", Sport: "sport", Culture: "culture",
+    "Theatre & comedy": "comedy", "Faith & spiritual": "faith", "Official & embassy": "official", Sport: "sport", Tour: "tour", Culture: "culture",
   };
   // One colour per category, used for chips, rows, tiles, calendar entries and map pins alike.
   const cvar = (cat) => `var(--c-${CAT_VAR[cat] || "culture"})`;
@@ -33,7 +33,7 @@
     Music: "Music", Party: "Parties", Talk: "Talks", Workshop: "Workshops", Exhibition: "Exhibitions", Film: "Films",
     Business: "Business events", Festival: "Festivals", Community: "Community events", "Food & drink": "Food and drink",
     "Theatre & comedy": "Theatre and comedy", "Faith & spiritual": "Faith and spiritual gatherings",
-    "Official & embassy": "Official and embassy events", Sport: "Sport", Culture: "Cultural events",
+    "Official & embassy": "Official and embassy events", Sport: "Sport", Tour: "Tours", Culture: "Cultural events",
   };
   const WHEN_PHRASE = {
     any: "coming up", today: "today", tomorrow: "tomorrow", weekend: "this weekend",
@@ -238,9 +238,15 @@
 
   // Exhibitions and courses that are already running: compact tiles in their own strip.
   function tile(e) {
-    const inner = `<span class="tile-until">${e.start > todayIso ? `From ${esc(fmtShort.format(parse(e.start)))} to` : "Until"} ${esc(fmtShort.format(parse(e.end)))}</span>
+    // Bookable-any-day tours show their schedule instead of a closing date.
+    const when = e.recurring
+      ? esc(e.schedule || "Bookable any day")
+      : `${e.start > todayIso ? `From ${esc(fmtShort.format(parse(e.start)))} to` : "Until"} ${esc(fmtShort.format(parse(e.end)))}`;
+    const extra = [e.duration, e.price].filter(Boolean).join(", ");
+    const inner = `<span class="tile-until">${when}</span>
       <span class="tile-title">${esc(e.title)}</span>
       <span class="tile-where">${esc(place(e))}</span>
+      ${extra ? `<span class="tile-extra">${esc(extra)}</span>` : ""}
       <span class="tile-foot"><span class="ev-tag cat">${dot(e.category)}${esc(e.category)}</span><span class="tile-view">Details</span></span>`;
     // Tiles open the details page, like event titles.
     return `<a class="tile" style="--c: ${cvar(e.category)}" href="${detailUrl(e)}">${inner}</a>`;
@@ -293,7 +299,7 @@
       html += `<section class="strip" aria-labelledby="strip-title">
         <div class="strip-head">
           <h2 class="section-title" id="strip-title">${esc(stripTitle(from))}</h2>
-          <p class="section-note">Already open, so you can drop in on any day they run</p>
+          <p class="section-note">Already open or bookable any day, so you can go whenever suits you</p>
         </div>
         <div class="tiles">${ongoing.map(tile).join("")}</div>
       </section>`;
@@ -315,7 +321,8 @@
 
   // "Exhibitions and courses on now", "Workshops running next week"
   function stripTitle(from) {
-    const what = state.cat === "All" ? "Exhibitions and courses" : CAT_PHRASE[state.cat] || state.cat;
+    const what = state.cat === "All" ? "Exhibitions, courses and tours" : CAT_PHRASE[state.cat] || state.cat;
+    if (state.cat === "Tour") return "Tours you can book any day";
     if (from === todayIso) return state.when === "any" ? `${what} on now` : `${what} on ${WHEN_PHRASE[state.when]}`;
     return `${what} still running ${WHEN_PHRASE[state.when]}`;
   }
@@ -397,7 +404,7 @@
     const running = all.filter((e) => spanDays(e) >= 2);
     $("#dayList").innerHTML = `<h3 class="section-title">${esc(fmtLong.format(parse(state.sel)))}</h3>` +
       (dated.length ? `<div class="sheet">${dated.map(row).join("")}</div>` : `<p class="section-note">No one-off events on this day.</p>`) +
-      (running.length ? `<h3 class="section-title">Exhibitions and courses on this day</h3><div class="tiles">${running.map(tile).join("")}</div>` : "");
+      (running.length ? `<h3 class="section-title">Exhibitions, courses and tours on this day</h3><div class="tiles">${running.map(tile).join("")}</div>` : "");
   }
 
   // ---------- map view ----------
