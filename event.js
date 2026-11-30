@@ -29,6 +29,7 @@
       return u.toString();
     } catch { return raw; }
   }
+  const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "the organiser's site"; } };
   const hasPlace = (e) => !e.online && (e.venue || e.address || e.lat != null);
   const mapsSearch = (text) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(text);
   function gcalLink(e) {
@@ -120,6 +121,9 @@
 
   root.innerHTML = `
     <article class="event-detail" style="--c: ${cvar(ev.category)}">
+      ${ev.image
+        ? `<span class="hero-media"><img class="ev-img" src="${esc(ev.image)}" alt="" decoding="async" referrerpolicy="no-referrer"></span>`
+        : `<span class="hero-media ph">${window.CAT_ICON ? window.CAT_ICON(ev.category) : ""}</span>`}
       <p class="ev-tag cat"><span class="dot" aria-hidden="true"></span>${esc(ev.category)}</p>
       <h1 class="event-title">${esc(ev.title)}</h1>
       <dl class="event-facts">
@@ -134,11 +138,14 @@
         <a class="act" href="${esc(gcalLink(ev))}" target="_blank" rel="noopener">${ICON.cal}<span class="long">Add to calendar</span><span class="short" aria-hidden="true">Calendar</span></a>
         ${hasPlace(ev) ? `<a class="act" href="${esc(mapsSearch([ev.venue, ev.address].filter(Boolean).join(", ") + ", London"))}" target="_blank" rel="noopener">${ICON.pin}<span class="long">Venue on map</span><span class="short" aria-hidden="true">Map</span></a>` : ""}
         <button type="button" class="act" id="copyLink">${ICON.link}<span class="long">Copy link</span><span class="short" aria-hidden="true">Link</span></button>
-        ${ev.url ? `<a class="act primary" href="${esc(eventUrl(ev.url))}" target="_blank" rel="noopener" aria-label="View event on the organiser's page">View${ICON.ext}</a>` : ""}
       </div>
       <p class="copy-status" id="copyStatus" role="status"></p>
+      ${ev.url ? `<div class="origin-cta">
+        <a class="origin-btn" href="${esc(eventUrl(ev.url))}" target="_blank" rel="noopener">Open original event${ICON.ext}</a>
+        <p>Tickets, booking and the latest details are on ${esc(hostOf(ev.url))}. Opens in a new tab.</p>
+      </div>` : ""}
       ${ev.summary && ev.summary.trim().toLowerCase() !== ev.title.trim().toLowerCase() ? `<div class="event-desc"><h2>About this event</h2><p>${esc(ev.summary)}</p>
-        <p class="event-check">Details can change. Check the organiser's page with <strong>View</strong> before you go or buy tickets.</p></div>` : ""}
+        <p class="event-check">Details can change. Check the organiser's page with <strong>Open original event</strong> before you go or buy tickets.</p></div>` : ""}
     </article>
 
     ${hasPlace(ev) && ev.lat != null ? `<section class="event-section" aria-labelledby="mapTitle">
@@ -167,6 +174,13 @@
       </div>
       <a class="support-cta" href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">${ICON.cup}Buy me a coffee</a>
     </aside>`;
+
+  const heroImg = document.querySelector(".hero-media img");
+  if (heroImg) heroImg.addEventListener("error", () => {
+    const box = heroImg.parentElement;
+    box.classList.add("ph");
+    box.innerHTML = window.CAT_ICON ? window.CAT_ICON(ev.category) : "";
+  });
 
   // ---------- copy / share link ----------
   $("#copyLink").addEventListener("click", async () => {
