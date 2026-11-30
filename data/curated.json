@@ -98,19 +98,6 @@
   "source": "Eventbrite"
  },
  {
-  "id": "edis-outernet-2026",
-  "title": "Edis: UK & Europe Tour 2026",
-  "start": "2026-11-29",
-  "time": "19:00",
-  "venue": "HERE at Outernet",
-  "area": "",
-  "address": "",
-  "category": "Music",
-  "summary": "Turkish pop star Edis plays London on his UK and Europe tour.",
-  "url": "https://www.songkick.com/concerts/43210829-edis-at-outernet",
-  "source": "Songkick"
- },
- {
   "id": "tan-tasci-indigo-2026",
   "title": "Tan Taşçı live in London",
   "start": "2026-12-11",
@@ -358,5 +345,21 @@
   "summary": "A walking tour of the Ottoman legacy in Britain: the 1793 embassy of Yusuf Agah Effendi, Ottoman objects such as a cannon and a stolen Chelengk, and the most important Ottoman visitor to Britain in the 1800s.",
   "url": "https://www.halaltourismbritain.com/guided-tours/ottomans-britain-tour/",
   "source": "Halal Tourism Britain"
+ },
+ {
+  "id": "larta-2027",
+  "title": "LARTA: The London Antique Rug and Textile Art Fair 2027",
+  "start": "2027-01-19",
+  "end": "2027-01-24",
+  "time": "",
+  "endTime": "",
+  "venue": "Evolution London, Battersea Park",
+  "online": false,
+  "area": "Battersea",
+  "address": "Battersea Park, London SW11 4NJ",
+  "category": "Exhibition",
+  "summary": "The UK's annual fair for antique rugs and textile art, with dealers showing weavings from Turkey, the Caucasus, Persia, Central Asia and beyond. Entry £20, free after 4pm.",
+  "url": "https://www.cornucopia.net/events/larta-the-london-antique-rug-and-textile-fair-2027/",
+  "source": "Cornucopia What's on"
  }
 ]
