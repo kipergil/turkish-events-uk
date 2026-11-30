@@ -58,6 +58,30 @@ Work through every group below. Within a group, check the sources that are most 
 - Türkiye Tourism (GoTürkiye), Turkish Airlines and Turkish trade bodies (DEİK, MÜSİAD UK, TÜSİAD UK) for receptions and promotions
 - National days and commemorations: 29 October (Republic Day), 10 November (Atatürk commemoration), 23 April, 19 May, 30 August, 18 March (Çanakkale). Many are invitation-only; list only public ones.
 
+### Tours (bookable any day)
+
+Turkish tours that run on any day rather than on one date. Examples: London city or museum tours with a Turkish-speaking guide, Ottoman-heritage walks, Turkish food tours (e.g. Green Lanes), and day trips with Turkish guides.
+
+- **Where to look:**
+  - Withlocals, GetYourGuide, Viator, Civitatis, ToursByLocals and Airbnb Experiences: search "Turkish" plus "London".
+  - Guide London (Blue Badge guides who speak Turkish).
+  - Halal Tourism Britain / Muslim History Tours ("Ottomans in Britain").
+  - Open House and Open City programmes.
+  - Turkish-language travel sites: search "Türkçe rehberli Londra turu".
+- **How to save one:** add it to `data/curated.json` with `"recurring": true` and `"checked": "YYYY-MM-DD"` (today), instead of fixed dates. The script shows it from today for the next 30 days.
+- **Extra fields to fill in when the page states them:**
+  - `"schedule"` (e.g. "Daily at 10:00", "Any day, private tour (book ahead)")
+  - `"duration"`
+  - `"price"` (as written, e.g. "From €78")
+  - `"language"` (e.g. "Turkish available", "English")
+- **Category:** use `"category": "Tour"`.
+- **Rules:**
+  - Only list a tour if its booking page loads and shows it's offered now. For a language claim, the page must list Turkish.
+  - Pages you can't load (some booking sites block automated access) are skipped, not guessed.
+  - Each day, re-check a few existing tours and update their `"checked"` date. A tour not re-checked for 90 days drops off the site automatically.
+  - Remove tours whose page is gone or no longer offers Turkish.
+- **One-off tours:** for a tour on a specific date (e.g. a Turkish-language museum tour on Eventbrite), use normal `start`/`end` dates instead.
+
 ### Sport
 
 The script already finds football matches in London involving a Turkish club or the national team (Champions League, Europa League, Conference League, women's Champions League, Nations League, qualifiers and friendlies), and Eventbrite match screenings. Check the rest by hand:
@@ -107,7 +131,7 @@ For each event that is **not** already in `data/events.json`, add an object to `
   "address": "Street, postcode",
   "lat": 51.5,
   "lng": -0.12,
-  "category": "Music | Party | Talk | Workshop | Exhibition | Film | Theatre & comedy | Sport | Faith & spiritual | Festival | Official & embassy | Business | Community | Food & drink | Culture",
+  "category": "Music | Party | Talk | Workshop | Exhibition | Tour | Film | Theatre & comedy | Sport | Faith & spiritual | Festival | Official & embassy | Business | Community | Food & drink | Culture",
   "summary": "One or two plain sentences.",
   "url": "Most specific event or ticket page",
   "source": "Where you found it"
