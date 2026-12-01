@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advent Calendar: Turkish Events UK</title>
+  <meta name="description" content="A Turkish London advent calendar: open a door every December day to find a Turkish restaurant to try, and what's on nearby.">
+  <meta property="og:title" content="Turkish London Advent Calendar">
+  <meta property="og:description" content="Open a door every day in December to find a Turkish restaurant in London to try, plus the Turkish events on that day.">
+  <meta name="theme-color" content="#0B1440">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="advent.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="4c596162-7a51-4b0e-a334-fc88eb0e720a" data-domains="turkish-events-uk.vercel.app"></script>
+</head>
+<body class="advent-body">
+  <a class="skip" href="#calendar">Skip to the calendar</a>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <header class="adv-head wrap">
+    <p class="adv-home"><a href="./">Turkish Events UK</a></p>
+    <h1 class="adv-title">
+      <span class="adv-kicker">Aralık 2026 · December</span>
+      The Turkish London<br>Advent Calendar
+    </h1>
+    <p class="adv-lede">One door a day, one Turkish restaurant behind it. Your calendar is shuffled just for you, so your neighbour's door 7 hides something different. Doors you open stay open on this device.</p>
+    <button type="button" class="nazar" id="nazar" aria-label="Nazar boncuğu, the evil eye bead">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#1F4FD8"/>
+        <circle cx="32" cy="32" r="21" fill="#F6F3EA"/>
+        <circle cx="32" cy="32" r="13" fill="#4FB8E8"/>
+        <circle class="pupil" cx="32" cy="32" r="7" fill="#0B1440"/>
+        <circle cx="27" cy="26" r="2.6" fill="#fff" opacity=".9"/>
+        <path class="lid" d="M2 32h60" stroke="#1F4FD8" stroke-width="0" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="wrap">
+    <div class="progress" aria-live="polite">
+      <div class="progress-bar"><span id="progressFill"></span></div>
+      <p id="progressText">0 of 24 doors open</p>
+    </div>
+
+    <section class="board" aria-label="Advent calendar doors">
+      <div class="board-frame">
+        <div class="calendar" id="calendar"></div>
+      </div>
+      <div class="cat" id="cat" aria-hidden="true">
+        <svg viewBox="0 0 80 60"><g fill="#E9A24A" stroke="#7A4A16" stroke-width="2" stroke-linejoin="round"><path d="M14 58V28l-6-16 14 9h20l14-9-6 16v30z"/><path d="M58 50c10 0 16-6 16-14" fill="none" stroke-width="5" stroke="#E9A24A"/></g><g fill="#0B1440"><ellipse class="cat-eye" cx="27" cy="34" rx="3" ry="4"/><ellipse class="cat-eye" cx="43" cy="34" rx="3" ry="4"/></g><path d="M33 41l2 2 2-2" fill="none" stroke="#7A4A16" stroke-width="2" stroke-linecap="round"/><path d="M24 44h-12M24 46l-11 4M46 44h12M46 46l11 4" stroke="#7A4A16" stroke-width="1.2"/></svg>
+      </div>
+    </section>
+
+    <p class="eggs" id="eggs" title="Psst. There are secrets on this page.">🥚 Easter eggs found: <b id="eggCount">0</b> / 7</p>
+  </main>
+
+  <dialog class="reveal" id="reveal" aria-labelledby="revealName">
+    <form method="dialog" class="reveal-close-form"><button class="reveal-close" aria-label="Close">×</button></form>
+    <div class="reveal-art" id="revealArt" aria-hidden="true"></div>
+    <p class="reveal-day" id="revealDay"></p>
+    <h2 id="revealName"></h2>
+    <p class="reveal-meta" id="revealMeta"></p>
+    <p class="reveal-note" id="revealNote"></p>
+    <p class="reveal-address" id="revealAddress"></p>
+    <div class="reveal-actions" id="revealActions"></div>
+    <div class="reveal-events" id="revealEvents"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+
+  <footer class="foot adv-foot">
+    <div class="wrap">
+      <p>Restaurants come from well-known London food guides; check opening hours before you visit. Events are gathered from public event pages, so check the organiser's page before you go.</p>
+      <p class="foot-links"><a href="./">All events</a><a href="restaurants.html">All restaurants</a><a href="explore.html">Big map</a><button type="button" class="linkish" id="resetBtn">Close all my doors</button></p>
+    </div>
+  </footer>
+
+  <script src="data/events.js"></script>
+  <script src="data/restaurants.js"></script>
+  <script src="advent.js"></script>
+</body>
+</html>
