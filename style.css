@@ -792,3 +792,25 @@ main { padding-top: 8px; padding-bottom: 48px; outline: none; }
   .big-map { height: calc(100dvh - 150px); }
 }
 .explore-head { margin-bottom: 0; }
+
+/* ---------- Button row of page links (About page) ---------- */
+.page-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 0; }
+.page-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px;
+  border-radius: var(--radius-control); border: 1px solid var(--line); background: var(--sheet); color: var(--ink);
+  text-decoration: none; font-weight: 650; font-size: .9375rem; white-space: nowrap;
+}
+.page-btn svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.page-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+.page-btn:hover svg { color: inherit; }
+.page-btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.page-btn.primary svg { color: inherit; }
+.page-btn.primary:hover { background: color-mix(in srgb, var(--cobalt) 86%, #000); color: #fff; }
+.page-btn .short, .page-btn .tiny { display: none; }
+@media (max-width: 359px) { .page-btn .mid { display: none; } .page-btn .tiny { display: inline; } }
+@media (max-width: 559px) {
+  .page-links { flex-wrap: nowrap; }
+  .page-btn { padding: 0 12px; font-size: .875rem; gap: 6px; }
+  .page-btn .long { display: none; }
+  .page-btn .short { display: inline; }
+}
