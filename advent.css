@@ -1,0 +1,297 @@
+/* Advent calendar: a winter night over İznik tiles.
+   The page keeps the site's palette but always sits on a deep cobalt night sky. */
+
+.advent-body {
+  --night: #0B1440;
+  --night-2: #13205C;
+  --cream: #F6F1E4;
+  --gold: #E8B54A;
+  --gold-deep: #B7790B;
+  --tile-cobalt: #2348B8;
+  --tile-turq: #0F7F88;
+  --tile-red: #B42F27;
+  --tile-white: #F3F5FA;
+  --adv-ink: #F4F6FC;
+  --adv-muted: #B9C2E0;
+  --door-ink: #16224A;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #2A3D9A 0%, transparent 60%),
+    radial-gradient(900px 500px at 0% 20%, #1B2A72 0%, transparent 55%),
+    var(--night);
+  background-attachment: fixed;
+  color: var(--adv-ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- Header ---------- */
+.adv-head { position: relative; padding-top: 28px; padding-bottom: 8px; padding-right: 96px; }
+.adv-home { margin: 0 0 22px; font-weight: 650; }
+.adv-home a { color: var(--adv-muted); text-decoration: none; }
+.adv-home a::before { content: "← "; }
+.adv-home a:hover { color: var(--adv-ink); }
+.adv-title {
+  margin: 0; color: var(--adv-ink);
+  font-size: clamp(2.1rem, 6vw, 3.9rem); line-height: 1.02;
+}
+.adv-kicker {
+  display: block; margin-bottom: 10px;
+  font-size: .9rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold);
+}
+.adv-lede { margin: 14px 0 0; max-width: 40rem; color: var(--adv-muted); font-size: 1.0625rem; line-height: 1.5; }
+
+.nazar {
+  position: absolute; right: 16px; top: 64px;
+  width: 72px; height: 72px; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 6px 18px rgba(79,184,232,.35));
+  animation: sway 6s ease-in-out infinite; transform-origin: 50% -40px;
+}
+.nazar::before { /* the string it hangs from */
+  content: ""; position: absolute; left: 50%; top: -80px; width: 1.5px; height: 82px; background: rgba(255,255,255,.35);
+}
+.nazar svg { width: 100%; height: 100%; display: block; }
+.nazar .pupil { transition: transform .2s; transform-origin: 32px 32px; }
+.nazar.blink svg { animation: blink .5s ease-in-out 3; }
+.nazar.mad .pupil { fill: #B42F27; }
+@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes blink { 50% { transform: scaleY(.08); } }
+
+/* ---------- Progress ---------- */
+.progress { display: flex; align-items: center; gap: 14px; margin: 26px 0 18px; }
+.progress-bar { flex: 1; max-width: 320px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+.progress-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #F6D58A); border-radius: inherit; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.progress p { margin: 0; color: var(--adv-muted); font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Board ---------- */
+.board { position: relative; }
+.board-frame {
+  position: relative;
+  padding: 18px;
+  border-radius: 22px;
+  background:
+    linear-gradient(var(--night-2), var(--night-2)) padding-box,
+    linear-gradient(135deg, var(--gold), #7A5310 40%, var(--gold) 70%, #7A5310) border-box;
+  border: 3px solid transparent;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: minmax(118px, auto);
+  grid-auto-flow: dense;
+  gap: 12px;
+  perspective: 1400px;
+}
+@media (max-width: 820px) { .calendar { grid-template-columns: repeat(5, 1fr); grid-auto-rows: minmax(104px, auto); } }
+@media (max-width: 620px) {
+  .calendar { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 104px; gap: 10px; }
+  .board-frame { padding: 10px; border-radius: 16px; }
+  .adv-head { padding-right: 16px; }
+  .nazar { width: 52px; height: 52px; top: 16px; }
+  .nazar::before { display: none; }
+}
+
+/* ---------- Door ---------- */
+.door {
+  position: relative; display: block; width: 100%; height: 100%; min-height: 0;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit; text-align: left;
+  transform-style: preserve-3d;
+  border-radius: 12px;
+}
+.door.tall { grid-row: span 2; }
+.door.big { grid-row: span 2; grid-column: span 2; }
+
+/* the little room behind the door */
+.door-inside {
+  position: absolute; inset: 0; border-radius: 12px; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #FFF6DA 0%, #F2DFAF 60%, #D8BC7A 100%);
+  box-shadow: inset 0 4px 14px rgba(70,40,0,.45);
+  display: grid; place-items: center; align-content: center; gap: 4px;
+  padding: 10px; text-align: center; color: #3B2A0B;
+}
+.door-inside .emoji { font-size: 2.2rem; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+.door.big .door-inside .emoji { font-size: 3.6rem; }
+.door-inside .rname { font-weight: 720; font-size: .875rem; line-height: 1.15; }
+.door-inside .rarea { font-size: .75rem; opacity: .75; }
+.door.big .door-inside .rname { font-size: 1.125rem; }
+.door:not(.open) .door-inside { visibility: hidden; transition: visibility 0s .9s; }
+
+/* the hinged leaf */
+.leaf {
+  position: absolute; inset: 0; border-radius: 12px;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform .95s cubic-bezier(.25,.9,.25,1.12);
+}
+.door.open .leaf { transform: rotateY(-108deg); }
+.door.peeking:not(.open) .leaf { transform: rotateY(-18deg); transition-duration: .35s; }
+.door.locked.shake .leaf { animation: rattle .5s; }
+@keyframes rattle { 20%,60% { transform: rotateY(-7deg); } 40%,80% { transform: rotateY(-2deg); } }
+
+.leaf-front, .leaf-back {
+  position: absolute; inset: 0; border-radius: 12px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.leaf-back {
+  transform: rotateY(180deg);
+  background: repeating-linear-gradient(45deg, #EADFC4 0 6px, #E2D4B3 6px 12px);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.06);
+}
+
+/* İznik-ish tile faces. --a is the glaze, --b the accent. */
+.leaf-front {
+  --a: var(--tile-cobalt); --b: var(--tile-white);
+  background-color: var(--a);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 9px, color-mix(in srgb, var(--b) 55%, transparent) 9px 10.5px, transparent 11px),
+    conic-gradient(from 45deg at 50% 50%, color-mix(in srgb, var(--b) 22%, transparent) 0 25%, transparent 0 50%, color-mix(in srgb, var(--b) 22%, transparent) 0 75%, transparent 0);
+  background-size: 34px 34px, 34px 34px;
+  background-position: center;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.14), inset 0 -10px 22px rgba(0,0,0,.25), 0 6px 14px rgba(0,0,0,.3);
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.leaf-front::after { /* glossy glaze */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255,255,255,.28) 0%, transparent 38%);
+  pointer-events: none;
+}
+.t-turq  .leaf-front { --a: var(--tile-turq); }
+.t-red   .leaf-front { --a: var(--tile-red); --b: #FCE7C6; }
+.t-white .leaf-front { --a: var(--tile-white); --b: var(--tile-cobalt); }
+.t-white .num { background: var(--tile-cobalt); color: #fff; }
+.door.big .leaf-front { --a: #7A5310; --b: var(--gold); background-color: #8C6114; }
+.door.big .num { background: var(--gold); color: #3B2A0B; width: 92px; height: 92px; font-size: 2.6rem; }
+
+.num {
+  position: relative; z-index: 1;
+  display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--cream); color: var(--door-ink);
+  font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 0 rgba(0,0,0,.25), inset 0 -3px 0 rgba(0,0,0,.08);
+  letter-spacing: -.02em;
+}
+.knob {
+  position: absolute; right: 9px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
+  border-radius: 50%; background: var(--gold); box-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+.door.today:not(.open) .leaf-front { animation: glow 2.2s ease-in-out infinite; }
+.door.today:not(.open)::after {
+  content: "Today"; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%) translateZ(30px);
+  background: var(--gold); color: #3B2A0B; font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 99px; pointer-events: none; z-index: 2;
+}
+@keyframes glow {
+  0%,100% { box-shadow: inset 0 0 0 2px rgba(255,255,255,.14), 0 0 0 0 rgba(232,181,74,0); }
+  50% { box-shadow: inset 0 0 0 2px rgba(255,255,255,.3), 0 0 26px 4px rgba(232,181,74,.65); }
+}
+.door:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.door:hover:not(.open):not(.locked) .leaf { transform: rotateY(-10deg); }
+
+/* evil-eye wiggle egg */
+.calendar.wiggle .door { animation: wig .4s ease-in-out 3; }
+@keyframes wig { 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+
+/* ---------- Street cat ---------- */
+.cat {
+  position: absolute; width: 74px; height: 56px; left: 40px; top: -46px; z-index: 3;
+  cursor: pointer; transform: translateY(60px); opacity: 0;
+  transition: transform .6s cubic-bezier(.2,.9,.3,1.3), opacity .3s;
+  pointer-events: none;
+}
+.cat svg { width: 100%; height: 100%; display: block; }
+.cat.out { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.cat .cat-eye { animation: catblink 4s infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes catblink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+
+/* ---------- Eggs counter ---------- */
+.eggs { margin: 22px 0 40px; text-align: center; color: var(--adv-muted); font-size: .875rem; }
+.eggs b { color: var(--gold); }
+
+/* ---------- Reveal dialog ---------- */
+.reveal {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 40px);
+  padding: 28px 24px 24px; border: 0; border-radius: 20px;
+  background: var(--cream); color: #22190A;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  overflow-y: auto;
+}
+.reveal[open] { animation: pop .45s cubic-bezier(.2,.9,.3,1.25); }
+.reveal::backdrop { background: rgba(5,10,35,.7); backdrop-filter: blur(3px); }
+@keyframes pop { from { transform: scale(.85) translateY(20px); opacity: 0; } }
+.reveal-close-form { position: absolute; right: 12px; top: 10px; margin: 0; }
+.reveal-close { border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: #6B5A35; padding: 4px 8px; border-radius: 8px; }
+.reveal-art { font-size: 3.4rem; line-height: 1; text-align: center; }
+.reveal-day { margin: 10px 0 2px; text-align: center; font-size: .8125rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
+.reveal h2 { margin: 0; text-align: center; font-size: 1.85rem; line-height: 1.1; letter-spacing: -.02em; color: #16224A; }
+.reveal-meta { margin: 6px 0 0; text-align: center; color: #6B5A35; font-weight: 600; font-size: .9375rem; }
+.reveal-note { margin: 16px 0 0; font-size: 1.0625rem; line-height: 1.5; }
+.reveal-address { margin: 8px 0 0; color: #6B5A35; font-size: .9375rem; }
+.reveal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.reveal-actions a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px;
+  background: #16224A; color: #fff; text-decoration: none; font-weight: 650; font-size: .9375rem;
+}
+.reveal-actions a.ghost { background: transparent; color: #16224A; box-shadow: inset 0 0 0 1.5px #16224A; }
+.reveal-events { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #CDBB8E; }
+.reveal-events h3 { margin: 0 0 8px; font-size: .9375rem; color: #16224A; }
+.reveal-events ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.reveal-events li a { display: block; padding: 10px 12px; border-radius: 10px; background: #fff; color: #16224A; text-decoration: none; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.reveal-events li a:hover { background: #FFF9EA; }
+.reveal-events li b { display: block; font-size: .9375rem; }
+.reveal-events li span { font-size: .8125rem; color: #6B5A35; }
+.reveal-events p { margin: 0; color: #6B5A35; font-size: .9375rem; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 100;
+  max-width: min(440px, calc(100vw - 32px));
+  transform: translate(-50%, 140%); opacity: 0;
+  padding: 12px 18px; border-radius: 14px;
+  background: var(--cream); color: #22190A; font-weight: 600; line-height: 1.35;
+  box-shadow: 0 14px 40px rgba(0,0,0,.4);
+  transition: transform .4s cubic-bezier(.2,.9,.3,1.2), opacity .3s;
+  pointer-events: none;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+.toast small { display: block; font-weight: 500; opacity: .75; margin-top: 2px; }
+
+/* ---------- Snow and emoji rain ---------- */
+.snow, .rain { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.rain { z-index: 90; }
+.flake {
+  position: absolute; top: -12px; border-radius: 50%; background: #fff;
+  animation: fall linear infinite;
+}
+.drop { position: absolute; top: -60px; font-size: 2rem; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate3d(var(--dx, 0), 110vh, 0) rotate(var(--rot, 0deg)); } }
+.adv-head, main, .adv-foot { position: relative; z-index: 1; }
+
+/* rakı egg: the page clouds over like lion's milk */
+.advent-body.raki main, .advent-body.raki .adv-head { filter: blur(1.2px) saturate(.6); transition: filter 1s; }
+.advent-body.raki::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 80;
+  background: rgba(255,255,255,.55); animation: milk 4s ease-out forwards;
+}
+@keyframes milk { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+/* döner egg */
+.doner {
+  position: fixed; top: 40%; left: -120px; z-index: 95; font-size: 4.5rem; pointer-events: none;
+  animation: spinby 3.2s linear forwards;
+}
+@keyframes spinby { to { left: 110vw; transform: rotate(1080deg); } }
+
+/* ---------- Footer ---------- */
+.adv-foot { border-top-color: rgba(255,255,255,.1); color: var(--adv-muted); }
+.adv-foot a, .linkish { color: var(--gold); }
+.linkish { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .progress-bar span, .cat, .toast { transition-duration: .01s !important; }
+  .nazar, .door.today .leaf-front, .flake, .cat .cat-eye { animation: none !important; }
+  .snow { display: none; }
+}
