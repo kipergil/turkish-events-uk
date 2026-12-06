@@ -1,0 +1,84 @@
+/* Site-wide top menu and footer menu, shared by every page (including restaurants.html, which has its own inline styles). */
+
+/* ---------- Top menu ---------- */
+.site-nav {
+  --nav-bg: #0F1A40; --nav-ink: #FFFFFF; --nav-dim: #C3CBE6; --nav-hover: rgba(255, 255, 255, .1); --nav-active: #E8B54A;
+  background: var(--nav-bg); color: var(--nav-ink);
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  position: relative; z-index: 20;
+}
+.site-nav-in {
+  max-width: 1040px; margin: 0 auto; padding: 0 16px; height: 56px;
+  display: flex; align-items: center; gap: 16px;
+}
+.site-brand {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  color: var(--nav-ink); text-decoration: none; font-weight: 760; font-size: 1.0625rem; letter-spacing: -.01em;
+}
+.site-brand svg { width: 22px; height: 22px; }
+.site-links {
+  list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; align-items: center; gap: 2px;
+  min-width: 0;
+}
+.site-links a {
+  display: block; line-height: 38px; padding: 0 12px; border-radius: 9px;
+  color: var(--nav-dim); text-decoration: none; font-weight: 600; font-size: .9375rem; white-space: nowrap;
+}
+.site-links a:hover { background: var(--nav-hover); color: var(--nav-ink); }
+.site-links a[aria-current="page"] { color: var(--nav-ink); box-shadow: inset 0 -3px 0 var(--nav-active); border-radius: 9px 9px 0 0; }
+.site-nav a:focus-visible { outline: 2px solid var(--nav-active); outline-offset: 2px; }
+.site-kofi {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px;
+  background: var(--nav-active); color: #1B1405; text-decoration: none; font-weight: 700; font-size: .875rem; white-space: nowrap;
+}
+.site-kofi:hover { background: #F2C565; }
+.site-kofi svg { width: 16px; height: 16px; }
+
+/* Tablets: drop the Ko-fi pill (it is in the footer) */
+@media (max-width: 899px) {
+  .site-kofi { display: none; }
+  .nl-long { display: none; }
+}
+/* Phones: one row of links that scrolls sideways; the page title below already names the site */
+@media (max-width: 639px) {
+  .site-nav-in { height: 48px; padding: 0 8px; gap: 0; }
+  .site-brand { display: none; }
+  .site-links {
+    margin: 0; width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: space-between;
+  }
+  .site-links::-webkit-scrollbar { display: none; }
+  .site-links a { line-height: 36px; padding: 0 8px; font-size: .875rem; }
+}
+@media (max-width: 379px) {
+  .site-links a { padding: 0 4px; font-size: .8125rem; }
+}
+
+/* ---------- Footer menu ---------- */
+.site-foot {
+  --sf-ink: var(--ink, var(--text, #16224A));
+  --sf-muted: var(--muted, #566079);
+  --sf-line: var(--line, #E1E6EE);
+  --sf-link: var(--cobalt, var(--link, #2348B8));
+  border-top: 1px solid var(--sf-line); color: var(--sf-muted); font-size: .875rem; padding: 28px 0 40px;
+}
+.site-foot-in { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.site-foot p { margin: 0 0 8px; max-width: 62ch; }
+.site-foot a { color: var(--sf-link); font-weight: 600; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 22px 0 18px; }
+.foot-nav h2 {
+  margin: 0 0 8px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--sf-muted);
+}
+.foot-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.foot-nav a { display: inline-block; padding: 5px 0; text-decoration: none; color: var(--sf-ink); font-size: .9375rem; }
+.foot-nav a:hover { color: var(--sf-link); text-decoration: underline; text-underline-offset: 3px; }
+.foot-nav a[aria-current="page"] { color: var(--sf-link); }
+.site-foot .site-foot-base { max-width: none; padding-top: 14px; border-top: 1px solid var(--sf-line); font-size: .8125rem; }
+@media (max-width: 479px) {
+  .foot-nav { gap: 20px 32px; }
+  .foot-nav > div { min-width: 40%; }
+}
+
+/* Advent page sits on a night sky */
+.advent-body .site-foot { --sf-ink: var(--cream); --sf-link: var(--gold); --sf-muted: var(--adv-muted); --sf-line: rgba(255, 255, 255, .12); }
+.advent-body .site-foot .foot-nav a { color: var(--sf-ink); }
+.advent-body .site-foot .foot-nav a[aria-current="page"], .advent-body .site-foot .foot-nav a:hover { color: var(--sf-link); }
