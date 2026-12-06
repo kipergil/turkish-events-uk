@@ -31,6 +31,13 @@ If `data/restaurants.json` exists, load it. Treat it as the starting list: re-ch
    - several "best Turkish restaurants in London" round-ups from different publications
    - for outer-borough places that the big guides don't cover: a recommendation in a local or borough-level publication from the last 3 years (for example MyLondon, Enfield Dispatch, Harrow Online, the Croydon Advertiser, the Ham & High, local council or BID food guides), together with a strong rating you can actually see on a booking or review site (for example OpenTable 4.5 or higher from 300+ reviews, or a Tripadvisor Travellers' Choice award)
 
+**Newer openings.** A restaurant open for less than 3 years still qualifies if all of these hold:
+
+- it has been open for at least 6 months, and meets rule 1 (open now);
+- it has clear recognition: a review or round-up entry in one of the publications listed in rule 3, or a Google rating of 4.5 or higher from 200 or more reviews.
+
+Set `established` to its opening year when you can confirm it, and say "Opened in <year>" in its `note`.
+
 Aim for about 50 to 100 restaurants, with at least one in every borough that has a qualifying restaurant. Quality matters more than count: don't add a weak restaurant just to fill a borough. Quality matters more than count.
 
 **Chains and groups** (for example Haz, Tas, Gökyüzü or Skewd): add one entry per branch, because each branch has its own address and map link. Fill in the `group` field. Only include branches that meet the rules on their own; a weak branch of a strong brand doesn't qualify.
@@ -49,6 +56,7 @@ Search the web, and fetch pages where you can. Cover at least:
   - South and south-east: Richmond (Richmond, Twickenham, Teddington), Kingston (Kingston, Surbiton, New Malden), Merton (Wimbledon, Raynes Park, Morden), Sutton (Sutton, Cheam), Croydon (Croydon, Purley, South Norwood), Bromley (Bromley, Beckenham, Orpington), Lewisham (Lewisham, Catford, Brockley), Greenwich (Greenwich, Eltham, Woolwich), Bexley (Bexleyheath, Sidcup)
 - Turkish-language searches: "Londra'nın en iyi Türk restoranları", "Londra ocakbaşı", "Londra meyhane"
 - Well-known names to check (verify each one; don't assume it is still open): Mangal 2, Mangal 1 Ocakbaşı, Gökyüzü, Diyarbakır Kitchen, Antepliler, Hala, Testi, 19 Numara Bos Cirrik, Black Axe Mangal, Oklava, Kyseri, Yosma, Tas, Haz, Skewd Kitchen, Cirrik, Mangal Ocakbaşı, Fez Mangal, Tosla, Bodrum Kitchen, Efes. Treat this as a starting point only: remove any that fail the rules, and add the ones it misses.
+- Newer and other names to check: Lokal London, Kid Soho, Kismet London, Deraliye, Iznik, Baba Chelsea, Efes Plus, Efes Premium, Cappadocia. These are names as people say them, so find each restaurant's exact name, branch and address before you add it. Iznik may already be in the list; if it is, re-check that entry and don't add a duplicate. Efes Plus and Efes Premium may be branches of one group: if so, add one entry per qualifying branch and fill in `group`. Several of these have opened recently, so check them against the newer-openings rule in step 2. Name any you couldn't find or that failed the rules in the run summary, with the reason.
 
 ## 4. Check each restaurant
 
@@ -88,7 +96,7 @@ Set `google_maps_url_type` to `"place"` or `"search"` so it's clear which one it
 {
   "updated": "YYYY-MM-DDTHH:MM+00:00",
   "count": 0,
-  "criteria": "Turkish, Ottoman, Anatolian or Turkish Cypriot restaurants in Greater London, open at least 3 years, and a Google rating of at least 4.2 from 500+ reviews or recent recognition from a major guide.",
+  "criteria": "Turkish, Ottoman, Anatolian or Turkish Cypriot restaurants in Greater London, open at least 3 years with a Google rating of at least 4.2 from 500+ reviews or recent recognition from a major guide, plus well-reviewed newer openings.",
   "restaurants": [
     {
       "id": "example-restaurant-dalston",
