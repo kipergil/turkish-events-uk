@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nav.css">
   <!-- UserReport launcher, disabled for now. Remove the comment markers to switch it back on.
   <script src="https://sak.userreport.com/toolsforturks/launcher.js" async id="userreport-launcher-script"></script>
   -->
@@ -23,6 +24,7 @@
 </head>
 <body>
   <a class="skip" href="#results">Skip to events</a>
+  <nav class="site-nav" aria-label="Main menu"><div class="site-nav-in"><a class="site-brand" href="./">Turkish Events UK</a><ul class="site-links"><li><a href="./" aria-current="page">Events</a></li><li><a href="explore.html">Big map</a></li><li><a href="restaurants.html">Restaurants</a></li><li><a href="advent.html">Advent<span class="nl-long"> calendar</span></a></li><li><a href="about.html">About</a></li></ul><a class="site-kofi" href="https://ko-fi.com/kipergil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/></g></svg>Support</a></div></nav>
 
   <header class="masthead">
     <div class="lattice" aria-hidden="true"></div>
@@ -114,10 +116,11 @@
     </aside>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
+  <footer class="site-foot">
+    <div class="site-foot-in">
       <p>Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors. Click an event title or <strong>View</strong> for its details page, then use <strong>Open original event</strong> to check the organiser's page before you go or buy tickets.</p>
-      <p class="foot-links"><a href="about.html">About this site and how to use it</a><a href="explore.html">Big map: events and restaurants</a><a href="advent.html">Advent calendar</a><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></p>
+      <nav class="foot-nav" aria-label="Footer menu"><div><h2>Find things to do</h2><ul><li><a href="./" aria-current="page">All events</a></li><li><a href="explore.html">Big map: events and restaurants</a></li><li><a href="restaurants.html">Turkish restaurants</a></li><li><a href="advent.html">Advent calendar</a></li></ul></div><div><h2>This site</h2><ul><li><a href="about.html">About and how to use it</a></li><li><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></li></ul></div></nav>
+      <p class="site-foot-base">Turkish Events UK · Turkish events and food in London, refreshed every morning.</p>
     </div>
   </footer>
 

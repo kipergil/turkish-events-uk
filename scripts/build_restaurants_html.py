@@ -112,12 +112,15 @@ td.num {{ white-space: nowrap; }}
 a {{ color: var(--link); }}
 a.map {{ white-space: nowrap; }}
 .empty {{ padding: 24px; text-align: center; color: var(--muted); }}
-footer {{ margin-top: 18px; font-size: .85rem; color: var(--muted); }}
+body .site-nav-in, body .site-foot-in {{ max-width: 1280px; }}
+.note {{ margin-top: 18px; font-size: .85rem; color: var(--muted); }}
 </style>
+<link rel="stylesheet" href="nav.css">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="4c596162-7a51-4b0e-a334-fc88eb0e720a" data-domains="turkish-events-uk.vercel.app"></script>
   <script defer src="https://kipergil.github.io/feedback/feedback.js?v=1" data-endpoint="https://directus-kips-u25134.vm.elestio.app" data-app="Turkish Events UK" data-position="left"></script>
 </head>
 <body>
+<nav class="site-nav" aria-label="Main menu"><div class="site-nav-in"><a class="site-brand" href="./">Turkish Events UK</a><ul class="site-links"><li><a href="./">Events</a></li><li><a href="explore.html">Big map</a></li><li><a href="restaurants.html" aria-current="page">Restaurants</a></li><li><a href="advent.html">Advent<span class="nl-long"> calendar</span></a></li><li><a href="about.html">About</a></li></ul><a class="site-kofi" href="https://ko-fi.com/kipergil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/></g></svg>Support</a></div></nav>
 <div class="wrap">
   <h1>Turkish Restaurants in London</h1>
   <p class="sub">{e(len(rows))} restaurants · last updated {e(updated)}</p>
@@ -143,8 +146,14 @@ footer {{ margin-top: 18px; font-size: .85rem; color: var(--muted); }}
       </tbody>
     </table>
   </div>
-  <footer>Picked from recent London food guides and checked by hand. Ratings are shown only where confirmed. Check opening hours before you go.</footer>
+  <p class="note">Picked from recent London food guides and checked by hand. Ratings are shown only where confirmed. Check opening hours before you go.</p>
 </div>
+  <footer class="site-foot">
+    <div class="site-foot-in">
+      <nav class="foot-nav" aria-label="Footer menu"><div><h2>Find things to do</h2><ul><li><a href="./">All events</a></li><li><a href="explore.html">Big map: events and restaurants</a></li><li><a href="restaurants.html" aria-current="page">Turkish restaurants</a></li><li><a href="advent.html">Advent calendar</a></li></ul></div><div><h2>This site</h2><ul><li><a href="about.html">About and how to use it</a></li><li><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></li></ul></div></nav>
+      <p class="site-foot-base">Turkish Events UK · Turkish events and food in London, refreshed every morning.</p>
+    </div>
+  </footer>
 <script>
 const DATA = {blob};
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}})[c]);
