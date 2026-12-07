@@ -2,7 +2,10 @@
   "postsPerRun": 1,
   "lookaheadDays": 28,
   "minDaysAhead": 1,
-  "skipCategories": ["Tour"],
+  "urgentDays": 3,
+  "skipCategories": [
+    "Tour"
+  ],
   "skipIds": [],
   "priorityIds": []
 }

@@ -11,7 +11,7 @@ full-size originals automatically, and posters of any shape are shown whole over
 
 `.github/workflows/instagram.yml` runs twice a day (10:23 and 17:23 UTC) and posts 1 event per run:
 
-1. **Pick.** It takes events starting 1–28 days from now that haven't been posted yet, soonest first. Exhibitions
+1. **Pick.** It takes events starting 1–28 days from now that haven't been posted yet. Events in the next 3 days go first, then exhibitions already running (closing soonest first), then the rest by date. Exhibitions
    still open for at least another week also qualify.
 2. **Render.** It makes the card and caption. Every run keeps them as the `instagram-cards` artifact.
 3. **Upload.** It force-pushes the card to a throwaway `instagram-media` branch, so Instagram can fetch it from
@@ -28,6 +28,7 @@ To post on demand, go to Actions → *Instagram posts* → *Run workflow* and ch
 | --- | --- |
 | `postsPerRun` | Events per run (2 runs a day) |
 | `lookaheadDays` / `minDaysAhead` | The window of start dates to pick from |
+| `urgentDays` | Events starting within this many days go first; exhibitions already running come next |
 | `skipCategories` | Never post these categories (default: `Tour`) |
 | `skipIds` | Event ids never to post |
 | `priorityIds` | Event ids to post first |

@@ -59,9 +59,20 @@ function pickEvents(today, count) {
     const runningOn = e.start < from && end >= addDays(today, 7);   // exhibitions etc. still open for a week+
     return upcoming || runningOn;
   });
-  // Hand-picked first, then soonest
-  const rank = (e) => (priority.includes(e.id) ? priority.indexOf(e.id) - 1000 : 0);
-  eligible.sort((a, b) => rank(a) - rank(b) || a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+  // Order, by tier:
+  //   0  priorityIds from the config, in the order listed
+  //   1  events starting within `urgentDays`, soonest first: post them now or never
+  //   2  events already running (exhibitions, courses), closing soonest first: flexible, so they come after tier 1
+  //   3  everything else upcoming, soonest first
+  const urgentUntil = addDays(today, cfg.urgentDays ?? 3);
+  const tier = (e) => {
+    if (priority.includes(e.id)) return 0;
+    if (e.start < from) return 2;
+    return e.start <= urgentUntil ? 1 : 3;
+  };
+  const key = (e) => (priority.includes(e.id) ? String(priority.indexOf(e.id)).padStart(4, "0")
+    : tier(e) === 2 ? (e.end || e.start) : e.start);
+  eligible.sort((a, b) => tier(a) - tier(b) || key(a).localeCompare(key(b)) || a.id.localeCompare(b.id));
   return eligible.slice(0, count);
 }
 
