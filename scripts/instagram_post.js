@@ -18,7 +18,10 @@ const fs = require("fs");
 const path = require("path");
 const { ROOT, londonToday, caption, renderCard, newCardPage } = require("./instagram_lib");
 
-const API = process.env.IG_API_BASE || "https://graph.instagram.com/v22.0"; // override only for testing
+// Instagram-login tokens ("IG...") use graph.instagram.com. Tokens from Meta's Business/Unified login
+// ("EAA...") use graph.facebook.com. IG_API_BASE overrides either, for testing.
+const apiBase = (token) => process.env.IG_API_BASE ||
+  (String(token).startsWith("EAA") ? "https://graph.facebook.com/v22.0" : "https://graph.instagram.com/v22.0");
 const POSTED = path.join(ROOT, "data/instagram_posted.json");
 const CONFIG = path.join(ROOT, "instagram/config.json");
 
@@ -96,7 +99,7 @@ function creds() {
 }
 
 async function api(method, pathname, params) {
-  const url = new URL(API + pathname);
+  const url = new URL(apiBase(params.access_token) + pathname);
   const init = { method };
   if (method === "GET") Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
   else init.body = new URLSearchParams(params);
@@ -160,6 +163,7 @@ function record(opt) {
 
 async function refreshToken(opt) {
   const { token } = creds();
+  if (token.startsWith("EAA")) { console.log("Business-login token: nothing to refresh."); return; }
   const res = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`);
   const body = await res.json();
   if (!res.ok || !body.access_token) throw new Error(`Token refresh failed: ${JSON.stringify(body.error || body)}`);

@@ -109,7 +109,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
         run: |
           [ "$(date -u +%u)" = "1" ] || exit 0
-          node scripts/instagram_post.js refresh-token --write /tmp/new-token
+          node scripts/instagram_post.js refresh-token --write /tmp/new-token \
+            || { echo "::warning::Instagram token refresh failed; check IG_ACCESS_TOKEN."; exit 0; }
           if [ -s /tmp/new-token ]; then
             echo "::add-mask::$(cat /tmp/new-token)"
             if [ -n "$GH_TOKEN" ]; then
