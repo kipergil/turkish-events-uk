@@ -137,9 +137,10 @@ Set `google_maps_url_type` to `"place"` or `"search"` so it's clear which one it
 
 Generate the page from the JSON with a small Python script, `scripts/build_restaurants_html.py`. If the script doesn't exist yet, write it; on later runs, reuse it and improve it only if something is broken. The page must:
 
-- Be a single self-contained file with inline CSS and JS and no external libraries. Embed the data in the page so it also works when opened from disk.
+- Be a single file with inline CSS and JS and the data embedded, so the table also works when opened from disk. The only external libraries are Leaflet and Leaflet.markercluster from cdnjs (the same versions as the rest of the site), used for the map view.
 - Have the title "Turkish Restaurants in London", a subtitle giving the count and the date it was last updated, and one line stating the criteria.
-- Show a table with these columns: **Name**, **Area**, **Address**, **Style**, **Rating** (with the review count), **Website** (a link showing the domain), and **Map** (an "Open in Google Maps" link). Every link opens in a new tab with `rel="noopener"`.
+- Show a table with these columns: **Name** (linked to the restaurant's Google Maps link), **Area**, **Address**, **Style**, **Rating** (with the review count), **Website** (a link showing the domain), and **Map** (an "Open in Google Maps" link). Every link opens in a new tab with `rel="noopener"`.
+- Offer a **Table / Map** switch. The map view shows every restaurant that matches the current search and area filter as a clustered marker with a popup (name, style, area, address, note, Google Maps and website links). `#map` in the URL opens the map view.
 - Have a search box that filters rows by name, area, address or style, plus an area or borough dropdown filter.
 - Sort a column when its header is clicked.
 - Show empty values as "—".
