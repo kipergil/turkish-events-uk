@@ -26,15 +26,15 @@ If `data/restaurants.json` exists, load it. Treat it as the starting list: re-ch
 1. **Open now.** Not marked "permanently closed" on Google Maps or its own site, and it has recent reviews or news (within the last 12 months).
 2. **Running for at least 3 years** at that address or under that name, shown by an opening date, an article or reviews going back that far.
 3. **Clearly popular**, shown by at least one of:
-   - a Google rating of 4.2 or higher with 500 or more reviews (when you can see these numbers)
+   - a Google rating of 4.1 or higher (when you can see it). The number of reviews doesn't matter.
    - a mention in a respected guide or publication in the last 3 years: Michelin Guide (any distinction, including Bib Gourmand), Time Out London, Evening Standard, The Infatuation, Hot Dinners, Harden's, Eater London, Condé Nast Traveller, The Guardian or Observer food pages, the Good Food Guide, or SquareMeal
    - several "best Turkish restaurants in London" round-ups from different publications
-   - for outer-borough places that the big guides don't cover: a recommendation in a local or borough-level publication from the last 3 years (for example MyLondon, Enfield Dispatch, Harrow Online, the Croydon Advertiser, the Ham & High, local council or BID food guides), together with a strong rating you can actually see on a booking or review site (for example OpenTable 4.5 or higher from 300+ reviews, or a Tripadvisor Travellers' Choice award)
+   - for outer-borough places that the big guides don't cover: a recommendation in a local or borough-level publication from the last 3 years (for example MyLondon, Enfield Dispatch, Harrow Online, the Croydon Advertiser, the Ham & High, local council or BID food guides), together with a strong rating you can actually see on a booking or review site (for example OpenTable 4.1 or higher, or a Tripadvisor Travellers' Choice award)
 
 **Newer openings.** A restaurant open for less than 3 years still qualifies if all of these hold:
 
 - it has been open for at least 6 months, and meets rule 1 (open now);
-- it has clear recognition: a review or round-up entry in one of the publications listed in rule 3, or a Google rating of 4.5 or higher from 200 or more reviews.
+- it has clear recognition: a review or round-up entry in one of the publications listed in rule 3, or a Google rating of 4.1 or higher, whatever the number of reviews.
 
 Set `established` to its opening year when you can confirm it, and say "Opened in <year>" in its `note`.
 
@@ -116,7 +116,7 @@ Set `google_maps_url_type` to `"place"` or `"search"` so it's clear which one it
 {
   "updated": "YYYY-MM-DDTHH:MM+00:00",
   "count": 0,
-  "criteria": "Turkish, Ottoman, Anatolian or Turkish Cypriot restaurants in Greater London, open at least 3 years with a Google rating of at least 4.2 from 500+ reviews or recent recognition from a major guide, plus well-reviewed newer openings.",
+  "criteria": "Turkish, Ottoman, Anatolian or Turkish Cypriot restaurants in Greater London, open at least 3 years with a Google rating of at least 4.1 or recent recognition from a major guide, plus well-reviewed newer openings.",
   "restaurants": [
     {
       "id": "example-restaurant-dalston",
