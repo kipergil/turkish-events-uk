@@ -70,6 +70,8 @@
   .poster .hero { position: relative; height: 700px; flex: none; background-color: var(--cat);
                   background-image: var(--tile-white-soft); background-size: 150px 150px; overflow: hidden; }
   .poster .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .poster .hero img.bg { filter: blur(36px) brightness(.62) saturate(1.2); transform: scale(1.25); }
+  .poster .hero img.contain { object-fit: contain; padding: 36px 0 36px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)); }
   .poster .hero .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   .poster .hero .noimg svg { width: 300px; height: 300px; filter: drop-shadow(0 12px 30px rgba(0,0,0,.18)); }
   .poster .hero .chip { position: absolute; left: 56px; top: 56px; background: #fff; color: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
@@ -144,6 +146,7 @@
 <!-- B -->
 <section class="card poster">
   <div class="hero">
+    <img data-img-bg class="bg" alt="">
     <img data-img alt="">
     <div class="noimg"><svg style="color:#fff"><use href="#star"/></svg></div>
     <span class="chip"><i></i><span data-f="category"></span></span>
@@ -247,8 +250,23 @@
     }
   }
 
+  // A photo counts as "proper" if it decodes and is at least this wide
+  const MIN_PHOTO_WIDTH = 600;
+
+  async function loadPhoto(src) {
+    if (!src) return null;
+    const im = new Image();
+    im.src = src;
+    try { await im.decode(); } catch { return null; }
+    return im.naturalWidth >= MIN_PHOTO_WIDTH ? im : null;
+  }
+
+  // design "auto": Poster when the event has a proper photo, Ticket otherwise.
+  // Returns the design actually used.
   async function render() {
-    const { design, event, today } = window.CARD;
+    let { design, event, today } = window.CARD;
+    const photo = (design === "auto" || design === "poster") ? await loadPhoto(event.image) : null;
+    if (design === "auto") design = photo ? "poster" : "ticket";
     document.body.dataset.design = design;
     const card = document.querySelector("." + design);
     const f = fields(event, today ? parse(today) : new Date());
@@ -259,18 +277,22 @@
     });
     card.querySelectorAll("[data-show]").forEach((el) => { if (!f[el.dataset.show]) el.style.display = "none"; });
 
-    const img = card.querySelector("[data-img]");
-    if (img) {
-      if (event.image) {
-        img.src = event.image;
-        try { await img.decode(); card.querySelector(".noimg").style.display = "none"; }
-        catch { img.remove(); }
-      } else img.remove();
+    if (design === "poster") {
+      const fg = card.querySelector("[data-img]"), bg = card.querySelector("[data-img-bg]");
+      if (photo) {
+        fg.src = bg.src = photo.src;
+        // Landscape photos close to the hero's shape fill it; posters of any other shape are shown
+        // whole over a blurred copy, so their text isn't cropped off
+        const ratio = photo.naturalWidth / photo.naturalHeight;
+        fg.classList.add(ratio > 1.3 && ratio < 1.9 ? "cover" : "contain");
+        await Promise.all([fg.decode(), bg.decode()]).catch(() => {});
+        card.querySelector(".noimg").style.display = "none";
+      } else { fg.remove(); bg.remove(); }
     }
     await document.fonts.ready;
     const t = card.querySelector(".title");
     fit(t, card.querySelector(".titlebox"), 44);
-    return true;
+    return design;
   }
 </script>
 </body>
