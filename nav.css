@@ -1,11 +1,17 @@
 /* Site-wide top menu and footer menu, shared by every page (including restaurants.html, which has its own inline styles). */
 
+/* Shared tokens: one easing curve and a small stacking scale */
+:root {
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --z-raised: 1; --z-nav: 20; --z-skip: 50; --z-map-ui: 500;
+}
+
 /* ---------- Top menu ---------- */
 .site-nav {
   --nav-bg: #0F1A40; --nav-ink: #FFFFFF; --nav-dim: #C3CBE6; --nav-hover: rgba(255, 255, 255, .1); --nav-active: #E8B54A;
   background: var(--nav-bg); color: var(--nav-ink);
   font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  position: relative; z-index: 20;
+  position: relative; z-index: var(--z-nav);
 }
 .site-nav-in {
   max-width: 1040px; margin: 0 auto; padding: 0 16px; height: 56px;
@@ -16,6 +22,7 @@
   color: var(--nav-ink); text-decoration: none; font-weight: 760; font-size: 1.0625rem; letter-spacing: -.01em;
 }
 .site-brand svg { width: 22px; height: 22px; }
+.site-brand:hover { color: var(--nav-active); }
 .site-links {
   list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; align-items: center; gap: 2px;
   min-width: 0;
@@ -82,3 +89,22 @@
 .advent-body .site-foot { --sf-ink: var(--cream); --sf-link: var(--gold); --sf-muted: var(--adv-muted); --sf-line: rgba(255, 255, 255, .12); }
 .advent-body .site-foot .foot-nav a { color: var(--sf-ink); }
 .advent-body .site-foot .foot-nav a[aria-current="page"], .advent-body .site-foot .foot-nav a:hover { color: var(--sf-link); }
+
+/* ---------- Interaction polish (all pages except the advent calendar, which has its own motion) ---------- */
+:where(body:not(.advent-body)) :where(a, button, select, input, .chip, .tile) {
+  transition: color .3s var(--ease), background-color .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease);
+}
+/* pressed feedback */
+:where(body:not(.advent-body)) :where(button:not(:disabled), .page-btn, .site-kofi, .site-links a, .support-cta, .origin-btn, .support-link):active {
+  transform: translateY(1px);
+}
+.site-nav .site-links a:active, .site-kofi:active { transition-duration: 0s; }
+
+/* no lonely last words */
+h1, h2, h3, .ev-title, .tile-title { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(body:not(.advent-body)) :where(a, button, select, input, .chip, .tile) { transition: none; }
+  :where(body:not(.advent-body)) :where(button, .page-btn, .site-kofi, .site-links a, .support-cta, .origin-btn, .support-link):active { transform: none; }
+}
