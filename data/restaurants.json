@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T14:00+00:00",
-  "count": 42,
+  "updated": "2026-12-07T16:35+00:00",
+  "count": 44,
   "criteria": "Turkish, Ottoman, Anatolian or Turkish Cypriot restaurants in Greater London, open at least 3 years, and a Google rating of at least 4.2 from 500+ reviews or recent recognition from a major guide.",
   "restaurants": [
     {
@@ -30,7 +30,7 @@
         "https://kimeatsnblogs.blogspot.com/2016/05/lokkanta-london.html",
         "https://lokkantaturkishrestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "galata-pera-brentford",
@@ -58,7 +58,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://www.galatapera.co.uk/brentford/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "havet-bromley",
@@ -88,7 +88,7 @@
         "https://wanderlog.com/place/details/2696730/havet-restaurant",
         "https://www.havetrestaurant.com/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "fm-mangal-camberwell",
@@ -118,7 +118,7 @@
         "https://www.hardens.com/restaurants/london+/turkish/",
         "https://www.fmmangal.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "haz-mincing-lane-city-of-london",
@@ -147,7 +147,7 @@
         "https://www.hardens.com/restaurants/london+/turkish/",
         "https://www.hazrestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "skewd-kitchen-cockfosters",
@@ -176,7 +176,7 @@
         "https://www.timeout.com/london/restaurants/skewd-kitchen",
         "https://skewd.com/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "cirrik-dalston",
@@ -204,7 +204,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://www.cirrik.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "hanimeli-dalston",
@@ -232,7 +232,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://hanimelirestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "mangal-1-dalston",
@@ -261,7 +261,7 @@
         "https://www.hardens.com/restaurants/london+/turkish/",
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "mangal-ii-dalston",
@@ -292,7 +292,7 @@
         "https://www.countryandtownhouse.com/food-and-drink/best-turkish-restaurants-in-london/",
         "https://www.mangal2.com/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "umut-2000-dalston",
@@ -320,7 +320,7 @@
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "kervan-sofrasi-edmonton",
@@ -349,7 +349,7 @@
         "https://enfielddispatch.co.uk/turkish-delights/",
         "https://kervan-sofrasi.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "haz-finsbury-square",
@@ -377,7 +377,7 @@
         "https://www.hardens.com/restaurants/london+/turkish/",
         "https://www.hazrestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "kibele-fitzrovia",
@@ -405,7 +405,37 @@
         "https://www.timeout.com/london/restaurants/londons-best-turkish-restaurants",
         "https://kibele.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
+    },
+    {
+      "id": "lokal-fitzrovia",
+      "name": "Lokal",
+      "address": "7-8 Market Place, London W1W 8AG",
+      "area": "Fitzrovia",
+      "borough": "Westminster",
+      "postcode": "W1W 8AG",
+      "lat": 51.516474,
+      "lng": -0.140169,
+      "website": "https://lokalrestaurant.co.uk/",
+      "website_type": "official",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Lokal%2C%207-8%20Market%20Place%2C%20London%20W1W%208AG",
+      "google_maps_url_type": "search",
+      "style": "Modern Turkish",
+      "group": null,
+      "established": 2026,
+      "google_rating": null,
+      "google_reviews": null,
+      "price": null,
+      "accolades": [],
+      "phone": null,
+      "note": "Opened in 2026. Contemporary Anatolian cooking near Oxford Circus, known for its mangal-grilled lamb and house bread.",
+      "sources": [
+        "https://www.hot-dinners.com/Gastroblog/Test-drive/lokal-london-restaurant-review-oxford-circus",
+        "https://www.timeout.com/london/restaurants/lokal",
+        "https://www.squaremeal.co.uk/restaurants/lokal_29970",
+        "https://lokalrestaurant.co.uk/"
+      ],
+      "last_verified": "2026-12-07"
     },
     {
       "id": "antepliler-harringay",
@@ -434,7 +464,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://www.theinfatuation.com/london/guides/best-restaurants-in-harringay-hornsey-wood-green"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "diyarbakir-kitchen-harringay",
@@ -463,7 +493,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://diyarbakir.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "enfes-ocakbasi-harringay",
@@ -491,7 +521,7 @@
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
         "https://enfesocakbasiharingey.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "gokyuzu-harringay",
@@ -521,7 +551,7 @@
         "https://www.countryandtownhouse.com/food-and-drink/best-turkish-restaurants-in-london/",
         "https://gokyuzurestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "hala-harringay",
@@ -550,7 +580,7 @@
         "https://thenudge.com/collections/best-turkish-restaurants-in-london/",
         "https://www.halarestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "haringey-corbacisi-harringay",
@@ -578,7 +608,38 @@
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
+    },
+    {
+      "id": "kofteci-metin-harringay",
+      "name": "Köfteci Metin",
+      "address": "553 Green Lanes, London N8 0RL",
+      "area": "Harringay",
+      "borough": "Haringey",
+      "postcode": "N8 0RL",
+      "lat": 51.582636,
+      "lng": -0.100027,
+      "website": "https://koftecimetin.co.uk/",
+      "website_type": "official",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=K%C3%B6fteci%20Metin%2C%20553%20Green%20Lanes%2C%20London%20N8%200RL",
+      "google_maps_url_type": "search",
+      "style": "Ocakbaşı / grill",
+      "group": null,
+      "established": 2023,
+      "google_rating": null,
+      "google_reviews": null,
+      "price": "££",
+      "accolades": [],
+      "phone": null,
+      "note": "Köfte specialist on Green Lanes, opened in 2023: charcoal-grilled meatballs with piyaz bean salad.",
+      "sources": [
+        "https://www.timeout.com/london/restaurants/londons-best-turkish-restaurants",
+        "https://www.timeout.com/london/restaurants/koefteci-metin",
+        "https://theinfatuation.com/london/reviews/kofteci-metin",
+        "https://www.vittlesmagazine.com/p/at-peace-with-change-on-green-lanes",
+        "https://koftecimetin.co.uk/"
+      ],
+      "last_verified": "2026-12-07"
     },
     {
       "id": "iznik-highbury",
@@ -606,7 +667,7 @@
         "https://iznik.co.uk/",
         "https://opentable.co.uk/lists/best-turkish-restaurants-london"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "yildiz-highbury",
@@ -634,7 +695,7 @@
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
         "https://yildizrestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "shish-meze-hornchurch",
@@ -662,7 +723,7 @@
         "https://wanderlog.com/list/geoCategory/1289448/best-turkish-foods-and-restaurants-in-upminster",
         "https://www.shishmeze.com/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "gallipoli-again-islington",
@@ -690,7 +751,7 @@
         "https://www.hardens.com/restaurants/london+/turkish/",
         "https://www.islington.gov.uk/business/licences-permits-registration/trading-on-our-streets/pavement-licence/pavement-licence-consultations/gallipoli-again-consultation"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "gem-islington",
@@ -718,7 +779,7 @@
         "https://www.hardens.com/restaurants/london+/turkish/",
         "https://gemrestaurant.org.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "e-mono-kentish-town",
@@ -748,7 +809,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "http://www.emonorestaurant.net/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "the-mantl-knightsbridge",
@@ -777,7 +838,7 @@
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
         "https://hot-dinners.com/201905088344/Gastroblog/Latest-news/mantl-restaurant-knightsbridge-turkish-brompton-road"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "fez-mangal-ladbroke-grove",
@@ -804,7 +865,7 @@
       "sources": [
         "https://www.timeout.com/london/restaurants/londons-best-turkish-restaurants"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "meze-mangal-lewisham",
@@ -832,7 +893,7 @@
         "https://www.countryandtownhouse.com/food-and-drink/best-turkish-restaurants-in-london/",
         "https://www.mezemangalrestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "ishtar-marylebone",
@@ -862,7 +923,7 @@
         "https://www.hardens.com/restaurants/london+/turkish/",
         "https://www.ishtarrestaurant.com/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "yamabahce-marylebone",
@@ -891,7 +952,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://www.hot-dinners.com/Gastroblog/Latest-news/alan-yau-is-back-with-pide-restaurant-yamabahce"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "01-adana-newington-green",
@@ -919,7 +980,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://www.theinfatuation.com/london/cuisines/turkish"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "ustun-lahmacun-pide-salonu-newington-green",
@@ -947,7 +1008,7 @@
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "cyprus-mangal-pimlico",
@@ -975,7 +1036,7 @@
         "https://www.hardens.com/restaurants/london+/turkish/",
         "https://cyprusmangal.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "hatay-raynes-park",
@@ -1003,7 +1064,7 @@
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/",
         "https://hatayrestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "yeni-soho",
@@ -1036,7 +1097,7 @@
         "https://guide.michelin.com/gb/en/greater-london/london/restaurant/yeni",
         "https://www.hardens.com/uk-london/24-01-2019/civan-er-to-bring-turkish-cult-hit-to-london/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "zahter-soho",
@@ -1067,7 +1128,7 @@
         "https://www.zahter.co.uk/",
         "https://www.restaurantonline.co.uk/Article/2021/11/02/Esra-Muslu-s-Zahter-to-launch-later-this-month/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "19-numara-bos-cirrik-2-stoke-newington",
@@ -1094,7 +1155,7 @@
       "sources": [
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "gunes-walthamstow",
@@ -1121,7 +1182,7 @@
       "sources": [
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "mezze-grill-wembley-park",
@@ -1150,7 +1211,7 @@
         "https://wanderlog.com/place/details/1393525/mezze-grill",
         "https://mezzegrillrestaurant.co.uk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "durak-tantuni-west-green",
@@ -1179,7 +1240,7 @@
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
         "https://blog.resy.com/2023/07/best-turkish-kurdish-restaurants-london/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     },
     {
       "id": "londoner-by-best-mangal-west-kensington",
@@ -1207,7 +1268,7 @@
         "https://www.theinfatuation.com/london/guides/best-turkish-restaurants-london",
         "https://lbhf.gov.uk/news/2016/12/fulham-s-family-owned-best-mangal-celebrates-20-years-sizzling-hot-new-plans"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-07"
     }
   ]
 }
