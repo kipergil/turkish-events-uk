@@ -63,41 +63,62 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turkish Restaurants in London</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Turkish Restaurants in London">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Turkish Events UK">
+<meta property="og:image" content="https://turkish-events-uk.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Turkish Events UK: Turkish events in London, refreshed every morning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2348B8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
 <meta name="description" content="{e(len(rows))} popular, well-established Turkish restaurants in London, with addresses, websites and Google Maps links.">
 <style>
 :root {{
-  --bg: #faf8f5; --surface: #ffffff; --text: #1d1b19; --muted: #6b655e; --line: #e6e0d8;
-  --accent: #b3261e; --accent-soft: #fbe9e7; --head: #f3efe9; --link: #9b1c14;
+  --bg: #F5F7FA; --surface: #FFFFFF; --text: #16224A; --muted: #566079; --line: #E1E6EE;
+  --accent: #2348B8; --accent-soft: #E8EDFB; --head: #F5F7FA; --link: #2348B8; --focus: #2348B8;
+  color-scheme: light;
 }}
 @media (prefers-color-scheme: dark) {{
   :root:not([data-theme="light"]) {{
-    --bg: #161412; --surface: #1f1c19; --text: #ece7e1; --muted: #a39b92; --line: #35302b;
-    --accent: #f2766b; --accent-soft: #3a211e; --head: #26221f; --link: #ff9b91;
+    --bg: #0F1730; --surface: #172142; --text: #EEF1F8; --muted: #A6AEC6; --line: #26325A;
+    --accent: #93A9FF; --accent-soft: #22306A; --head: #0F1730; --link: #93A9FF; --focus: #93A9FF;
+    color-scheme: dark;
   }}
 }}
 :root[data-theme="dark"] {{
-  --bg: #161412; --surface: #1f1c19; --text: #ece7e1; --muted: #a39b92; --line: #35302b;
-  --accent: #f2766b; --accent-soft: #3a211e; --head: #26221f; --link: #ff9b91;
+  --bg: #0F1730; --surface: #172142; --text: #EEF1F8; --muted: #A6AEC6; --line: #26325A;
+  --accent: #93A9FF; --accent-soft: #22306A; --head: #0F1730; --link: #93A9FF; --focus: #93A9FF;
+  color-scheme: dark;
 }}
 * {{ box-sizing: border-box; }}
 html {{ -webkit-text-size-adjust: 100%; }}
 body {{ margin: 0; background: var(--bg); color: var(--text);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }}
+  font: .9375rem/1.5 "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }}
+.skip {{ position: absolute; left: 16px; top: -48px; z-index: var(--z-skip); background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 8px; }}
+.skip:focus {{ top: 12px; }}
+:focus-visible {{ outline: 2px solid var(--focus); outline-offset: 2px; }}
 .wrap {{ max-width: 1280px; margin: 0 auto; padding: 28px 16px 48px; }}
-h1 {{ margin: 0 0 4px; font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -0.01em; }}
+h1 {{ margin: 0 0 6px; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 760; line-height: 1.1; letter-spacing: -.025em; font-variation-settings: "opsz" 48; }}
 .sub {{ margin: 0; color: var(--muted); }}
-.criteria {{ margin: 10px 0 20px; font-size: .9rem; color: var(--muted); max-width: 72ch; }}
+.criteria {{ margin: 10px 0 24px; font-size: .875rem; color: var(--muted); max-width: 72ch; }}
 .controls {{ display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }}
 .controls input, .controls select {{ font: inherit; color: var(--text); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; }}
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-height: 44px; }}
+.controls input:hover, .controls select:hover {{ border-color: var(--accent); }}
 .controls input {{ flex: 1 1 240px; min-width: 0; }}
 .controls select {{ flex: 0 1 220px; min-width: 0; }}
-.count {{ color: var(--muted); font-size: .9rem; margin-left: auto; }}
-.table-wrap {{ overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }}
+.count {{ color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; margin-left: auto; }}
+.table-wrap {{ overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }}
 table {{ width: 100%; border-collapse: collapse; min-width: 920px; }}
 th, td {{ text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }}
 tbody tr:last-child td {{ border-bottom: 0; }}
-th {{ background: var(--head); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+th {{ background: var(--head); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
   color: var(--muted); position: sticky; top: 0; }}
 th button {{ all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }}
 th button:focus-visible {{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }}
@@ -106,22 +127,25 @@ th[aria-sort="descending"] button::after {{ content: "▼"; font-size: .7em; }}
 tbody tr:hover {{ background: var(--accent-soft); }}
 td.name strong {{ display: block; }}
 td.name small {{ color: var(--muted); }}
-.tag {{ display: inline-block; font-size: .75rem; background: var(--accent-soft); color: var(--accent);
-  padding: 1px 7px; border-radius: 99px; margin-top: 3px; }}
-td.num {{ white-space: nowrap; }}
-a {{ color: var(--link); }}
+.tag {{ display: inline-block; font-size: .75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent);
+  padding: 1px 8px; border-radius: 6px; margin-top: 3px; }}
+td.num {{ white-space: nowrap; font-variant-numeric: tabular-nums; }}
+td.name strong {{ font-weight: 600; }}
+a {{ color: var(--link); text-underline-offset: 3px; }}
+a:hover {{ text-decoration-thickness: 2px; }}
 a.map {{ white-space: nowrap; }}
 .empty {{ padding: 24px; text-align: center; color: var(--muted); }}
 body .site-nav-in, body .site-foot-in {{ max-width: 1280px; }}
-.note {{ margin-top: 18px; font-size: .85rem; color: var(--muted); }}
+.note {{ margin-top: 16px; font-size: .875rem; color: var(--muted); }}
 </style>
 <link rel="stylesheet" href="nav.css">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="4c596162-7a51-4b0e-a334-fc88eb0e720a" data-domains="turkish-events-uk.vercel.app"></script>
   <script defer src="https://kipergil.github.io/feedback/feedback.js?v=1" data-endpoint="https://directus-kips-u25134.vm.elestio.app" data-app="Turkish Events UK" data-position="left"></script>
 </head>
 <body>
+<a class="skip" href="#rows">Skip to the restaurants</a>
 <nav class="site-nav" aria-label="Main menu"><div class="site-nav-in"><a class="site-brand" href="./">Turkish Events UK</a><ul class="site-links"><li><a href="./">Events</a></li><li><a href="explore.html">Big map</a></li><li><a href="restaurants.html" aria-current="page">Restaurants</a></li><li><a href="advent.html">Advent<span class="nl-long"> calendar</span></a></li><li><a href="about.html">About</a></li></ul><a class="site-kofi" href="https://ko-fi.com/kipergil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/></g></svg>Support</a></div></nav>
-<div class="wrap">
+<main class="wrap" id="content">
   <h1>Turkish Restaurants in London</h1>
   <p class="sub">{e(len(rows))} restaurants · last updated {e(updated)}</p>
   <p class="criteria">{e(d.get("criteria", ""))}</p>
@@ -147,7 +171,7 @@ body .site-nav-in, body .site-foot-in {{ max-width: 1280px; }}
     </table>
   </div>
   <p class="note">Picked from recent London food guides and checked by hand. Ratings are shown only where confirmed. Check opening hours before you go.</p>
-</div>
+</main>
   <footer class="site-foot">
     <div class="site-foot-in">
       <nav class="foot-nav" aria-label="Footer menu"><div><h2>Find things to do</h2><ul><li><a href="./">All events</a></li><li><a href="explore.html">Big map: events and restaurants</a></li><li><a href="restaurants.html" aria-current="page">Turkish restaurants</a></li><li><a href="advent.html">Advent calendar</a></li></ul></div><div><h2>This site</h2><ul><li><a href="about.html">About and how to use it</a></li><li><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></li></ul></div></nav>
