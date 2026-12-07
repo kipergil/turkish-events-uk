@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instagram card</title>
+<!-- Instagram post card, 1080x1350 (4:5 portrait). Rendered by scripts/instagram_cards.js.
+     The renderer sets window.CARD = { design: "iznik" | "poster" | "ticket", event: {...} } and calls render(). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=block">
+<style>
+  :root {
+    --cobalt: #2348B8;
+    --cobalt-deep: #16307F;
+    --ink: #16224A;
+    --muted: #566079;
+    --porcelain: #F5F7FA;
+    --cream: #F6F1E4;
+    --gold: #E8B54A;
+    --turquoise: #0B6C74;
+    --red: #B42F27;
+    --line: #E1E6EE;
+    --cat: #2348B8;
+    --font: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: var(--font); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  .card { position: relative; width: 1080px; height: 1350px; overflow: hidden; display: none; }
+  body[data-design="iznik"] .iznik,
+  body[data-design="poster"] .poster,
+  body[data-design="ticket"] .ticket { display: flex; }
+
+  /* Brand mark, same geometry as favicon.svg */
+  .mark { width: 64px; height: 64px; flex: none; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand b { font-size: 30px; font-weight: 720; letter-spacing: -.01em; font-variation-settings: "opsz" 48; }
+  .brand small { display: block; font-size: 22px; font-weight: 500; opacity: .78; margin-top: 2px; }
+
+  .chip { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 680;
+          letter-spacing: .06em; text-transform: uppercase; padding: 12px 22px; border-radius: 999px; }
+  .chip i { width: 14px; height: 14px; border-radius: 50%; background: var(--cat); }
+
+  .title { font-weight: 780; letter-spacing: -.025em; line-height: 1.02; font-variation-settings: "opsz" 96;
+           text-wrap: balance; overflow-wrap: anywhere; }
+
+  /* ---------- A. Iznik: all-type, cobalt glaze, tile border ---------- */
+  .iznik { flex-direction: column; background: var(--cobalt); color: var(--cream); padding: 0; }
+  .iznik .band { height: 120px; flex: none; background-color: var(--cobalt-deep);
+                 background-image: var(--tile-cream); background-size: 120px 120px; background-position: center; }
+  .iznik .body { flex: 1; display: flex; flex-direction: column; padding: 64px 80px 56px; min-height: 0; }
+  .iznik .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .iznik .chip { background: rgba(246,241,228,.14); color: var(--cream); }
+  .iznik .chip i { background: var(--gold); }
+  .iznik .date { text-align: right; line-height: .9; }
+  .iznik .date .dow { font-size: 32px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .iznik .date .day { font-size: 150px; font-weight: 800; letter-spacing: -.04em; font-variation-settings: "opsz" 96; }
+  .iznik .date .mon { font-size: 40px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .iznik .date .range { font-size: 30px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); line-height: 1.25; max-width: 360px; }
+  .iznik .titlebox { flex: 1; display: flex; align-items: center; min-height: 0; }
+  .iznik .title { font-size: 104px; }
+  .iznik .meta { border-top: 2px solid rgba(246,241,228,.28); padding-top: 34px; display: grid; gap: 14px; font-size: 36px; font-weight: 560; }
+  .iznik .meta .row { display: flex; gap: 18px; align-items: baseline; }
+  .iznik .meta .k { width: 56px; flex: none; color: var(--gold); font-weight: 700; }
+  .iznik .foot { margin-top: 44px; display: flex; justify-content: space-between; align-items: center; }
+  .iznik .foot .cta { font-size: 26px; font-weight: 650; background: var(--cream); color: var(--cobalt); padding: 14px 24px; border-radius: 999px; }
+
+  /* ---------- B. Poster: photo (or pattern) on top, details below ---------- */
+  .poster { flex-direction: column; background: #fff; color: var(--ink); }
+  .poster .hero { position: relative; height: 700px; flex: none; background-color: var(--cat);
+                  background-image: var(--tile-white-soft); background-size: 150px 150px; overflow: hidden; }
+  .poster .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .poster .hero img.bg { filter: blur(36px) brightness(.62) saturate(1.2); transform: scale(1.25); }
+  .poster .hero img.contain { object-fit: contain; padding: 36px 0 36px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)); }
+  .poster .hero .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .poster .hero .noimg svg { width: 300px; height: 300px; filter: drop-shadow(0 12px 30px rgba(0,0,0,.18)); }
+  .poster .hero .chip { position: absolute; left: 56px; top: 56px; background: #fff; color: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+  .poster .datebar { position: absolute; left: 56px; bottom: -1px; background: var(--red); color: #fff; padding: 22px 34px 20px;
+                     border-radius: 22px 22px 0 0; font-size: 40px; font-weight: 760; letter-spacing: .02em; }
+  .poster .body { flex: 1; display: flex; flex-direction: column; padding: 48px 56px 44px; min-height: 0; }
+  .poster .titlebox { flex: 1; min-height: 0; display: flex; align-items: flex-start; }
+  .poster .title { font-size: 84px; color: var(--ink); }
+  .poster .meta { display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 34px; font-weight: 560; color: var(--muted); margin-top: 22px; }
+  .poster .meta b { color: var(--ink); font-weight: 680; }
+  .poster .foot { border-top: 2px solid var(--line); margin-top: 32px; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .poster .foot .cta { font-size: 26px; font-weight: 680; color: var(--cobalt); }
+
+  /* ---------- C. Ticket: turquoise ground, porcelain ticket with tear-off stub ---------- */
+  .ticket { align-items: center; justify-content: center; background-color: var(--turquoise);
+            background-image: var(--tile-white-faint); background-size: 135px 135px; padding: 70px; flex-direction: column; color: var(--ink); }
+  .ticket .t { width: 100%; flex: 1; display: flex; flex-direction: column; background: var(--porcelain); border-radius: 36px;
+               box-shadow: 0 30px 60px rgba(0,0,0,.25); position: relative; overflow: hidden; }
+  .ticket .main { flex: 1; display: flex; flex-direction: column; padding: 60px 64px 44px; min-height: 0; }
+  .ticket .top { display: flex; justify-content: space-between; align-items: center; }
+  .ticket .chip { background: #fff; border: 2px solid var(--line); color: var(--ink); }
+  .ticket .kicker { font-size: 24px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--turquoise); }
+  .ticket .titlebox { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .ticket .title { font-size: 96px; color: var(--ink); }
+  .ticket .venue { margin-top: 26px; font-size: 38px; font-weight: 620; color: var(--muted); }
+  .ticket .perf { position: relative; height: 0; border-top: 4px dashed #C9D1DE; margin: 0 52px; }
+  .ticket .perf::before, .ticket .perf::after { content: ""; position: absolute; top: -34px; width: 64px; height: 64px; border-radius: 50%; background: var(--turquoise); }
+  .ticket .perf::before { left: -86px; } .ticket .perf::after { right: -86px; }
+  .ticket .stub { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; padding: 40px 64px 30px; gap: 24px; }
+  .ticket .stub .k { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ticket .stub .v { font-size: 44px; font-weight: 760; letter-spacing: -.01em; margin-top: 8px; line-height: 1.05; font-variation-settings: "opsz" 72; }
+  .ticket .stub .v.sm { font-size: 36px; }
+  .ticket .tiles { height: 86px; background-color: var(--cobalt); background-image: var(--tile-cream); background-size: 86px 86px; }
+  .ticket .foot { width: 100%; display: flex; justify-content: space-between; align-items: center; color: #fff; margin-top: 40px; }
+  .ticket .foot .cta { font-size: 26px; font-weight: 680; background: #fff; color: var(--turquoise); padding: 14px 24px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="star" viewBox="0 0 64 64">
+    <rect x="17" y="17" width="30" height="30" fill="currentColor"/>
+    <rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)" fill="currentColor"/>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#2348B8"/>
+    <g fill="#F6F1E4"><rect x="17" y="17" width="30" height="30"/><rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)"/></g>
+    <circle cx="32" cy="32" r="7" fill="#2348B8"/><circle cx="32" cy="32" r="3" fill="#E8B54A"/>
+  </symbol>
+</svg>
+
+<!-- A -->
+<section class="card iznik">
+  <div class="band"></div>
+  <div class="body">
+    <div class="top">
+      <span class="chip"><i></i><span data-f="category"></span></span>
+      <div class="date" data-f="datebig"></div>
+    </div>
+    <div class="titlebox"><h1 class="title" data-f="title"></h1></div>
+    <div class="meta">
+      <div class="row"><span class="k">AT</span><span data-f="venueArea"></span></div>
+      <div class="row" data-show="time"><span class="k">ON</span><span data-f="whenLine"></span></div>
+    </div>
+    <div class="foot">
+      <div class="brand"><svg class="mark"><use href="#logo"/></svg><div><b>Turkish Events UK</b><small>Turkish London, every day</small></div></div>
+      <span class="cta">Details · link in bio</span>
+    </div>
+  </div>
+  <div class="band"></div>
+</section>
+
+<!-- B -->
+<section class="card poster">
+  <div class="hero">
+    <img data-img-bg class="bg" alt="">
+    <img data-img alt="">
+    <div class="noimg"><svg style="color:#fff"><use href="#star"/></svg></div>
+    <span class="chip"><i></i><span data-f="category"></span></span>
+    <div class="datebar" data-f="dateline"></div>
+  </div>
+  <div class="body">
+    <div class="titlebox"><h1 class="title" data-f="title"></h1></div>
+    <div class="meta">
+      <span><b data-f="venue"></b></span>
+      <span data-f="area"></span>
+      <span data-show="time" data-f="timeRange"></span>
+    </div>
+    <div class="foot">
+      <div class="brand"><svg class="mark"><use href="#logo"/></svg><div><b>Turkish Events UK</b><small>turkish-events-uk.vercel.app</small></div></div>
+      <span class="cta">Link in bio →</span>
+    </div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="card ticket">
+  <div class="t">
+    <div class="main">
+      <div class="top"><span class="chip"><i></i><span data-f="category"></span></span><span class="kicker">Admit one · London</span></div>
+      <div class="titlebox"><h1 class="title" data-f="title"></h1><p class="venue" data-f="venueArea"></p></div>
+    </div>
+    <div class="perf"></div>
+    <div class="stub">
+      <div><div class="k" data-f="dateLabel">Date</div><div class="v" data-f="stubDate"></div></div>
+      <div><div class="k">Time</div><div class="v" data-f="stubTime"></div></div>
+      <div><div class="k">Where</div><div class="v sm" data-f="area"></div></div>
+    </div>
+    <div class="tiles"></div>
+  </div>
+  <div class="foot">
+    <div class="brand"><svg class="mark"><use href="#logo"/></svg><div><b>Turkish Events UK</b><small>Turkish London, every day</small></div></div>
+    <span class="cta">Details · link in bio</span>
+  </div>
+</section>
+
+<script>
+  // Category glazes, from style.css
+  const CAT = {
+    "Music": "#2348B8", "Party": "#C8372D", "Talk": "#4B5E9C", "Workshop": "#0F7F88", "Exhibition": "#12665F",
+    "Film": "#7A3E8E", "Business": "#6B7A2A", "Festival": "#B7790B", "Community": "#2E7D4F", "Food": "#C25E1E",
+    "Theatre & comedy": "#B03A6B", "Comedy": "#B03A6B", "Faith": "#8A5A12", "Official": "#3A4A6B", "Sport": "#1A7FBF",
+    "Tour": "#8C4A2F", "Culture": "#566079"
+  };
+
+  // Eight-point star tile (logo motif) as CSS background
+  const tile = (fill, op) => `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='${fill}' fill-opacity='${op}'>` +
+    `<rect x='19' y='19' width='26' height='26'/><rect x='19' y='19' width='26' height='26' transform='rotate(45 32 32)'/>` +
+    `<circle cx='0' cy='0' r='5'/><circle cx='64' cy='0' r='5'/><circle cx='0' cy='64' r='5'/><circle cx='64' cy='64' r='5'/></g>` +
+    `<circle cx='32' cy='32' r='5' fill='${fill === "#F6F1E4" ? "#E8B54A" : fill}' fill-opacity='${fill === "#F6F1E4" ? 1 : op}'/></svg>`)}")`;
+  const root = document.documentElement.style;
+  root.setProperty("--tile-cream", tile("#F6F1E4", 0.9));
+  root.setProperty("--tile-white-soft", tile("#FFFFFF", 0.16));
+  root.setProperty("--tile-white-faint", tile("#FFFFFF", 0.07));
+
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+
+  function fields(e, today) {
+    const s = parse(e.start), en = e.end ? parse(e.end) : s;
+    const multi = en > s;
+    const ongoing = multi && s <= today;          // already open: say "Until ..."
+    const yr = (d) => d.getUTCFullYear() !== today.getUTCFullYear() ? ` ${d.getUTCFullYear()}` : "";
+    const dm = (d) => `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`;
+    const dowdm = (d) => `${DOW[d.getUTCDay()]} ${dm(d)}`;
+    const time = e.time ? (e.endTime ? `${e.time}–${e.endTime}` : e.time) : "";
+    let dateline, datebig, stubDate, dateLabel = "Date";
+    if (ongoing) {
+      dateline = `On now · until ${dm(en)}${yr(en)}`;
+      datebig = `<div class="dow">On now</div><div class="range">until<br>${dm(en)}${yr(en)}</div>`;
+      stubDate = `${dm(en)}${yr(en)}`; dateLabel = "Until";
+    } else if (multi) {
+      dateline = `${dm(s)} – ${dm(en)}${yr(en)}`;
+      datebig = `<div class="dow">${DOW[s.getUTCDay()]}</div><div class="day">${s.getUTCDate()}</div><div class="mon">${MON[s.getUTCMonth()]}${yr(s)}</div>`;
+      stubDate = `${dm(s)}–${dm(en)}`; dateLabel = "Dates";
+    } else {
+      dateline = `${dowdm(s)}${yr(s)}${e.time ? " · " + e.time : ""}`;
+      datebig = `<div class="dow">${DOW[s.getUTCDay()]}</div><div class="day">${s.getUTCDate()}</div><div class="mon">${MON[s.getUTCMonth()]}${yr(s)}</div>`;
+      stubDate = `${dowdm(s)}${yr(s) ? "<br>" + yr(s).trim() : ""}`;
+    }
+    const whenLine = ongoing ? `Daily${time ? ", " + time : ""}` : [multi ? dateline : dowdm(s) + yr(s), time].filter(Boolean).join(" · ");
+    return {
+      title: e.title.replace(/(\w)-(\w)/g, "$1\u2011$2"), category: e.category, venue: e.venue, area: e.online ? "Online" : (e.area || "London"),
+      venueArea: [e.venue, e.area].filter(Boolean).join(", "),
+      dateline, datebig, stubDate, dateLabel, whenLine,
+      timeRange: time, stubTime: e.time || "TBC", time: e.time || (multi ? "x" : "")
+    };
+  }
+
+  // Shrink title until its box stops overflowing
+  function fit(el, box, min) {
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while ((box.scrollHeight > box.clientHeight + 1 || el.scrollWidth > box.clientWidth + 1) && size > min) {
+      size -= 2; el.style.fontSize = size + "px";
+    }
+  }
+
+  // A photo counts as "proper" if it decodes and is at least this wide
+  const MIN_PHOTO_WIDTH = 600;
+
+  async function loadPhoto(src) {
+    if (!src) return null;
+    const im = new Image();
+    im.src = src;
+    try { await im.decode(); } catch { return null; }
+    return im.naturalWidth >= MIN_PHOTO_WIDTH ? im : null;
+  }
+
+  // design "auto": Poster when the event has a proper photo, Ticket otherwise.
+  // Returns the design actually used.
+  async function render() {
+    let { design, event, today } = window.CARD;
+    const photo = (design === "auto" || design === "poster") ? await loadPhoto(event.image) : null;
+    if (design === "auto") design = photo ? "poster" : "ticket";
+    document.body.dataset.design = design;
+    const card = document.querySelector("." + design);
+    const f = fields(event, today ? parse(today) : new Date());
+    card.style.setProperty("--cat", CAT[event.category] || "#2348B8");
+    card.querySelectorAll("[data-f]").forEach((el) => {
+      const v = f[el.dataset.f];
+      if (["datebig", "stubDate"].includes(el.dataset.f)) el.innerHTML = v; else el.textContent = v;
+    });
+    card.querySelectorAll("[data-show]").forEach((el) => { if (!f[el.dataset.show]) el.style.display = "none"; });
+
+    if (design === "poster") {
+      const fg = card.querySelector("[data-img]"), bg = card.querySelector("[data-img-bg]");
+      if (photo) {
+        fg.src = bg.src = photo.src;
+        // Landscape photos close to the hero's shape fill it; posters of any other shape are shown
+        // whole over a blurred copy, so their text isn't cropped off
+        const ratio = photo.naturalWidth / photo.naturalHeight;
+        fg.classList.add(ratio > 1.3 && ratio < 1.9 ? "cover" : "contain");
+        await Promise.all([fg.decode(), bg.decode()]).catch(() => {});
+        card.querySelector(".noimg").style.display = "none";
+      } else { fg.remove(); bg.remove(); }
+    }
+    await document.fonts.ready;
+    const t = card.querySelector(".title");
+    fit(t, card.querySelector(".titlebox"), 44);
+    return design;
+  }
+</script>
+</body>
+</html>

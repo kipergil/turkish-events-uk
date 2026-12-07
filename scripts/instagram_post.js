@@ -1,0 +1,188 @@
+#!/usr/bin/env node
+// Instagram auto-posting, run by .github/workflows/instagram.yml.
+//
+//   node scripts/instagram_post.js prepare --out DIR [--count N] [--today YYYY-MM-DD]
+//       Picks events not yet posted, renders DIR/<id>.jpg (Poster if the event has a proper photo, else Ticket)
+//       and writes DIR/queue.json. Changes nothing in the repo; on its own this is the dry run.
+//   node scripts/instagram_post.js publish --queue DIR/queue.json --base-url URL --results FILE
+//       Publishes each queued card through the Instagram API. The image must be public at <base-url>/<id>.jpg.
+//       Needs IG_ACCESS_TOKEN and IG_USER_ID.
+//   node scripts/instagram_post.js record --results FILE
+//       Adds the published posts to data/instagram_posted.json.
+//   node scripts/instagram_post.js refresh-token [--write FILE]
+//       Extends the long-lived token by 60 days. Writes the new token to FILE only if it changed.
+//
+// Which events get picked is set in instagram/config.json.
+
+const fs = require("fs");
+const path = require("path");
+const { ROOT, londonToday, caption, renderCard, newCardPage } = require("./instagram_lib");
+
+// Instagram-login tokens ("IG...") use graph.instagram.com. Tokens from Meta's Business/Unified login
+// ("EAA...") use graph.facebook.com. IG_API_BASE overrides either, for testing.
+const apiBase = (token) => process.env.IG_API_BASE ||
+  (String(token).startsWith("EAA") ? "https://graph.facebook.com/v22.0" : "https://graph.instagram.com/v22.0");
+const POSTED = path.join(ROOT, "data/instagram_posted.json");
+const CONFIG = path.join(ROOT, "instagram/config.json");
+
+const readJson = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : fallback);
+const writeJson = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1) + "\n");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const addDays = (iso, n) => new Date(Date.parse(iso + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+
+function args() {
+  const a = { _: [] }; const v = process.argv.slice(2);
+  for (let i = 0; i < v.length; i++) {
+    if (!v[i].startsWith("--")) { a._.push(v[i]); continue; }
+    const k = v[i].slice(2); const next = v[i + 1];
+    a[k] = next && !next.startsWith("--") ? (i++, next) : true;
+  }
+  return a;
+}
+
+// ---------- choosing events ----------
+
+function pickEvents(today, count) {
+  const cfg = readJson(CONFIG, {});
+  const posted = readJson(POSTED, {});
+  const { events } = readJson(path.join(ROOT, "data/events.json"), { events: [] });
+  const from = addDays(today, cfg.minDaysAhead ?? 1);
+  const until = addDays(today, cfg.lookaheadDays ?? 28);
+  const skipCat = new Set(cfg.skipCategories || []);
+  const skipId = new Set(cfg.skipIds || []);
+  const priority = cfg.priorityIds || [];
+
+  const eligible = events.filter((e) => {
+    if (posted[e.id] || skipId.has(e.id) || skipCat.has(e.category)) return false;
+    const end = e.end || e.start;
+    const upcoming = e.start >= from && e.start <= until;
+    const runningOn = e.start < from && end >= addDays(today, 7);   // exhibitions etc. still open for a week+
+    return upcoming || runningOn;
+  });
+  // Order, by tier:
+  //   0  priorityIds from the config, in the order listed
+  //   1  events starting within `urgentDays`, soonest first: post them now or never
+  //   2  events already running (exhibitions, courses), closing soonest first: flexible, so they come after tier 1
+  //   3  everything else upcoming, soonest first
+  const urgentUntil = addDays(today, cfg.urgentDays ?? 3);
+  const tier = (e) => {
+    if (priority.includes(e.id)) return 0;
+    if (e.start < from) return 2;
+    return e.start <= urgentUntil ? 1 : 3;
+  };
+  const key = (e) => (priority.includes(e.id) ? String(priority.indexOf(e.id)).padStart(4, "0")
+    : tier(e) === 2 ? (e.end || e.start) : e.start);
+  eligible.sort((a, b) => tier(a) - tier(b) || key(a).localeCompare(key(b)) || a.id.localeCompare(b.id));
+  return eligible.slice(0, count);
+}
+
+async function prepare(opt) {
+  const today = opt.today || londonToday();
+  const cfg = readJson(CONFIG, {});
+  const count = Number(opt.count || cfg.postsPerRun || 1);
+  const out = path.resolve(opt.out || "instagram-out");
+  const picked = pickEvents(today, count);
+  fs.mkdirSync(out, { recursive: true });
+  const queue = [];
+  if (picked.length) {
+    const { chromium } = require("playwright");
+    const browser = await chromium.launch();
+    const page = await newCardPage(browser);
+    for (const e of picked) {
+      const file = path.join(out, `${e.id}.jpg`);
+      const design = await renderCard(page, e, { design: "auto", today, file });
+      const text = caption(e);
+      fs.writeFileSync(path.join(out, `${e.id}.caption.txt`), text);
+      queue.push({ id: e.id, title: e.title, design, caption: text, file: `${e.id}.jpg` });
+      console.log(`prepared ${e.id} (${design}): ${e.title}`);
+    }
+    await browser.close();
+  } else console.log("Nothing new to post.");
+  writeJson(path.join(out, "queue.json"), queue);
+}
+
+// ---------- Instagram API ----------
+
+function creds() {
+  const token = process.env.IG_ACCESS_TOKEN, user = process.env.IG_USER_ID;
+  if (!token || !user) throw new Error("IG_ACCESS_TOKEN and IG_USER_ID must be set.");
+  return { token, user };
+}
+
+async function api(method, pathname, params) {
+  const url = new URL(apiBase(params.access_token) + pathname);
+  const init = { method };
+  if (method === "GET") Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+  else init.body = new URLSearchParams(params);
+  const res = await fetch(url, init);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.error) throw new Error(`${method} ${pathname}: ${res.status} ${JSON.stringify(body.error || body)}`);
+  return body;
+}
+
+async function waitForUrl(url, minutes = 5) {
+  for (let i = 0; i < minutes * 6; i++) {
+    const r = await fetch(url, { method: "HEAD" }).catch(() => null);
+    if (r && r.ok) return;
+    await sleep(10000);
+  }
+  throw new Error(`Image never became reachable: ${url}`);
+}
+
+async function publishOne({ token, user }, item, imageUrl) {
+  await waitForUrl(imageUrl);
+  const container = await api("POST", `/${user}/media`, { image_url: imageUrl, caption: item.caption, access_token: token });
+  // Instagram fetches and processes the image asynchronously
+  for (let i = 0; i < 30; i++) {
+    const s = await api("GET", `/${container.id}`, { fields: "status_code,status", access_token: token });
+    if (s.status_code === "FINISHED") break;
+    if (s.status_code === "ERROR" || s.status_code === "EXPIRED") throw new Error(`Container ${s.status_code}: ${s.status}`);
+    await sleep(5000);
+  }
+  const media = await api("POST", `/${user}/media_publish`, { creation_id: container.id, access_token: token });
+  const info = await api("GET", `/${media.id}`, { fields: "permalink", access_token: token }).catch(() => ({}));
+  return { media_id: media.id, permalink: info.permalink || "" };
+}
+
+async function publish(opt) {
+  const c = creds();
+  const queue = readJson(path.resolve(opt.queue), []);
+  const base = String(opt["base-url"]).replace(/\/$/, "");
+  const results = [];
+  let failed = 0;
+  for (const item of queue) {
+    try {
+      const r = await publishOne(c, item, `${base}/${item.file}`);
+      results.push({ id: item.id, design: item.design, posted_at: new Date().toISOString(), ...r });
+      console.log(`published ${item.id}: ${r.permalink || r.media_id}`);
+    } catch (err) {
+      failed++;
+      console.error(`FAILED ${item.id}: ${err.message}`);
+    }
+  }
+  writeJson(path.resolve(opt.results), results);
+  if (failed) process.exitCode = 1;
+}
+
+function record(opt) {
+  const results = readJson(path.resolve(opt.results), []);
+  const posted = readJson(POSTED, {});
+  for (const r of results) { const { id, ...rest } = r; posted[id] = rest; }
+  writeJson(POSTED, posted);
+  console.log(`recorded ${results.length} post(s); ${Object.keys(posted).length} in total`);
+}
+
+async function refreshToken(opt) {
+  const { token } = creds();
+  if (token.startsWith("EAA")) { console.log("Business-login token: nothing to refresh."); return; }
+  const res = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`);
+  const body = await res.json();
+  if (!res.ok || !body.access_token) throw new Error(`Token refresh failed: ${JSON.stringify(body.error || body)}`);
+  console.log(`Token valid for ${Math.round(body.expires_in / 86400)} more days.`);
+  if (opt.write && body.access_token !== token) fs.writeFileSync(opt.write, body.access_token, { mode: 0o600 });
+}
+
+const opt = args();
+const cmd = { prepare, publish, record, "refresh-token": refreshToken }[opt._[0]];
+if (!cmd) { console.error("Usage: instagram_post.js prepare|publish|record|refresh-token [options]"); process.exit(2); }
+Promise.resolve(cmd(opt)).catch((err) => { console.error(err.message); process.exit(1); });
