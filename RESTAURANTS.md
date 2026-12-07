@@ -42,9 +42,19 @@ Aim for about 50 to 100 restaurants, with at least one in every borough that has
 
 **Chains and groups** (for example Haz, Tas, Gökyüzü or Skewd): add one entry per branch, because each branch has its own address and map link. Fill in the `group` field. Only include branches that meet the rules on their own; a weak branch of a strong brand doesn't qualify.
 
+## Google Maps tools
+
+If the Google Maps MCP tools are available in the session (`search_places`, `resolve_names`, `resolve_maps_urls`), use them alongside web search. They return Google's own data for a place: its name, address, rating, review count, price range, opening hours, coordinates, a short summary and its Google Maps link. Without them, this data is hard to read from web pages.
+
+- **`search_places`** finds candidates. Use text queries such as `"Turkish restaurant Palmers Green London"` or `"ocakbaşı Harringay London"`, with `regionCode: "GB"`. Leave `pageSize` at the default of 5 unless a borough really needs more, and leave `includeExtendedDetails` off; both cost more.
+- **`resolve_names`** checks named restaurants, up to 20 per call, for example `"Mangal 2, Stoke Newington Road, London"`. Use it on the existing list and on the names in step 3.
+- **`resolve_maps_urls`** turns a Google Maps link you already have into its place.
+
+If the tools aren't available, carry on with web search and say so in the run summary.
+
 ## 3. Find candidates
 
-Search the web, and fetch pages where you can. Cover at least:
+Search the web, and fetch pages where you can. When the Google Maps tools are available, run `search_places` for every borough in the sweep below as well. Cover at least:
 
 - "best Turkish restaurants London", together with the current year and the previous year
 - Michelin Guide London, filtered for Turkish cuisine
@@ -60,7 +70,16 @@ Search the web, and fetch pages where you can. Cover at least:
 
 ## 4. Check each restaurant
 
-For every restaurant, look at an authoritative page: the restaurant's own website, its Google Maps listing, or a recent guide entry. Collect:
+For every restaurant, look at an authoritative page: the restaurant's own website, its Google Maps listing, or a recent guide entry. When the Google Maps tools are available, look every restaurant up with them (`resolve_names` in batches of up to 20 works well for the existing list), and use the result for:
+
+- `address` and `postcode`: the full address Google returns
+- `lat` and `lng`: Google's coordinates, used instead of the postcode lookup below
+- `google_rating` and `google_reviews`: the rating and review count exactly as returned, never rounded or estimated
+- `google_maps_url`: the place link from `googleMapsLinks.placeUrl` (the `https://maps.google.com/maps?cid=...` form), with `google_maps_url_type: "place"`
+- `price`: map Google's price range to `"£"` (under £20 a head), `"££"` (£20 to £40), `"£££"` (£40 to £70) or `"££££"` (over £70), using the middle of the range
+- **Open now** (rule 1): treat a place Google marks as permanently or temporarily closed as closed
+
+Put the place link in `sources`. Google's summary can help you write `note`, but write the note in your own words. Collect:
 
 | Field | Required | Notes |
 | --- | --- | --- |
@@ -87,7 +106,8 @@ Set `google_maps_url_type` to `"place"` or `"search"` so it's clear which one it
 
 - Never make up a rating, review count, year, phone number or URL. If you can't confirm a value, use `null`.
 - Fetch each `website` to check it loads and belongs to this restaurant. If it doesn't, use `null`.
-- If two sources disagree, for example on the address, trust the restaurant's own site first, then Google Maps, then a guide from the last 12 months.
+- If two sources disagree, for example on the address, trust the restaurant's own site first, then Google Maps, then a guide from the last 12 months. For the rating, review count, coordinates and open or closed status, trust Google Maps.
+- If a Google Maps result doesn't clearly match the restaurant (another branch, a different business with a similar name, or the wrong area), don't use it; check another way or leave the fields `null`.
 - Remove a restaurant that is permanently closed or has moved out of London. List each removal and the reason in the run summary.
 
 ## 5. Write `data/restaurants.json`
@@ -186,4 +206,4 @@ If nothing changed apart from `updated` and `last_verified`, still commit, so th
 
 ## 9. Run summary
 
-End with a short summary covering: the total count; a count per borough, naming the boroughs with no qualifying restaurant; the restaurants added, removed and changed (with reasons); entries that are missing a website or have only a search-style map link; and any sources that failed to load.
+End with a short summary covering: whether the Google Maps tools were used; the total count; a count per borough, naming the boroughs with no qualifying restaurant; the restaurants added, removed and changed (with reasons); entries that are missing a website or have only a search-style map link; and any sources that failed to load.
