@@ -224,6 +224,7 @@ body .leaflet-container {{ font-family: inherit; font-size: .875rem; }}
   </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="locate.js"></script>
 <script>
 const DATA = {blob};
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}})[c]);
@@ -270,6 +271,7 @@ function drawMap() {{
   if (!window.L) {{ box.innerHTML = `<div class="empty">The map didn’t load. Check your connection, or use the table.</div>`; return; }}
   if (!map) {{
     map = L.map(box, {{ scrollWheelZoom: true, zoomSnap: 0.5 }}).setView([51.507, -0.128], 11);
+    if (window.addLocateControl) addLocateControl(map, "topleft");
     L.tileLayer("https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
       maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }}).addTo(map);

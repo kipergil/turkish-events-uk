@@ -870,3 +870,19 @@ main { padding-top: 8px; padding-bottom: 48px; outline: none; }
   .ig-cta { grid-column: 1 / -1; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .ig-cta { transition: none; } .ig-cta:hover { transform: none; } }
+
+/* "Show my location" button on Leaflet maps */
+.locate-ctl .locate-btn {
+  display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  background: var(--sheet); color: var(--ink); text-decoration: none;
+}
+.locate-ctl .locate-btn svg { width: 18px; height: 18px; }
+.locate-ctl .locate-btn:hover { color: var(--cobalt); }
+.locate-ctl .locate-btn.on { background: var(--cobalt); color: #fff; }
+.locate-ctl .locate-btn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; }
+.locate-note {
+  position: absolute; left: 10px; bottom: 10px; z-index: 1000; max-width: min(320px, calc(100% - 20px));
+  padding: 8px 12px; border-radius: 10px; background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; box-shadow: 0 6px 18px rgba(0,0,0,.14);
+}
+.locate-note:empty { display: none; }
