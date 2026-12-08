@@ -10,8 +10,8 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: "How many events to post in this run"
-        default: "1"
+        description: "How many events to post in this run (blank = postsPerRun from instagram/config.json)"
+        default: ""
 
 permissions:
   contents: write
