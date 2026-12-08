@@ -3,9 +3,10 @@
 Each upcoming event becomes a fixed-layout 1080×1350 post with a ready-made caption. Posts go out through Meta's
 official Instagram API (no unofficial bots, so the account stays safe).
 
-**Design rule:** an event with a proper photo or poster (it loads and is at least 600 px wide) gets the **Poster**
-design. Every other event gets the **Ticket** design. Eventbrite and Drupal-style thumbnails are swapped for the
-full-size originals automatically, and posters of any shape are shown whole over a blurred backdrop.
+**Design:** every post uses the same **Ticket** layout. The event's photo or poster fills the top of the ticket
+when it has a proper one (it loads and is at least 600 px wide), and a pattern in the category's colour fills it when
+not. Eventbrite and Drupal-style thumbnails are swapped for the full-size originals, and posters of any shape are
+shown whole over a blurred backdrop. The card background is the `--paper` colour in `card.html`.
 
 ## How it runs
 
@@ -69,7 +70,7 @@ node scripts/instagram_post.js prepare --out /tmp/ig          # exactly what the
 
 | File | What it does |
 | --- | --- |
-| `instagram/card.html` | Card template (designs: `poster`, `ticket`, plus the unused `iznik`) |
+| `instagram/card.html` | Card template (`auto` = `ticket`; the older `poster` and `iznik` designs are kept but unused) |
 | `scripts/instagram_lib.js` | Captions, image fetching, rendering |
 | `scripts/instagram_cards.js` | Preview tool |
 | `scripts/instagram_post.js` | prepare / publish / record / refresh-token, used by the workflow |
