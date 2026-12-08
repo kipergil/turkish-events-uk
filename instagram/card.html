@@ -90,12 +90,13 @@
   .ticket .t { width: 100%; flex: 1; display: flex; flex-direction: column; background: var(--paper); border-radius: 36px;
                box-shadow: 0 30px 60px rgba(0,0,0,.25); position: relative; overflow: hidden; }
   .ticket .hero { height: 610px; border-radius: 30px 30px 0 0; }
-  .ticket .hero .chip { left: 40px; top: 40px; }
   .ticket .hero .noimg svg { width: 240px; height: 240px; }
   .ticket .main { flex: 1; display: flex; flex-direction: column; padding: 38px 56px 34px; min-height: 0; }
   .ticket .top { display: flex; justify-content: space-between; align-items: center; }
   .ticket .chip { background: #fff; border: 2px solid var(--line); color: var(--ink); }
-  .ticket .kicker { margin-bottom: 14px; font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cobalt); }
+  .ticket .tags { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .ticket .tags .chip { font-size: 22px; padding: 9px 18px; }
+  .ticket .kicker { font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cobalt); }
   .ticket .titlebox { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
   .ticket .title { font-size: 80px; color: var(--ink); }
   .ticket .venue { margin-top: 18px; font-size: 34px; font-weight: 620; color: var(--muted); }
@@ -164,10 +165,9 @@
       <img data-img-bg class="bg" alt="">
       <img data-img alt="">
       <div class="noimg"><svg style="color:#fff"><use href="#star"/></svg></div>
-      <span class="chip"><i></i><span data-f="category"></span></span>
     </div>
     <div class="main">
-      <div class="titlebox"><span class="kicker">Admit one · London</span><h1 class="title" data-f="title"></h1><p class="venue" data-f="venueArea"></p></div>
+      <div class="titlebox"><div class="tags"><span class="chip"><i></i><span data-f="category"></span></span><span class="kicker">Admit one · London</span></div><h1 class="title" data-f="title"></h1><p class="venue" data-f="venueArea"></p></div>
     </div>
     <div class="perf"></div>
     <div class="stub">
