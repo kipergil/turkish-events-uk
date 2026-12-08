@@ -208,6 +208,7 @@
   // ---------- map ----------
   if (window.L && $("#eventMap")) {
     const map = L.map("eventMap", { scrollWheelZoom: false }).setView([ev.lat, ev.lng], 15);
+    if (window.addLocateControl) addLocateControl(map, "topleft");
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
