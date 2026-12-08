@@ -218,7 +218,7 @@
 
   const EXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg>';
 
-  // "View" (far right) opens the organiser's own page, which is the place to confirm details and buy tickets.
+  // "View" (next to the other actions on desktop, far right on phones) opens the organiser's own page, which is the place to confirm details and buy tickets.
   function actions(e) {
     return `<div class="ev-actions">
       <a class="act" href="${esc(gcalLink(e))}" target="_blank" rel="noopener" aria-label="Add ${esc(e.title)} to Google Calendar">${CAL_SVG}<span class="long">Add to calendar</span><span class="short" aria-hidden="true">Calendar</span></a>

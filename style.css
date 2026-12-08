@@ -380,7 +380,6 @@ main { padding-top: 8px; padding-bottom: 48px; outline: none; }
   .act.primary:hover { background: color-mix(in srgb, var(--cobalt) 86%, #fff); }
 }
 .act .short { display: none; }
-.act.primary { margin-left: auto; }
 .tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
 .tile-view { display: inline-flex; align-items: center; gap: 5px; font-size: .8125rem; font-weight: 600; color: var(--cobalt); white-space: nowrap; }
 .tile-view svg { width: 13px; height: 13px; }
@@ -565,6 +564,7 @@ main { padding-top: 8px; padding-bottom: 48px; outline: none; }
   .row-media { aspect-ratio: 2 / 1; }
   /* actions take the full card width so all three fit on one line */
   .ev-actions { margin: 12px 0 0 -94px; gap: 6px; }
+  .act.primary { margin-left: auto; }
   .act { height: 34px; padding: 0 10px; }
   .cell { min-height: 56px; align-items: center; padding: 4px 2px; }
   .cell .ev, .cell .more { display: none; }
