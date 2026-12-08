@@ -20,7 +20,7 @@ const CATEGORY_TAG = {
 // "Paper Marbling Course | In Person | Beginner" -> "Paper Marbling Course"
 const cleanTitle = (t) => t.split(/\s+\|\s+/)[0].trim() || t;
 
-function caption(e) {
+function caption(e, { nearby = 0 } = {}) {
   const tags = ["#TurkishLondon", "#LondonEvents", "#TürklerLondra", "#Londra"];
   if (CATEGORY_TAG[e.category]) tags.push(CATEGORY_TAG[e.category]);
   return [
@@ -30,6 +30,7 @@ function caption(e) {
     "",
     `📍 ${[e.venue, e.area].filter(Boolean).join(", ")}`,
     `🗓 ${nice(e.start)}${e.end && e.end !== e.start ? " to " + nice(e.end) : ""}${e.time ? " · " + e.time : ""}`,
+    nearby ? `🍽 Swipe for ${nearby} Turkish restaurant${nearby > 1 ? "s" : ""} near the venue` : "",
     "",
     `Full details and tickets: link in bio, or ${SITE}/event.html?id=${encodeURIComponent(e.id)}`,
     "",
@@ -73,11 +74,36 @@ async function fetchImage(page, url) {
   return "";
 }
 
-// Renders one card to `file` (JPEG). design: "auto" | "iznik" | "poster" | "ticket". Returns the design used.
-async function renderCard(page, event, { design = "auto", today = londonToday(), file }) {
-  const image = event.image ? await fetchImage(page, event.image) : "";
+// ---------- nearby Turkish restaurants (same rule as the event page, event.js) ----------
+const NEARBY_METRES = 3000, NEARBY_MAX = 6;
+function metres(aLat, aLng, bLat, bLng) {
+  const R = 6371000, rad = Math.PI / 180;
+  const dLat = (bLat - aLat) * rad, dLng = (bLng - aLng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+let restaurantsCache;
+// Up to 6 restaurants within 3 km, nearest first. Empty when the event page would have to fall back
+// to "closest ones" further away, or the event is online / has no location: then there is no slide 2.
+function nearbyVenues(e) {
+  if (e.online || e.lat == null || e.lng == null) return [];
+  restaurantsCache ??= JSON.parse(fs.readFileSync(path.join(ROOT, "data/restaurants.json"), "utf8")).restaurants
+    .filter((r) => r.lat != null && r.lng != null);
+  return restaurantsCache
+    .map((r) => ({ name: r.name, area: r.area, style: r.style, price: r.price, google_rating: r.google_rating, note: r.note,
+                   m: metres(e.lat, e.lng, r.lat, r.lng) }))
+    .sort((a, b) => a.m - b.m)
+    .filter((r) => r.m <= NEARBY_METRES)
+    .slice(0, NEARBY_MAX);
+}
+
+// Renders one card to `file` (JPEG). design: "auto" | "iznik" | "poster" | "ticket" | "nearby". Returns the design used.
+// "nearby" (slide 2) needs `venues` from nearbyVenues().
+async function renderCard(page, event, { design = "auto", today = londonToday(), file, venues }) {
+  const image = event.image && design !== "nearby" ? await fetchImage(page, event.image) : "";
   await page.goto(CARD_HTML);
-  const used = await page.evaluate((c) => { window.CARD = c; return window.render(); }, { design, event: { ...event, title: cleanTitle(event.title), image }, today });
+  const used = await page.evaluate((c) => { window.CARD = c; return window.render(); },
+    { design, venues, event: { ...event, title: cleanTitle(event.title), image }, today });
   fs.mkdirSync(path.dirname(file), { recursive: true });
   await page.screenshot({ path: file, type: "jpeg", quality: 92 });
   return used;
@@ -87,4 +113,4 @@ async function newCardPage(browser) {
   return browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
 }
 
-module.exports = { cleanTitle, ROOT, SITE, londonToday, caption, bestImageUrl, renderCard, newCardPage };
+module.exports = { nearbyVenues, cleanTitle, ROOT, SITE, londonToday, caption, bestImageUrl, renderCard, newCardPage };

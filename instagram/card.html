@@ -31,7 +31,8 @@
   .card { position: relative; width: 1080px; height: 1350px; overflow: hidden; display: none; }
   body[data-design="iznik"] .iznik,
   body[data-design="poster"] .poster,
-  body[data-design="ticket"] .ticket { display: flex; }
+  body[data-design="ticket"] .ticket:not(.nearby),
+  body[data-design="nearby"] .nearby { display: flex; }
 
   /* Brand mark, same geometry as favicon.svg */
   .mark { width: 64px; height: 64px; flex: none; }
@@ -107,6 +108,32 @@
   .ticket .stub .k { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .ticket .stub .v { font-size: 44px; font-weight: 760; letter-spacing: -.01em; margin-top: 8px; line-height: 1.05; font-variation-settings: "opsz" 72; }
   .ticket .stub .v.sm { font-size: 36px; }
+
+  /* ---------- Slide 2: Turkish restaurants near the venue (same ticket frame) ---------- */
+  .ticket .near-head { flex: none; position: relative; padding: 44px 56px 40px; color: #fff; border-radius: 30px 30px 0 0;
+                       background-color: var(--cobalt); background-image: var(--tile-white-soft); background-size: 120px 120px; }
+  .ticket .near-head .eyebrow { font-size: 24px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .ticket .near-head h1 { margin-top: 10px; font-size: 76px; font-weight: 780; letter-spacing: -.025em; line-height: 1; font-variation-settings: "opsz" 96; }
+  .ticket .near-head p { margin-top: 16px; font-size: 30px; font-weight: 560; opacity: .9; }
+  .ticket .near-list { flex: 1; min-height: 0; list-style: none; padding: 26px 56px 22px; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .ticket .near-list li { display: flex; align-items: center; gap: 26px; }
+  .ticket .near-list li + li { border-top: 2px solid #D7DFF1; }
+  .ticket .near-list .n { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--cobalt); color: #fff;
+                          display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 760; }
+  .ticket .near-list .tx { flex: 1; min-width: 0; padding: 14px 0; }
+  .ticket .near-list b { display: block; font-size: 38px; font-weight: 740; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket .near-list small { display: block; margin-top: 4px; font-size: 26px; font-weight: 560; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket .near-list .d { flex: none; text-align: right; font-size: 30px; font-weight: 740; color: var(--ink); }
+  .ticket .near-list .d small { font-size: 22px; }
+  .ticket.few .near-list { justify-content: center; gap: 0; }
+  .ticket.few .near-list li { align-items: flex-start; }
+  .ticket.few .near-list .n { width: 72px; height: 72px; font-size: 36px; margin-top: 30px; }
+  .ticket.few .near-list .tx { padding: 30px 0; }
+  .ticket.few .near-list b { font-size: 48px; white-space: normal; }
+  .ticket.few .near-list small { font-size: 28px; }
+  .ticket.few .near-list .note { display: block; margin-top: 12px; font-size: 28px; font-weight: 500; line-height: 1.3; color: var(--ink); opacity: .85; }
+  .ticket.few .near-list .d { padding-top: 34px; font-size: 34px; }
+  .ticket .near-list .note { display: none; }
 </style>
 </head>
 <body>
@@ -174,6 +201,24 @@
       <div><div class="k" data-f="dateLabel">Date</div><div class="v" data-f="stubDate"></div></div>
       <div><div class="k">Time</div><div class="v" data-f="stubTime"></div></div>
       <div><div class="k">Where</div><div class="v sm" data-f="area"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 2: nearby Turkish restaurants -->
+<section class="card ticket nearby">
+  <div class="t">
+    <div class="near-head">
+      <div class="eyebrow">Before or after the event</div>
+      <h1>Turkish food nearby</h1>
+      <p data-f="nearIntro"></p>
+    </div>
+    <ol class="near-list"></ol>
+    <div class="perf"></div>
+    <div class="stub">
+      <div><div class="k">Near</div><div class="v sm" data-f="venueShort"></div></div>
+      <div><div class="k">Within</div><div class="v" data-f="radius"></div></div>
+      <div><div class="k">Places</div><div class="v" data-f="placeCount"></div></div>
     </div>
   </div>
 </section>
@@ -252,14 +297,40 @@
     return im.naturalWidth >= MIN_PHOTO_WIDTH ? im : null;
   }
 
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dist = (m) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
+  const walk = (m) => Math.max(1, Math.round((m * 1.3) / 80));   // same estimate as event.js
+
+  // Slide 2: venues = [{ name, area, style, price, google_rating, m }] nearest first (see instagram_lib.js)
+  async function renderNearby(event, venues) {
+    document.body.dataset.design = "nearby";
+    const card = document.querySelector(".nearby");
+    card.classList.toggle("few", venues.length <= 3);
+    const f = {
+      nearIntro: `Around ${event.venue}`,
+      venueShort: event.venue.length > 26 ? event.venue.slice(0, 25).trim() + "…" : event.venue,
+      radius: dist(Math.max(...venues.map((v) => v.m))),
+      placeCount: String(venues.length),
+    };
+    card.querySelectorAll("[data-f]").forEach((el) => { el.textContent = f[el.dataset.f]; });
+    card.querySelector(".near-list").innerHTML = venues.map((v, i) => `<li>
+        <span class="n">${i + 1}</span>
+        <span class="tx"><b>${esc(v.name)}</b><small>${esc([v.area, v.style, v.price].filter(Boolean).join(" · "))}${v.google_rating ? ` · ★ ${v.google_rating}` : ""}</small>${v.note ? `<span class="note">${esc(v.note)}</span>` : ""}</span>
+        <span class="d">${dist(v.m)}<small>${walk(v.m)} min walk</small></span>
+      </li>`).join("");
+    await document.fonts.ready;
+    return "nearby";
+  }
+
   // design "auto": always Ticket, with the event's photo when it has a proper one and a
   // category-coloured pattern when not, so every post has the same layout. Returns the design used.
   async function render() {
     let { design, event, today } = window.CARD;
     if (design === "auto") design = "ticket";
+    if (design === "nearby") return renderNearby(event, window.CARD.venues || []);
     const photo = design === "iznik" ? null : await loadPhoto(event.image);
     document.body.dataset.design = design;
-    const card = document.querySelector("." + design);
+    const card = document.querySelector(`.card.${design}:not(.nearby)`);
     const f = fields(event, today ? parse(today) : new Date());
     card.style.setProperty("--cat", CAT[event.category] || "#2348B8");
     card.querySelectorAll("[data-f]").forEach((el) => {
