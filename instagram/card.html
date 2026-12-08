@@ -12,10 +12,11 @@
   :root {
     --cobalt: #2348B8;
     --cobalt-deep: #16307F;
+    --ground: #1A2C78;   /* ticket surround: the site's dark-mode masthead blue */
     --ink: #16224A;
     --muted: #566079;
     --porcelain: #F5F7FA;
-    --paper: #F6F1E4;   /* card background: tinted so posts stand out from Instagram's white feed */
+    --paper: #EAEFF8;   /* card background: tinted so posts stand out from Instagram's white feed */
     --cream: #F6F1E4;
     --gold: #E8B54A;
     --turquoise: #0B6C74;
@@ -83,8 +84,8 @@
   .poster .meta { display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 34px; font-weight: 560; color: var(--muted); margin-top: 22px; }
   .poster .meta b { color: var(--ink); font-weight: 680; }
 
-  /* ---------- C. Ticket: turquoise ground, porcelain ticket with tear-off stub ---------- */
-  .ticket { align-items: center; justify-content: center; background-color: var(--turquoise);
+  /* ---------- C. Ticket: cobalt ground (site's blue), pale-blue ticket with tear-off stub ---------- */
+  .ticket { align-items: center; justify-content: center; background-color: var(--ground);
             background-image: var(--tile-white-faint); background-size: 135px 135px; padding: 28px; flex-direction: column; color: var(--ink); }
   .ticket .t { width: 100%; flex: 1; display: flex; flex-direction: column; background: var(--paper); border-radius: 36px;
                box-shadow: 0 30px 60px rgba(0,0,0,.25); position: relative; overflow: hidden; }
@@ -94,19 +95,17 @@
   .ticket .main { flex: 1; display: flex; flex-direction: column; padding: 38px 56px 34px; min-height: 0; }
   .ticket .top { display: flex; justify-content: space-between; align-items: center; }
   .ticket .chip { background: #fff; border: 2px solid var(--line); color: var(--ink); }
-  .ticket .kicker { margin-bottom: 14px; font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--turquoise); }
+  .ticket .kicker { margin-bottom: 14px; font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cobalt); }
   .ticket .titlebox { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-  .ticket .perf { margin: 0 40px; }
   .ticket .title { font-size: 80px; color: var(--ink); }
   .ticket .venue { margin-top: 18px; font-size: 34px; font-weight: 620; color: var(--muted); }
-  .ticket .perf { position: relative; height: 0; border-top: 4px dashed #C9D1DE; margin: 0 52px; }
-  .ticket .perf::before, .ticket .perf::after { content: ""; position: absolute; top: -34px; width: 64px; height: 64px; border-radius: 50%; background: var(--turquoise); }
+  .ticket .perf { position: relative; height: 0; border-top: 4px dashed #C3CDE6; margin: 0 40px; }
+  .ticket .perf::before, .ticket .perf::after { content: ""; position: absolute; top: -34px; width: 64px; height: 64px; border-radius: 50%; background: var(--ground); }
   .ticket .perf::before { left: -72px; } .ticket .perf::after { right: -72px; }
-  .ticket .stub { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; padding: 30px 56px 26px; gap: 24px; }
+  .ticket .stub { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; padding: 34px 56px 40px; gap: 24px; }
   .ticket .stub .k { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .ticket .stub .v { font-size: 44px; font-weight: 760; letter-spacing: -.01em; margin-top: 8px; line-height: 1.05; font-variation-settings: "opsz" 72; }
   .ticket .stub .v.sm { font-size: 36px; }
-  .ticket .tiles { height: 64px; background-color: var(--cobalt); background-image: var(--tile-cream); background-size: 64px 64px; }
 </style>
 </head>
 <body>
@@ -176,7 +175,6 @@
       <div><div class="k">Time</div><div class="v" data-f="stubTime"></div></div>
       <div><div class="k">Where</div><div class="v sm" data-f="area"></div></div>
     </div>
-    <div class="tiles"></div>
   </div>
 </section>
 
