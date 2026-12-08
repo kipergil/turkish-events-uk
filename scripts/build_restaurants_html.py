@@ -218,7 +218,7 @@ body .leaflet-container {{ font-family: inherit; font-size: .875rem; }}
 </main>
   <footer class="site-foot">
     <div class="site-foot-in">
-      <nav class="foot-nav" aria-label="Footer menu"><div><h2>Find things to do</h2><ul><li><a href="./">All events</a></li><li><a href="explore.html">See on Map</a></li><li><a href="restaurants.html" aria-current="page">Venues</a></li><li><a href="advent.html">Advent calendar</a></li></ul></div><div><h2>This site</h2><ul><li><a href="about.html">About and how to use it</a></li><li><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></li></ul></div></nav>
+      <nav class="foot-nav" aria-label="Footer menu"><div><h2>Find things to do</h2><ul><li><a href="./">All events</a></li><li><a href="explore.html">See on Map</a></li><li><a href="restaurants.html" aria-current="page">Venues</a></li><li><a href="advent.html">Advent calendar</a></li></ul></div><div><h2>This site</h2><ul><li><a href="about.html">About and how to use it</a></li><li><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></li><li><a href="https://www.instagram.com/turkish.events.uk/" target="_blank" rel="noopener">Instagram @turkish.events.uk</a></li></ul></div></nav>
       <p class="site-foot-base"><img class="site-foot-logo" src="favicon.svg" alt="" width="28" height="28"><span><strong>Turkish Events UK</strong> · Turkish events and food in London, refreshed every morning.</span></p>
     </div>
   </footer>
