@@ -24,6 +24,14 @@ const apiBase = (token) => process.env.IG_API_BASE ||
   (String(token).startsWith("EAA") ? "https://graph.facebook.com/v22.0" : "https://graph.instagram.com/v22.0");
 const POSTED = path.join(ROOT, "data/instagram_posted.json");
 const CONFIG = path.join(ROOT, "instagram/config.json");
+const LOCATIONS = path.join(ROOT, "instagram/locations.json");
+
+// Location tag: instagram/locations.json maps an event id or venue name to the venue's Facebook Page ID
+function locationFor(e) {
+  const map = readJson(LOCATIONS, {});
+  const id = map[e.id] || map[e.venue];
+  return id && /^\d+$/.test(String(id)) ? String(id) : "";
+}
 
 const readJson = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : fallback);
 const writeJson = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1) + "\n");
@@ -103,7 +111,8 @@ async function prepare(opt) {
       }
       const text = caption(e, { nearby: venues.length });
       fs.writeFileSync(path.join(out, `${e.id}.caption.txt`), text);
-      queue.push({ id: e.id, title: e.title, design, caption: text, files });
+      const location_id = locationFor(e);
+      queue.push({ id: e.id, title: e.title, design, caption: text, files, ...(location_id && { location_id }) });
       console.log(`prepared ${e.id} (${design}${venues.length ? ` + ${venues.length} nearby` : ""}): ${e.title}`);
     }
     await browser.close();
@@ -151,11 +160,22 @@ async function waitForContainer(token, id) {
 }
 
 // One image: a single post. Two or more: a carousel (slide 1 the event, slide 2 nearby restaurants).
-async function publishOne({ token, user }, item, imageUrls) {
+// With item.location_id the post is tagged with that place; if Instagram refuses the tag,
+// it posts again without it rather than not at all.
+async function publishOne(c, item, imageUrls) {
+  if (item.location_id) {
+    try { return { ...(await publishMedia(c, item, imageUrls, item.location_id)), location: "tagged" }; }
+    catch (err) { console.warn(`Location ${item.location_id} refused for ${item.id}, posting without it: ${err.message}`); }
+  }
+  return { ...(await publishMedia(c, item, imageUrls, "")), ...(item.location_id && { location: "refused" }) };
+}
+
+async function publishMedia({ token, user }, item, imageUrls, locationId) {
   for (const u of imageUrls) await waitForUrl(u);
+  const loc = locationId ? { location_id: locationId } : {};
   let container;
   if (imageUrls.length === 1) {
-    container = await api("POST", `/${user}/media`, { image_url: imageUrls[0], caption: item.caption, access_token: token });
+    container = await api("POST", `/${user}/media`, { image_url: imageUrls[0], caption: item.caption, ...loc, access_token: token });
   } else {
     const children = [];
     for (const u of imageUrls) {
@@ -163,7 +183,7 @@ async function publishOne({ token, user }, item, imageUrls) {
       await waitForContainer(token, child.id);
       children.push(child.id);
     }
-    container = await api("POST", `/${user}/media`, { media_type: "CAROUSEL", children: children.join(","), caption: item.caption, access_token: token });
+    container = await api("POST", `/${user}/media`, { media_type: "CAROUSEL", children: children.join(","), caption: item.caption, ...loc, access_token: token });
   }
   await waitForContainer(token, container.id);
   const media = await api("POST", `/${user}/media_publish`, { creation_id: container.id, access_token: token });

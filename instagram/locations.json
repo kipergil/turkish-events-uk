@@ -1,0 +1,3 @@
+{
+  "_help": "Venue name (exactly as in data/events.json) or event id -> the venue's Facebook Page ID, to tag posts with that location. Find the ID on the venue's Facebook page: About -> Page transparency -> Page ID. Unknown venues are posted without a location."
+}

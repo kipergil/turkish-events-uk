@@ -28,6 +28,21 @@ with their distance and walking time. With 3 or fewer, each gets its one-line de
 **Until the secrets below exist, it is a dry run:** cards are rendered and uploaded as an artifact, and nothing is posted.
 To post on demand, go to Actions → *Instagram posts* → *Run workflow* and choose how many.
 
+## Location tags: `instagram/locations.json`
+
+Posts can be tagged with the venue as their Instagram location. Instagram identifies a location by the venue's
+**Facebook Page ID**. Looking IDs up automatically needs Meta's "Page Public Metadata Access" (App Review), so
+they are listed by hand:
+
+```json
+{ "V&A South Kensington": "123456789012345", "eb-2005743787662": "987654321098765" }
+```
+
+- Key: the venue name exactly as in `data/events.json` (it then covers every event there), or a single event id.
+- Value: on the venue's Facebook page, **About → Page transparency → Page ID**. The page must have an address.
+- Venues not listed are posted without a location. If Instagram refuses an ID, the post goes out without it, and
+  `data/instagram_posted.json` records `"location": "refused"` so the ID can be fixed.
+
 ## Settings: `instagram/config.json`
 
 | Key | Meaning |
