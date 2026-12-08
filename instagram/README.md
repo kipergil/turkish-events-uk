@@ -9,9 +9,9 @@ full-size originals automatically, and posters of any shape are shown whole over
 
 ## How it runs
 
-`.github/workflows/instagram.yml` runs twice a day (10:23 and 17:23 UTC) and posts 1 event per run:
+`.github/workflows/instagram.yml` runs twice a day (10:23 and 17:23 UTC) and posts 2 events per run:
 
-1. **Pick.** It takes events starting 1–28 days from now that haven't been posted yet. Events in the next 3 days go first, then exhibitions already running (closing soonest first), then the rest by date. Exhibitions
+1. **Pick.** It takes events starting 0–28 days from now (same-day events only until they start) that haven't been posted yet. Events in the next 3 days go first, then exhibitions already running (closing soonest first), then the rest by date. Exhibitions
    still open for at least another week also qualify.
 2. **Render.** It makes the card and caption. Every run keeps them as the `instagram-cards` artifact.
 3. **Upload.** It force-pushes the card to a throwaway `instagram-media` branch, so Instagram can fetch it from

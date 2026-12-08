@@ -27,6 +27,7 @@ const CONFIG = path.join(ROOT, "instagram/config.json");
 
 const readJson = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : fallback);
 const writeJson = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1) + "\n");
+const londonNow = () => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const addDays = (iso, n) => new Date(Date.parse(iso + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 
@@ -55,6 +56,8 @@ function pickEvents(today, count) {
   const eligible = events.filter((e) => {
     if (posted[e.id] || skipId.has(e.id) || skipCat.has(e.category)) return false;
     const end = e.end || e.start;
+    // Same-day events only while they haven't started yet (London time)
+    if (e.start === today && today === londonToday() && e.time && e.time <= londonNow()) return false;
     const upcoming = e.start >= from && e.start <= until;
     const runningOn = e.start < from && end >= addDays(today, 7);   // exhibitions etc. still open for a week+
     return upcoming || runningOn;
