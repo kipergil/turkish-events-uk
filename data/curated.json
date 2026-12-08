@@ -30,20 +30,6 @@
   "source": "Cornucopia"
  },
  {
-  "id": "terrazza-turkish-night-dec7",
-  "title": "Turkish Night: Live Music & Meyhane Vibes",
-  "start": "2026-12-07",
-  "time": "20:00",
-  "endTime": "23:30",
-  "venue": "Terrazza Rooftop Hampstead",
-  "area": "Hampstead",
-  "address": "",
-  "category": "Music",
-  "summary": "Live Turkish music with singer Ezgi Telci and guitarist Burak Keleş. Table booking recommended.",
-  "url": "https://www.eventbrite.co.uk/e/turkish-live-music-at-terrazza-hampstead-tickets-2003956897024",
-  "source": "Eventbrite"
- },
- {
   "id": "tan-tasci-indigo-2026",
   "title": "Tan Taşçı live in London",
   "start": "2026-12-11",
@@ -193,7 +179,7 @@
   "id": "tour-withlocals-your-way-london",
   "title": "London City Tour with a Turkish-speaking guide: Withlocals Your Way!",
   "recurring": true,
-  "checked": "2026-11-30",
+  "checked": "2026-12-08",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "3 hours",
   "price": "From €78",
@@ -247,7 +233,7 @@
   "id": "tour-ottomans-in-britain",
   "title": "Ottomans in Britain walking tour",
   "recurring": true,
-  "checked": "2026-11-30",
+  "checked": "2026-12-08",
   "schedule": "Morning or afternoon; see the booking calendar",
   "duration": "2 hours 30 minutes",
   "price": "Adults £37.10, youth (8–15) £16.96, family £106",
