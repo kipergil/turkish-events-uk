@@ -16,7 +16,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { ROOT, londonToday, caption, renderCard, newCardPage } = require("./instagram_lib");
+const { ROOT, londonToday, caption, renderCard, newCardPage, nearbyVenues } = require("./instagram_lib");
 
 // Instagram-login tokens ("IG...") use graph.instagram.com. Tokens from Meta's Business/Unified login
 // ("EAA...") use graph.facebook.com. IG_API_BASE overrides either, for testing.
@@ -94,10 +94,17 @@ async function prepare(opt) {
     for (const e of picked) {
       const file = path.join(out, `${e.id}.jpg`);
       const design = await renderCard(page, e, { design: "auto", today, file });
-      const text = caption(e);
+      const files = [`${e.id}.jpg`];
+      // Slide 2 only when the event page lists Turkish restaurants within 3 km
+      const venues = nearbyVenues(e);
+      if (venues.length) {
+        await renderCard(page, e, { design: "nearby", today, file: path.join(out, `${e.id}-2.jpg`), venues });
+        files.push(`${e.id}-2.jpg`);
+      }
+      const text = caption(e, { nearby: venues.length });
       fs.writeFileSync(path.join(out, `${e.id}.caption.txt`), text);
-      queue.push({ id: e.id, title: e.title, design, caption: text, file: `${e.id}.jpg` });
-      console.log(`prepared ${e.id} (${design}): ${e.title}`);
+      queue.push({ id: e.id, title: e.title, design, caption: text, files });
+      console.log(`prepared ${e.id} (${design}${venues.length ? ` + ${venues.length} nearby` : ""}): ${e.title}`);
     }
     await browser.close();
   } else console.log("Nothing new to post.");
@@ -132,16 +139,33 @@ async function waitForUrl(url, minutes = 5) {
   throw new Error(`Image never became reachable: ${url}`);
 }
 
-async function publishOne({ token, user }, item, imageUrl) {
-  await waitForUrl(imageUrl);
-  const container = await api("POST", `/${user}/media`, { image_url: imageUrl, caption: item.caption, access_token: token });
-  // Instagram fetches and processes the image asynchronously
+// Instagram fetches and processes media asynchronously
+async function waitForContainer(token, id) {
   for (let i = 0; i < 30; i++) {
-    const s = await api("GET", `/${container.id}`, { fields: "status_code,status", access_token: token });
-    if (s.status_code === "FINISHED") break;
+    const s = await api("GET", `/${id}`, { fields: "status_code,status", access_token: token });
+    if (s.status_code === "FINISHED") return;
     if (s.status_code === "ERROR" || s.status_code === "EXPIRED") throw new Error(`Container ${s.status_code}: ${s.status}`);
     await sleep(5000);
   }
+  throw new Error(`Container ${id} not ready in time`);
+}
+
+// One image: a single post. Two or more: a carousel (slide 1 the event, slide 2 nearby restaurants).
+async function publishOne({ token, user }, item, imageUrls) {
+  for (const u of imageUrls) await waitForUrl(u);
+  let container;
+  if (imageUrls.length === 1) {
+    container = await api("POST", `/${user}/media`, { image_url: imageUrls[0], caption: item.caption, access_token: token });
+  } else {
+    const children = [];
+    for (const u of imageUrls) {
+      const child = await api("POST", `/${user}/media`, { image_url: u, is_carousel_item: "true", access_token: token });
+      await waitForContainer(token, child.id);
+      children.push(child.id);
+    }
+    container = await api("POST", `/${user}/media`, { media_type: "CAROUSEL", children: children.join(","), caption: item.caption, access_token: token });
+  }
+  await waitForContainer(token, container.id);
   const media = await api("POST", `/${user}/media_publish`, { creation_id: container.id, access_token: token });
   const info = await api("GET", `/${media.id}`, { fields: "permalink", access_token: token }).catch(() => ({}));
   return { media_id: media.id, permalink: info.permalink || "" };
@@ -155,8 +179,8 @@ async function publish(opt) {
   let failed = 0;
   for (const item of queue) {
     try {
-      const r = await publishOne(c, item, `${base}/${item.file}`);
-      results.push({ id: item.id, design: item.design, posted_at: new Date().toISOString(), ...r });
+      const r = await publishOne(c, item, (item.files || [item.file]).map((f) => `${base}/${f}`));
+      results.push({ id: item.id, design: item.design, slides: (item.files || [item.file]).length, posted_at: new Date().toISOString(), ...r });
       console.log(`published ${item.id}: ${r.permalink || r.media_id}`);
     } catch (err) {
       failed++;

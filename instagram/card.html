@@ -12,9 +12,11 @@
   :root {
     --cobalt: #2348B8;
     --cobalt-deep: #16307F;
+    --ground: #1A2C78;   /* ticket surround: the site's dark-mode masthead blue */
     --ink: #16224A;
     --muted: #566079;
     --porcelain: #F5F7FA;
+    --paper: #EAEFF8;   /* card background: tinted so posts stand out from Instagram's white feed */
     --cream: #F6F1E4;
     --gold: #E8B54A;
     --turquoise: #0B6C74;
@@ -29,7 +31,8 @@
   .card { position: relative; width: 1080px; height: 1350px; overflow: hidden; display: none; }
   body[data-design="iznik"] .iznik,
   body[data-design="poster"] .poster,
-  body[data-design="ticket"] .ticket { display: flex; }
+  body[data-design="ticket"] .ticket:not(.nearby),
+  body[data-design="nearby"] .nearby { display: flex; }
 
   /* Brand mark, same geometry as favicon.svg */
   .mark { width: 64px; height: 64px; flex: none; }
@@ -62,51 +65,75 @@
   .iznik .meta { border-top: 2px solid rgba(246,241,228,.28); padding-top: 34px; display: grid; gap: 14px; font-size: 36px; font-weight: 560; }
   .iznik .meta .row { display: flex; gap: 18px; align-items: baseline; }
   .iznik .meta .k { width: 56px; flex: none; color: var(--gold); font-weight: 700; }
-  .iznik .foot { margin-top: 44px; display: flex; justify-content: space-between; align-items: center; }
-  .iznik .foot .cta { font-size: 26px; font-weight: 650; background: var(--cream); color: var(--cobalt); padding: 14px 24px; border-radius: 999px; }
 
   /* ---------- B. Poster: photo (or pattern) on top, details below ---------- */
-  .poster { flex-direction: column; background: #fff; color: var(--ink); }
-  .poster .hero { position: relative; height: 700px; flex: none; background-color: var(--cat);
+  .poster { flex-direction: column; background: var(--paper); color: var(--ink); }
+  .hero { position: relative; flex: none; background-color: var(--cat);
                   background-image: var(--tile-white-soft); background-size: 150px 150px; overflow: hidden; }
-  .poster .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .poster .hero img.bg { filter: blur(36px) brightness(.62) saturate(1.2); transform: scale(1.25); }
-  .poster .hero img.contain { object-fit: contain; padding: 36px 0 36px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)); }
-  .poster .hero .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-  .poster .hero .noimg svg { width: 300px; height: 300px; filter: drop-shadow(0 12px 30px rgba(0,0,0,.18)); }
-  .poster .hero .chip { position: absolute; left: 56px; top: 56px; background: #fff; color: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+  .poster .hero { height: 840px; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero img.bg { filter: blur(36px) brightness(.62) saturate(1.2); transform: scale(1.25); }
+  .hero img.contain { object-fit: contain; padding: 36px 0 36px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)); }
+  .hero .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .hero .noimg svg { width: 300px; height: 300px; filter: drop-shadow(0 12px 30px rgba(0,0,0,.18)); }
+  .hero .chip { position: absolute; left: 56px; top: 56px; background: #fff; color: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
   .poster .datebar { position: absolute; left: 56px; bottom: -1px; background: var(--red); color: #fff; padding: 22px 34px 20px;
                      border-radius: 22px 22px 0 0; font-size: 40px; font-weight: 760; letter-spacing: .02em; }
-  .poster .body { flex: 1; display: flex; flex-direction: column; padding: 48px 56px 44px; min-height: 0; }
+  .poster .body { flex: 1; display: flex; flex-direction: column; padding: 52px 56px 56px; min-height: 0; }
   .poster .titlebox { flex: 1; min-height: 0; display: flex; align-items: flex-start; }
   .poster .title { font-size: 84px; color: var(--ink); }
   .poster .meta { display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 34px; font-weight: 560; color: var(--muted); margin-top: 22px; }
   .poster .meta b { color: var(--ink); font-weight: 680; }
-  .poster .foot { border-top: 2px solid var(--line); margin-top: 32px; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
-  .poster .foot .cta { font-size: 26px; font-weight: 680; color: var(--cobalt); }
 
-  /* ---------- C. Ticket: turquoise ground, porcelain ticket with tear-off stub ---------- */
-  .ticket { align-items: center; justify-content: center; background-color: var(--turquoise);
-            background-image: var(--tile-white-faint); background-size: 135px 135px; padding: 70px; flex-direction: column; color: var(--ink); }
-  .ticket .t { width: 100%; flex: 1; display: flex; flex-direction: column; background: var(--porcelain); border-radius: 36px;
+  /* ---------- C. Ticket: cobalt ground (site's blue), pale-blue ticket with tear-off stub ---------- */
+  .ticket { align-items: center; justify-content: center; background-color: var(--ground);
+            background-image: var(--tile-white-faint); background-size: 135px 135px; padding: 28px; flex-direction: column; color: var(--ink); }
+  .ticket .t { width: 100%; flex: 1; display: flex; flex-direction: column; background: var(--paper); border-radius: 36px;
                box-shadow: 0 30px 60px rgba(0,0,0,.25); position: relative; overflow: hidden; }
-  .ticket .main { flex: 1; display: flex; flex-direction: column; padding: 60px 64px 44px; min-height: 0; }
+  .ticket .hero { height: 610px; border-radius: 30px 30px 0 0; }
+  .ticket .hero .noimg svg { width: 240px; height: 240px; }
+  .ticket .main { flex: 1; display: flex; flex-direction: column; padding: 38px 56px 34px; min-height: 0; }
   .ticket .top { display: flex; justify-content: space-between; align-items: center; }
   .ticket .chip { background: #fff; border: 2px solid var(--line); color: var(--ink); }
-  .ticket .kicker { font-size: 24px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--turquoise); }
+  .ticket .tags { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .ticket .tags .chip { font-size: 22px; padding: 9px 18px; }
+  .ticket .kicker { font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cobalt); }
   .ticket .titlebox { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-  .ticket .title { font-size: 96px; color: var(--ink); }
-  .ticket .venue { margin-top: 26px; font-size: 38px; font-weight: 620; color: var(--muted); }
-  .ticket .perf { position: relative; height: 0; border-top: 4px dashed #C9D1DE; margin: 0 52px; }
-  .ticket .perf::before, .ticket .perf::after { content: ""; position: absolute; top: -34px; width: 64px; height: 64px; border-radius: 50%; background: var(--turquoise); }
-  .ticket .perf::before { left: -86px; } .ticket .perf::after { right: -86px; }
-  .ticket .stub { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; padding: 40px 64px 30px; gap: 24px; }
+  .ticket .title { font-size: 80px; color: var(--ink); }
+  .ticket .venue { margin-top: 18px; font-size: 34px; font-weight: 620; color: var(--muted); }
+  .ticket .perf { position: relative; height: 0; border-top: 4px dashed #C3CDE6; margin: 0 40px; }
+  .ticket .perf::before, .ticket .perf::after { content: ""; position: absolute; top: -34px; width: 64px; height: 64px; border-radius: 50%; background: var(--ground); }
+  .ticket .perf::before { left: -72px; } .ticket .perf::after { right: -72px; }
+  .ticket .stub { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; padding: 34px 56px 40px; gap: 24px; }
   .ticket .stub .k { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .ticket .stub .v { font-size: 44px; font-weight: 760; letter-spacing: -.01em; margin-top: 8px; line-height: 1.05; font-variation-settings: "opsz" 72; }
   .ticket .stub .v.sm { font-size: 36px; }
-  .ticket .tiles { height: 86px; background-color: var(--cobalt); background-image: var(--tile-cream); background-size: 86px 86px; }
-  .ticket .foot { width: 100%; display: flex; justify-content: space-between; align-items: center; color: #fff; margin-top: 40px; }
-  .ticket .foot .cta { font-size: 26px; font-weight: 680; background: #fff; color: var(--turquoise); padding: 14px 24px; border-radius: 999px; }
+
+  /* ---------- Slide 2: Turkish restaurants near the venue (same ticket frame) ---------- */
+  .ticket .near-head { flex: none; position: relative; padding: 44px 56px 40px; color: #fff; border-radius: 30px 30px 0 0;
+                       background-color: var(--cobalt); background-image: var(--tile-white-soft); background-size: 120px 120px; }
+  .ticket .near-head .eyebrow { font-size: 24px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .ticket .near-head h1 { margin-top: 10px; font-size: 76px; font-weight: 780; letter-spacing: -.025em; line-height: 1; font-variation-settings: "opsz" 96; }
+  .ticket .near-head p { margin-top: 16px; font-size: 30px; font-weight: 560; opacity: .9; }
+  .ticket .near-list { flex: 1; min-height: 0; list-style: none; padding: 26px 56px 22px; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .ticket .near-list li { display: flex; align-items: center; gap: 26px; }
+  .ticket .near-list li + li { border-top: 2px solid #D7DFF1; }
+  .ticket .near-list .n { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--cobalt); color: #fff;
+                          display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 760; }
+  .ticket .near-list .tx { flex: 1; min-width: 0; padding: 14px 0; }
+  .ticket .near-list b { display: block; font-size: 38px; font-weight: 740; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket .near-list small { display: block; margin-top: 4px; font-size: 26px; font-weight: 560; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket .near-list .d { flex: none; text-align: right; font-size: 30px; font-weight: 740; color: var(--ink); }
+  .ticket .near-list .d small { font-size: 22px; }
+  .ticket.few .near-list { justify-content: center; gap: 0; }
+  .ticket.few .near-list li { align-items: flex-start; }
+  .ticket.few .near-list .n { width: 72px; height: 72px; font-size: 36px; margin-top: 30px; }
+  .ticket.few .near-list .tx { padding: 30px 0; }
+  .ticket.few .near-list b { font-size: 48px; white-space: normal; }
+  .ticket.few .near-list small { font-size: 28px; }
+  .ticket.few .near-list .note { display: block; margin-top: 12px; font-size: 28px; font-weight: 500; line-height: 1.3; color: var(--ink); opacity: .85; }
+  .ticket.few .near-list .d { padding-top: 34px; font-size: 34px; }
+  .ticket .near-list .note { display: none; }
 </style>
 </head>
 <body>
@@ -135,10 +162,6 @@
       <div class="row"><span class="k">AT</span><span data-f="venueArea"></span></div>
       <div class="row" data-show="time"><span class="k">ON</span><span data-f="whenLine"></span></div>
     </div>
-    <div class="foot">
-      <div class="brand"><svg class="mark"><use href="#logo"/></svg><div><b>Turkish Events UK</b><small>Turkish London, every day</small></div></div>
-      <span class="cta">Details · link in bio</span>
-    </div>
   </div>
   <div class="band"></div>
 </section>
@@ -159,19 +182,19 @@
       <span data-f="area"></span>
       <span data-show="time" data-f="timeRange"></span>
     </div>
-    <div class="foot">
-      <div class="brand"><svg class="mark"><use href="#logo"/></svg><div><b>Turkish Events UK</b><small>turkish-events-uk.vercel.app</small></div></div>
-      <span class="cta">Link in bio →</span>
-    </div>
   </div>
 </section>
 
 <!-- C -->
 <section class="card ticket">
   <div class="t">
+    <div class="hero">
+      <img data-img-bg class="bg" alt="">
+      <img data-img alt="">
+      <div class="noimg"><svg style="color:#fff"><use href="#star"/></svg></div>
+    </div>
     <div class="main">
-      <div class="top"><span class="chip"><i></i><span data-f="category"></span></span><span class="kicker">Admit one · London</span></div>
-      <div class="titlebox"><h1 class="title" data-f="title"></h1><p class="venue" data-f="venueArea"></p></div>
+      <div class="titlebox"><div class="tags"><span class="chip"><i></i><span data-f="category"></span></span><span class="kicker">Admit one · London</span></div><h1 class="title" data-f="title"></h1><p class="venue" data-f="venueArea"></p></div>
     </div>
     <div class="perf"></div>
     <div class="stub">
@@ -179,11 +202,24 @@
       <div><div class="k">Time</div><div class="v" data-f="stubTime"></div></div>
       <div><div class="k">Where</div><div class="v sm" data-f="area"></div></div>
     </div>
-    <div class="tiles"></div>
   </div>
-  <div class="foot">
-    <div class="brand"><svg class="mark"><use href="#logo"/></svg><div><b>Turkish Events UK</b><small>Turkish London, every day</small></div></div>
-    <span class="cta">Details · link in bio</span>
+</section>
+
+<!-- Slide 2: nearby Turkish restaurants -->
+<section class="card ticket nearby">
+  <div class="t">
+    <div class="near-head">
+      <div class="eyebrow">Before or after the event</div>
+      <h1>Turkish venues nearby</h1>
+      <p data-f="nearIntro"></p>
+    </div>
+    <ol class="near-list"></ol>
+    <div class="perf"></div>
+    <div class="stub">
+      <div><div class="k">Near</div><div class="v sm" data-f="venueShort"></div></div>
+      <div><div class="k">Within</div><div class="v" data-f="radius"></div></div>
+      <div><div class="k">Places</div><div class="v" data-f="placeCount"></div></div>
+    </div>
   </div>
 </section>
 
@@ -261,14 +297,40 @@
     return im.naturalWidth >= MIN_PHOTO_WIDTH ? im : null;
   }
 
-  // design "auto": Poster when the event has a proper photo, Ticket otherwise.
-  // Returns the design actually used.
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dist = (m) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
+  const walk = (m) => Math.max(1, Math.round((m * 1.3) / 80));   // same estimate as event.js
+
+  // Slide 2: venues = [{ name, area, style, price, google_rating, m }] nearest first (see instagram_lib.js)
+  async function renderNearby(event, venues) {
+    document.body.dataset.design = "nearby";
+    const card = document.querySelector(".nearby");
+    card.classList.toggle("few", venues.length <= 3);
+    const f = {
+      nearIntro: `Around ${event.venue}`,
+      venueShort: event.venue.length > 26 ? event.venue.slice(0, 25).trim() + "…" : event.venue,
+      radius: dist(Math.max(...venues.map((v) => v.m))),
+      placeCount: String(venues.length),
+    };
+    card.querySelectorAll("[data-f]").forEach((el) => { el.textContent = f[el.dataset.f]; });
+    card.querySelector(".near-list").innerHTML = venues.map((v, i) => `<li>
+        <span class="n">${i + 1}</span>
+        <span class="tx"><b>${esc(v.name)}</b><small>${esc([v.area, v.style, v.price].filter(Boolean).join(" · "))}${v.google_rating ? ` · ★ ${v.google_rating}` : ""}</small>${v.note ? `<span class="note">${esc(v.note)}</span>` : ""}</span>
+        <span class="d">${dist(v.m)}<small>${walk(v.m)} min walk</small></span>
+      </li>`).join("");
+    await document.fonts.ready;
+    return "nearby";
+  }
+
+  // design "auto": always Ticket, with the event's photo when it has a proper one and a
+  // category-coloured pattern when not, so every post has the same layout. Returns the design used.
   async function render() {
     let { design, event, today } = window.CARD;
-    const photo = (design === "auto" || design === "poster") ? await loadPhoto(event.image) : null;
-    if (design === "auto") design = photo ? "poster" : "ticket";
+    if (design === "auto") design = "ticket";
+    if (design === "nearby") return renderNearby(event, window.CARD.venues || []);
+    const photo = design === "iznik" ? null : await loadPhoto(event.image);
     document.body.dataset.design = design;
-    const card = document.querySelector("." + design);
+    const card = document.querySelector(`.card.${design}:not(.nearby)`);
     const f = fields(event, today ? parse(today) : new Date());
     card.style.setProperty("--cat", CAT[event.category] || "#2348B8");
     card.querySelectorAll("[data-f]").forEach((el) => {
@@ -277,7 +339,7 @@
     });
     card.querySelectorAll("[data-show]").forEach((el) => { if (!f[el.dataset.show]) el.style.display = "none"; });
 
-    if (design === "poster") {
+    if (design !== "iznik") {
       const fg = card.querySelector("[data-img]"), bg = card.querySelector("[data-img-bg]");
       if (photo) {
         fg.src = bg.src = photo.src;
