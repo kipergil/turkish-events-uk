@@ -8,7 +8,7 @@ when it has a proper one (it loads and is at least 600 px wide), and a pattern i
 not. Eventbrite and Drupal-style thumbnails are swapped for the full-size originals, and posters of any shape are
 shown whole over a blurred backdrop. The card background is the `--paper` colour in `card.html`.
 
-**Slide 2: Turkish food nearby.** When the event page lists Turkish restaurants within 3 km of the venue (up to 6,
+**Slide 2: Turkish venues nearby.** When the event page lists Turkish restaurants within 3 km of the venue (up to 6,
 nearest first, from `data/restaurants.json`), the post becomes a 2-image carousel and the second slide lists them
 with their distance and walking time. With 3 or fewer, each gets its one-line description. Events with none within
 3 km, online events and events without a location get a single image. The caption then adds a "swipe" line.

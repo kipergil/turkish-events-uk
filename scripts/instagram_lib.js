@@ -30,7 +30,7 @@ function caption(e, { nearby = 0 } = {}) {
     "",
     `📍 ${[e.venue, e.area].filter(Boolean).join(", ")}`,
     `🗓 ${nice(e.start)}${e.end && e.end !== e.start ? " to " + nice(e.end) : ""}${e.time ? " · " + e.time : ""}`,
-    nearby ? `🍽 Swipe for ${nearby} Turkish restaurant${nearby > 1 ? "s" : ""} near the venue` : "",
+    nearby ? `🍽 Swipe for ${nearby} Turkish venue${nearby > 1 ? "s" : ""} nearby` : "",
     "",
     `Full details and tickets: link in bio, or ${SITE}/event.html?id=${encodeURIComponent(e.id)}`,
     "",
