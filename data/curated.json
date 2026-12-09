@@ -197,7 +197,7 @@
   "id": "tour-withlocals-full-coverage-london",
   "title": "Full Coverage London City Tour (Turkish available)",
   "recurring": true,
-  "checked": "2026-11-30",
+  "checked": "2026-12-09",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "5 hours",
   "price": "From €118",
@@ -215,7 +215,7 @@
   "id": "tour-withlocals-family-london",
   "title": "Family Friendly London City Tour (Turkish available)",
   "recurring": true,
-  "checked": "2026-11-30",
+  "checked": "2026-12-09",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "2 hours",
   "price": "From €51",
@@ -310,5 +310,21 @@
   "url": "https://www.theo2.co.uk/events/detail/ebru-gundes",
   "image": "https://www.theo2.co.uk/assets/img/EG__1920x1080-43ecc61e2a.jpg",
   "source": "The O2 / t-vine"
+ },
+ {
+  "id": "duman-troxy-2027",
+  "title": "Duman live in London",
+  "start": "2027-04-16",
+  "end": "2027-04-16",
+  "time": "19:00",
+  "venue": "Troxy",
+  "online": false,
+  "area": "Limehouse",
+  "address": "490 Commercial Road, E1 0HX",
+  "category": "Music",
+  "summary": "Turkish rock band Duman return to London for a concert at Troxy.",
+  "url": "https://concerts50.com/show/duman-in-london-tickets-apr-16-2027",
+  "image": "https://concerts50.com/uploads/artist/f6/71/duman/artist_page/duman.jpg?v=2eu9det4",
+  "source": "Bandsintown / Concerts50"
  }
 ]
