@@ -197,7 +197,7 @@
   "id": "tour-withlocals-full-coverage-london",
   "title": "Full Coverage London City Tour (Turkish available)",
   "recurring": true,
-  "checked": "2026-12-09",
+  "checked": "2026-12-11",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "5 hours",
   "price": "From €118",
@@ -215,7 +215,7 @@
   "id": "tour-withlocals-family-london",
   "title": "Family Friendly London City Tour (Turkish available)",
   "recurring": true,
-  "checked": "2026-12-09",
+  "checked": "2026-12-11",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "2 hours",
   "price": "From €51",
@@ -264,22 +264,6 @@
   "source": "Cornucopia What's on"
  },
  {
-  "id": "biaa-piccadilly-to-pera-2026",
-  "title": "From Piccadilly to Pera: Worlding Modernities, Masculinities and the Dandy between London and Istanbul",
-  "start": "2026-12-10",
-  "end": "2026-12-10",
-  "time": "18:45",
-  "endTime": "19:45",
-  "venue": "Royal Asiatic Society",
-  "online": false,
-  "area": "Euston",
-  "address": "14 Stephenson Way, London NW1 2HD",
-  "category": "Talk",
-  "summary": "BIAA London lecture by Dr Peter Cherry on the Ottoman/Turkish züppe and the British dandy, from Ahmet Mithat and Hüseyin Rahmi to Oscar Wilde. In person or on Zoom; registration required.",
-  "url": "https://biaa.ac.uk/events/from-piccadilly-to-pera/",
-  "source": "British Institute at Ankara (via Anglo-Turkish Society)"
- },
- {
   "id": "notco-backgammon-tournament-2026",
   "title": "NOTCO Backgammon (Tavla) Tournament",
   "start": "2026-12-12",
@@ -326,5 +310,22 @@
   "url": "https://concerts50.com/show/duman-in-london-tickets-apr-16-2027",
   "image": "https://concerts50.com/uploads/artist/f6/71/duman/artist_page/duman.jpg?v=2eu9det4",
   "source": "Bandsintown / Concerts50"
+ },
+ {
+  "id": "cinematic-places-of-izmir-2026",
+  "title": "Cinematic Places of İzmir",
+  "start": "2026-12-11",
+  "end": "2026-12-15",
+  "time": "09:00",
+  "endTime": "17:00",
+  "venue": "Versus Arts",
+  "online": false,
+  "area": "Clapton",
+  "address": "114A Lower Clapton Road, E5 0QR",
+  "category": "Exhibition",
+  "summary": "Group photography exhibition by Artlens showing İzmir's film locations and unseen stories. Free entry; opening reception on Friday 11 December, 6–9pm.",
+  "url": "https://versusarts.com/pages/exhibition-cinematic-places-of-izmir",
+  "image": "https://versusarts.com/cdn/shop/files/izmir-poster-email.jpg?v=1796416886&width=1500",
+  "source": "T-Vine / Versus Arts"
  }
 ]
