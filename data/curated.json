@@ -30,19 +30,6 @@
   "source": "Cornucopia"
  },
  {
-  "id": "tan-tasci-indigo-2026",
-  "title": "Tan Taşçı live in London",
-  "start": "2026-12-11",
-  "time": "18:30",
-  "venue": "indigo at The O2",
-  "area": "Greenwich",
-  "address": "Peninsula Square, SE10 0DX",
-  "category": "Music",
-  "summary": "Turkish singer Tan Taşçı in concert at indigo at The O2. Tickets via AXS.",
-  "url": "https://www.ents24.com/london-events/indigo-at-the-o2/tan-tasci/7549417",
-  "source": "Ents24"
- },
- {
   "id": "kazel-expo-london-2026",
   "title": "Kazel Expo London: Food, Fashion, Music",
   "start": "2026-12-11",
@@ -179,7 +166,7 @@
   "id": "tour-withlocals-your-way-london",
   "title": "London City Tour with a Turkish-speaking guide: Withlocals Your Way!",
   "recurring": true,
-  "checked": "2026-12-10",
+  "checked": "2026-12-12",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "3 hours",
   "price": "From €78",
@@ -233,7 +220,7 @@
   "id": "tour-ottomans-in-britain",
   "title": "Ottomans in Britain walking tour",
   "recurring": true,
-  "checked": "2026-12-10",
+  "checked": "2026-12-12",
   "schedule": "Morning or afternoon; see the booking calendar",
   "duration": "2 hours 30 minutes",
   "price": "Adults £37.10, youth (8–15) £16.96, family £106",
@@ -327,5 +314,22 @@
   "url": "https://versusarts.com/pages/exhibition-cinematic-places-of-izmir",
   "image": "https://versusarts.com/cdn/shop/files/izmir-poster-email.jpg?v=1796416886&width=1500",
   "source": "T-Vine / Versus Arts"
+ },
+ {
+  "id": "yee-turkish-bookshelf-altinbas-2026",
+  "title": "Turkish Bookshelf: Gülsüm Edibe Altınbaş – A Moonlit Reprise",
+  "start": "2026-12-18",
+  "end": "2026-12-18",
+  "time": "18:30",
+  "endTime": "20:30",
+  "venue": "Yunus Emre Institute London",
+  "online": false,
+  "area": "Fitzrovia",
+  "address": "10 Maple Street, London W1T 5HA",
+  "category": "Talk",
+  "summary": "Free book launch and signing for Gülsüm Edibe Altınbaş's debut poetry collection A Moonlit Reprise, moderated by Meryem Nur Küçük.",
+  "url": "https://yeelondon.org.uk/event/turkish-bookshelf-dec2026/",
+  "image": "https://yeelondon.org.uk/wp-content/uploads/2026/11/Turkish-Bookshelf-Twitter-Post1.png",
+  "source": "Yunus Emre Institute London"
  }
 ]
