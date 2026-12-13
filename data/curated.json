@@ -115,22 +115,6 @@
   "source": "Ents24"
  },
  {
-  "id": "abanbar-karamustafa-2026",
-  "title": "Gülsün Karamustafa: Remains of a Forgotten Promise",
-  "start": "2026-10-08",
-  "end": "2026-12-12",
-  "time": "",
-  "endTime": "",
-  "venue": "Ab-Anbar",
-  "online": false,
-  "area": "Fitzrovia",
-  "address": "34 Mortimer Street, London W1W 7JS",
-  "category": "Exhibition",
-  "summary": "First major UK solo exhibition of Turkish artist Gülsün Karamustafa, spanning five decades of work on memory, migration and the unfulfilled promises of authority. Open Tue–Fri 11am–6pm, Sat 12–6pm.",
-  "url": "https://www.galleriesnow.net/shows/gulsun-karamustafa/",
-  "source": "Galleries Now"
- },
- {
   "id": "lse-ottoman-british-archives-2027",
   "title": "Researching the Middle East in the British and Ottoman Archives: Approaches and Challenges",
   "start": "2027-01-13",
@@ -184,7 +168,7 @@
   "id": "tour-withlocals-full-coverage-london",
   "title": "Full Coverage London City Tour (Turkish available)",
   "recurring": true,
-  "checked": "2026-12-11",
+  "checked": "2026-12-13",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "5 hours",
   "price": "From €118",
@@ -202,7 +186,7 @@
   "id": "tour-withlocals-family-london",
   "title": "Family Friendly London City Tour (Turkish available)",
   "recurring": true,
-  "checked": "2026-12-11",
+  "checked": "2026-12-13",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "2 hours",
   "price": "From €51",
@@ -249,22 +233,6 @@
   "summary": "The UK's annual fair for antique rugs and textile art, with dealers showing weavings from Turkey, the Caucasus, Persia, Central Asia and beyond. Entry £20, free after 4pm.",
   "url": "https://www.cornucopia.net/events/larta-the-london-antique-rug-and-textile-fair-2027/",
   "source": "Cornucopia What's on"
- },
- {
-  "id": "notco-backgammon-tournament-2026",
-  "title": "NOTCO Backgammon (Tavla) Tournament",
-  "start": "2026-12-12",
-  "end": "2026-12-12",
-  "time": "11:30",
-  "venue": "Turkish Cypriot Community Association (TCCA)",
-  "online": false,
-  "area": "Haringey",
-  "address": "628–630 Green Lanes, London N8 0SD",
-  "category": "Community",
-  "summary": "The Network of Turkish Cypriot Organisations holds its second backgammon tournament, open to players of all ages. Entry £10 per player; proceeds go to aid campaigns.",
-  "url": "https://t-vine.com/roll-the-dice-in-haringey-as-notcos-backgammon-tournament-returns",
-  "image": "https://t-vine.com/uploads/posts/Large/wooden-brown-backgammon-game-with-dice_photo-YannaMelissa_Magnific.jpg",
-  "source": "t-vine"
  },
  {
   "id": "ebru-gundes-o2-2027",
