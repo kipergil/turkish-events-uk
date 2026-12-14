@@ -30,19 +30,6 @@
   "source": "Cornucopia"
  },
  {
-  "id": "kazel-expo-london-2026",
-  "title": "Kazel Expo London: Food, Fashion, Music",
-  "start": "2026-12-11",
-  "end": "2026-12-13",
-  "venue": "ExCeL London",
-  "area": "Royal Docks",
-  "address": "1 Western Gateway, E16 1XL",
-  "category": "Festival",
-  "summary": "Touring Turkish festival of food, fashion and music, reported by Avrupa Gazete. Not yet on ExCeL's own calendar, so check before travelling.",
-  "url": "https://www.avrupagazete.co.uk/londrada-turk-ruzgari-6-dev-konser-pes-pese",
-  "source": "Avrupa Gazete"
- },
- {
   "id": "kardes-turkuler-ahmet-kaya-2026",
   "title": "Kardeş Türküler sing Ahmet Kaya",
   "start": "2026-12-20",
@@ -150,7 +137,7 @@
   "id": "tour-withlocals-your-way-london",
   "title": "London City Tour with a Turkish-speaking guide: Withlocals Your Way!",
   "recurring": true,
-  "checked": "2026-12-12",
+  "checked": "2026-12-14",
   "schedule": "Any day, private tour (book ahead)",
   "duration": "3 hours",
   "price": "From €78",
@@ -204,7 +191,7 @@
   "id": "tour-ottomans-in-britain",
   "title": "Ottomans in Britain walking tour",
   "recurring": true,
-  "checked": "2026-12-12",
+  "checked": "2026-12-14",
   "schedule": "Morning or afternoon; see the booking calendar",
   "duration": "2 hours 30 minutes",
   "price": "Adults £37.10, youth (8–15) £16.96, family £106",
