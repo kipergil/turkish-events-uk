@@ -1,26 +1,7 @@
 {
- "updated": "2026-12-14T06:59+00:00",
- "count": 50,
+ "updated": "2026-12-15T06:59+00:00",
+ "count": 49,
  "events": [
-  {
-   "id": "eb-2003142680681",
-   "title": "Paper Marbling (Ebru) Course | In Person | Beginner",
-   "start": "2026-10-26",
-   "end": "2026-12-14",
-   "time": "18:00",
-   "endTime": "20:00",
-   "venue": "Yunus Emre Enstitüsü - London",
-   "area": "Euston",
-   "address": "10 Maple Street, W1T 5HA",
-   "online": false,
-   "lat": 51.522792,
-   "lng": -0.13749,
-   "category": "Workshop",
-   "summary": "A hands-on introduction to the traditional art of Turkish paper marbling!",
-   "url": "https://www.eventbrite.co.uk/e/2003142680681",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1195367822%2F168037111196%2F1%2Foriginal.20261008-140713?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=f02624e60cab7ab5dc6354b864cc6653",
-   "source": "Eventbrite"
-  },
   {
    "id": "vam-constantinople-istanbul",
    "title": "Constantinople to Istanbul: One City, Two Empires",
@@ -79,22 +60,22 @@
    "lng": -0.053297
   },
   {
-   "id": "eb-2006503456853",
-   "title": "Relaxing Breathwork Class - Turkish Community",
-   "start": "2026-12-14",
-   "end": "2026-12-14",
-   "time": "11:30",
-   "endTime": "12:30",
-   "venue": "Southgate station",
-   "area": "Southgate",
-   "address": "1, N14 5BH",
+   "id": "eb-2006004890628",
+   "title": "Floral Ebru (Papermarbling) Art Workshop - Art on the Water",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "time": "18:30",
+   "endTime": "19:45",
+   "venue": "TTA (Traditional Turkish Arts Platform)",
+   "area": "Lower Holloway",
+   "address": "North Road, N7 9DP",
    "online": false,
-   "lat": 51.632177,
-   "lng": -0.128069,
+   "lat": 51.549409,
+   "lng": -0.119711,
    "category": "Workshop",
-   "summary": "-----Experience relaxation like never before!----- Relaxation | Reduced Stress | Mental Clarity | Better Sleep | | Improved Concentration",
-   "url": "https://www.eventbrite.co.uk/e/2006503456853",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1155827943%2F1918355864033%2F1%2Foriginal.20251017-123302?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=2b3af9c0e3e32363606e60448f1d8676",
+   "summary": "Make your own original artwork of floral motifs, carnations, and tulips. Take pleasure in the magnificence of creating art on the water.",
+   "url": "https://www.eventbrite.co.uk/e/2006004890628",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F578074939%2F1678416040593%2F1%2Foriginal.20230818-082034?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C406%2C5218%2C2609&s=647d17d7fa2f4b887af1e8521029f9a9",
    "source": "Eventbrite"
   },
   {
@@ -114,8 +95,8 @@
    "summary": "A private family walking tour of London with activities, stories and a snack for children. Turkish is one of the tour languages. Rated 4.92 from over 680 reviews.",
    "url": "https://www.withlocals.com/experience/family-friendly-london-city-tour-1cf821c0/",
    "source": "Withlocals",
-   "start": "2026-12-14",
-   "end": "2027-01-13",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
    "lat": null,
    "lng": null,
    "image": "https://img.withlocals.com/image/upload/f_jpg/24d2e3090039a73b722fa373fcaa0b73"
@@ -137,8 +118,8 @@
    "summary": "A packed private walking tour covering London's must-sees, with history, culture and stories along the way. Turkish is one of the tour languages. Rated 4.94 from over 1,100 reviews.",
    "url": "https://www.withlocals.com/experience/full-coverage-london-city-tour-1ec47877/",
    "source": "Withlocals",
-   "start": "2026-12-14",
-   "end": "2027-01-13",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
    "lat": null,
    "lng": null,
    "image": "https://img.withlocals.com/image/upload/f_jpg/destinations/england/London/360/ORG_-_Highlights_and_hidden_gems_tour_-_London_-_31"
@@ -160,8 +141,8 @@
    "summary": "A personalised private walking tour of London built around your interests, from classic landmarks to neighbourhood walks. Choose Turkish as the tour language when booking. Rated 4.95 from over 1,200 reviews.",
    "url": "https://www.withlocals.com/experience/withlocals-your-way-london-city-tour-eec36d0e/",
    "source": "Withlocals",
-   "start": "2026-12-14",
-   "end": "2027-01-13",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
    "lat": null,
    "lng": null,
    "image": "https://img.withlocals.com/image/upload/f_jpg/destinations/england/London/ORG_-_90_minutes_kickstarter_tour_and_highlights_-_London_-_17"
@@ -183,30 +164,11 @@
    "summary": "A walking tour of the Ottoman legacy in Britain: the 1793 embassy of Yusuf Agah Effendi, Ottoman objects such as a cannon and a stolen Chelengk, and the most important Ottoman visitor to Britain in the 1800s.",
    "url": "https://www.halaltourismbritain.com/guided-tours/ottomans-britain-tour/",
    "source": "Halal Tourism Britain",
-   "start": "2026-12-14",
-   "end": "2027-01-13",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
    "lat": 51.488129,
    "lng": -0.120437,
    "image": "https://www.halaltourismbritain.com/wp-content/uploads/sites/4452/2020/10/Ottomans-in-Britain-image-1.jpg?w=700&h=700&zoom=2"
-  },
-  {
-   "id": "eb-2006004890628",
-   "title": "Floral Ebru (Papermarbling) Art Workshop - Art on the Water",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "time": "18:30",
-   "endTime": "19:45",
-   "venue": "TTA (Traditional Turkish Arts Platform)",
-   "area": "Lower Holloway",
-   "address": "North Road, N7 9DP",
-   "online": false,
-   "lat": 51.549409,
-   "lng": -0.119711,
-   "category": "Workshop",
-   "summary": "Make your own original artwork of floral motifs, carnations, and tulips. Take pleasure in the magnificence of creating art on the water.",
-   "url": "https://www.eventbrite.co.uk/e/2006004890628",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F578074939%2F1678416040593%2F1%2Foriginal.20230818-082034?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C406%2C5218%2C2609&s=647d17d7fa2f4b887af1e8521029f9a9",
-   "source": "Eventbrite"
   },
   {
    "id": "eb-2004588923432",
@@ -350,13 +312,14 @@
    "address": "9-17 Highgate Road, NW5 1JY",
    "category": "Music",
    "summary": "Kardeş Türküler perform the songs of Ahmet Kaya. Tickets via Ticketmaster.",
-   "url": "https://www.avrupagazete.co.uk/londrada-turk-ruzgari-6-dev-konser-pes-pese",
-   "source": "Avrupa Gazete",
+   "url": "https://www.ents24.com/london-events/o2-forum-kentish-town/ahmet-kaya-kardes-turkuler/7515553",
+   "source": "Ents24",
+   "time": "19:00",
+   "image": "https://ents24.imgix.net/image/000/383/026/4dcfee6b480352198027004c86ea92d396709f5b.png?auto=format&crop=faces&w=1200&h=630",
    "end": "2026-12-20",
    "online": false,
    "lat": 51.551799,
-   "lng": -0.142017,
-   "image": ""
+   "lng": -0.142017
   },
   {
    "id": "eb-2006120108247",
@@ -393,7 +356,7 @@
    "category": "Talk",
    "summary": "Join us for a new fortnightly series with Ustadh Yaqub Muslim, exploring selected short sūrahs, Qur’anic passages, and foundational hadiths.",
    "url": "https://www.eventbrite.co.uk/e/1999849393370",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192765260%2F370053430441%2F1%2Foriginal.20260905-120130?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=852935eb5f67c1d4e61cee7f463c2173",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192765260%2F370053430441%2F1%2Foriginal.20260905-120130?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=afd97ec3d9d052755f5814644324d154",
    "source": "Eventbrite"
   },
   {
@@ -488,7 +451,7 @@
    "category": "Party",
    "summary": "Join us this NYE at Cataleya for an unforgettable night with Halodayı, DJs, Dancers and Fireworks display !",
    "url": "https://www.eventbrite.co.uk/e/2004859404448",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198015334%2F2998235495173%2F1%2Foriginal.20261115-141447?crop=focalpoint&fit=crop&w=267&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.045&fp-y=0.544&s=efd83e7c4670eda4eac67ad69df83940",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198015334%2F2998235495173%2F1%2Foriginal.20261115-141447?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.045&fp-y=0.544&s=e4599d2f088ccc60ff297f460b41fc1b",
    "source": "Eventbrite"
   },
   {
@@ -507,7 +470,7 @@
    "category": "Workshop",
    "summary": "Step into the world of Ottoman coffee culture through a four-course sensory experience, where coffee, history, ritual and flavour meet.",
    "url": "https://www.eventbrite.co.uk/e/2006224842510",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192141471%2F1749885015783%2F1%2Foriginal.20260828-190425?crop=focalpoint&fit=crop&w=267&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.527&fp-y=0.42&s=66458f82d8aa2fe093fb4df4e3ec7a6c",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192141471%2F1749885015783%2F1%2Foriginal.20260828-190425?crop=focalpoint&fit=crop&w=300&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.527&fp-y=0.42&s=5cbcd6e2dd636a53cd2438857a2b0205",
    "source": "Eventbrite"
   },
   {
@@ -584,6 +547,25 @@
    "summary": "Ingiltere Alevi Kultur Merkezi ve Cemevi Turkuler Sevdamiz ve IAKM ogrencileri Konseri",
    "url": "https://www.eventbrite.co.uk/e/2004165990428",
    "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199156212%2F195470986407%2F1%2Foriginal.20261203-195310?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.444&fp-y=0.415&s=06c3b273cdb092a6ce20df06141ed2ac",
+   "source": "Eventbrite"
+  },
+  {
+   "id": "eb-2006796883500",
+   "title": "KitchenUp | A Taste of Turkey – Turkish Cooking Experience",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "time": "12:00",
+   "endTime": "15:00",
+   "venue": "8 Burnell Rd",
+   "area": "Sutton",
+   "address": "8 Burnell Road, SM1 4BW",
+   "online": false,
+   "lat": 51.369081,
+   "lng": -0.193959,
+   "category": "Workshop",
+   "summary": "Discover Turkish cuisine! Cook traditional dishes, meet new people and enjoy a delicious meal together with KitchenUp! ✨",
+   "url": "https://www.eventbrite.co.uk/e/2006796883500",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199789506%2F3023016998846%2F1%2Foriginal.20261214-213837?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=c0f63937dd20c1d10be3b7fc5a1a9fe5",
    "source": "Eventbrite"
   },
   {
@@ -678,7 +660,7 @@
    "category": "Workshop",
    "summary": "A 2-hour in person drawing class focussing on the dazzling late night cabaret performer TURKISH D'LIGHT",
    "url": "https://www.eventbrite.co.uk/e/2006374470050",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199545031%2F294876062953%2F1%2Foriginal.20261210-113933?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.488&fp-y=0.294&s=b7e3e0c5f275fa0698aed148c8be62a0",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199545031%2F294876062953%2F1%2Foriginal.20261210-113933?crop=focalpoint&fit=crop&w=300&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.488&fp-y=0.294&s=913b9ddd70ba85a384378a87c301da7f",
    "source": "Eventbrite"
   },
   {
@@ -720,25 +702,6 @@
    "source": "Eventbrite"
   },
   {
-   "id": "murat-dalkilic-indigo-2027",
-   "title": "Murat Dalkılıç live in London",
-   "start": "2027-01-29",
-   "end": "2027-01-29",
-   "time": "19:00",
-   "endTime": "",
-   "venue": "indigo at The O2",
-   "online": false,
-   "area": "Greenwich",
-   "address": "Peninsula Square, London SE10 0DX",
-   "category": "Music",
-   "summary": "Turkish pop singer Murat Dalkılıç plays a live show at indigo at The O2. Tickets are sold by AXS.",
-   "url": "https://www.ents24.com/london-events/indigo-at-the-o2/murat-dalkilic/7521550",
-   "source": "Ents24",
-   "lat": 51.502194,
-   "lng": 0.002819,
-   "image": "https://ents24.imgix.net/image/000/383/026/4dcfee6b480352198027004c86ea92d396709f5b.png?auto=format&crop=faces&w=1200&h=630"
-  },
-  {
    "id": "blok3-o2-arena-2027",
    "title": "BLOK3: Global Arena Tour",
    "start": "2027-01-29",
@@ -753,7 +716,7 @@
    "online": false,
    "lat": 51.502194,
    "lng": 0.002819,
-   "image": ""
+   "image": "https://avrupagazetecouk.teimg.com/crop/1280x720/avrupagazete-co-uk/uploads/2026/09/londrada-turk-ruzgari-6-dev-konser-pes-pese-1.jpg"
   },
   {
    "id": "ferman-akgul-finsbury-2027",
@@ -794,6 +757,25 @@
    "source": "Eventbrite"
   },
   {
+   "id": "murat-dalkilic-indigo-2027",
+   "title": "Murat Dalkılıç live in London",
+   "start": "2027-02-05",
+   "end": "2027-02-05",
+   "time": "19:00",
+   "endTime": "",
+   "venue": "indigo at The O2",
+   "online": false,
+   "area": "Greenwich",
+   "address": "Peninsula Square, London SE10 0DX",
+   "category": "Music",
+   "summary": "Turkish pop singer Murat Dalkılıç plays a live show at indigo at The O2. Tickets are sold by AXS.",
+   "url": "https://www.ents24.com/london-events/indigo-at-the-o2/murat-dalkilic/7568867",
+   "source": "Ents24",
+   "lat": 51.502194,
+   "lng": 0.002819,
+   "image": "https://ents24.imgix.net/image/000/383/026/4dcfee6b480352198027004c86ea92d396709f5b.png?auto=format&crop=faces&w=1200&h=630"
+  },
+  {
    "id": "eb-2006563998936",
    "title": "MARHABA RAMADAN WITH OTTOMAN MAQAMS WITH UK MESHK ENSEMBLE",
    "start": "2027-02-06",
@@ -809,7 +791,7 @@
    "category": "Faith & spiritual",
    "summary": "In welcoming Ramadan, come & listen to quran and sama`(sounds) from the Ottoman lands drawing from the rich heritage of Turkish Sacred Songs",
    "url": "https://www.eventbrite.co.uk/e/2006563998936",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199638440%2F41631720268%2F1%2Foriginal.20261211-192414?crop=focalpoint&fit=crop&w=267&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=fb81b56f4af120f0e7b634611b6cde7b",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199638440%2F41631720268%2F1%2Foriginal.20261211-192414?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=6e327ad75eafcee4a9b1cfbd0536671a",
    "source": "Eventbrite"
   },
   {
@@ -828,7 +810,7 @@
    "category": "Music",
    "summary": "Discover an Ottoman master through voice and strings: Mosaic Ensemble brings Dede Efendi’s music to life in Hampstead.",
    "url": "https://www.eventbrite.co.uk/e/2006011613737",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199265597%2F159295590911%2F1%2Foriginal.20261205-234126?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.495&fp-y=0.292&s=2686116a218fd90f0356f8849e84de2d",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199265597%2F159295590911%2F1%2Foriginal.20261205-234126?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.495&fp-y=0.292&s=0cdf36515f9f036db38c8e96ef6c72aa",
    "source": "Eventbrite"
   },
   {
@@ -847,7 +829,7 @@
    "category": "Talk",
    "summary": "by Dirk-Jan Stoppelenburg",
    "url": "https://www.eventbrite.co.uk/e/2004816430913",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197923551%2F186542576992%2F1%2Foriginal.20261113-153026?crop=focalpoint&fit=crop&w=301&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=bab5e0030057c9038356ea711d39b801",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197923551%2F186542576992%2F1%2Foriginal.20261113-153026?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=4a3b2d101e2b4d37334457b7cbd1b373",
    "source": "Eventbrite"
   },
   {
@@ -866,7 +848,7 @@
    "category": "Music",
    "summary": "Get ready for a night full of vibes and great music with Oğuzhan Koç live!",
    "url": "https://www.eventbrite.co.uk/e/2005824331571",
-   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199099664%2F3022844594404%2F1%2Foriginal.20261202-234110?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.558&fp-y=0.257&s=06728b7b20abe35f2580331f2ce764dc",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199099664%2F3022844594404%2F1%2Foriginal.20261202-234110?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.558&fp-y=0.257&s=b1b6041f64c301fcbe2c4c69047f0937",
    "source": "Eventbrite"
   },
   {
