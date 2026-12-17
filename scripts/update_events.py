@@ -198,11 +198,36 @@ class EventbriteUnavailable(RuntimeError):
     pass
 
 
+# Eventbrite search pages are cached here so a daily run doesn't re-download pages it saw
+# a day or two ago. Listings newer than EVENTBRITE_CACHE_DAYS can show up that many days late.
+EVENTBRITE_CACHE = DATA / "eventbrite_cache.json"
+EVENTBRITE_CACHE_DAYS = 2
+
+
 def scrape_eventbrite():
     found, pages_ok = {}, 0
+    today = dt.datetime.now(LONDON).date()
+    cache = {}
+    if EVENTBRITE_CACHE.exists():
+        try:
+            cache = json.loads(EVENTBRITE_CACHE.read_text())
+        except ValueError:
+            cache = {}
+    fresh_cache = {}
     for term in SEARCH_TERMS:
         for page in range(1, PAGES_PER_TERM + 1):
             url = f"https://www.eventbrite.co.uk/d/united-kingdom--london/{term}/?page={page}"
+            hit = cache.get(url)
+            if hit and (today - dt.date.fromisoformat(hit["fetched"])).days < EVENTBRITE_CACHE_DAYS:
+                # Reuse the earlier result. Same stop rule as a live page below.
+                pages_ok += 1
+                for ev in hit["events"]:
+                    found[ev["id"]] = ev
+                print(f"  {term} p{page}: cached ({hit['count']} results, {len(hit['events'])} Turkish)")
+                fresh_cache[url] = hit
+                if hit["count"] == 0 or not hit["events"]:
+                    break
+                continue
             # Eventbrite sometimes answers a burst of requests with an empty first page.
             # Wait and ask again before treating the search as genuinely empty.
             results, data = [], None
@@ -222,16 +247,21 @@ def scrape_eventbrite():
                 print(f"  ! {url}: no event data in page", file=sys.stderr)
                 break
             pages_ok += 1
-            kept = 0
+            kept, kept_events = 0, []
             for r in results:
                 ev = from_eventbrite(r)
                 if ev:
                     found[ev["id"]] = ev
+                    kept_events.append(ev)
                     kept += 1
             print(f"  {term} p{page}: {len(results)} results, {kept} Turkish")
+            if results:
+                fresh_cache[url] = {"fetched": today.isoformat(), "count": len(results), "events": kept_events}
             if not results or kept == 0:
                 break  # later pages only get less relevant
             time.sleep(1.5)
+    if pages_ok:
+        EVENTBRITE_CACHE.write_text(json.dumps(fresh_cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     if pages_ok == 0:
         # Every request failed (e.g. Eventbrite blocking this network). Writing a feed now would
         # silently drop every Eventbrite event from the site, so stop instead.

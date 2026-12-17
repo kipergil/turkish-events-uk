@@ -10,11 +10,18 @@ python3 scripts/update_events.py
 
 This rebuilds `data/events.json` and `data/events.js` from Eventbrite plus `data/curated.json`, and drops anything already over.
 
+Run it once per day, with a timeout of at least 10 minutes (or in the background). Eventbrite search pages are cached in `data/eventbrite_cache.json` for 2 days, so the rebuild in step 3 is quick. Don't run the full script twice in the same run just to see the result.
+
 ## 2. Curate events from other sources
 
 Search the web, and fetch pages where you can, for **upcoming Turkish, Turkish Cypriot and Türkiye-related events in London** (in-person, or online events run by London organisations). Cover concerts, parties and club nights, meyhane nights, talks, workshops and classes, exhibitions, cinema and film festivals, theatre and comedy, faith and spiritual gatherings, festivals, carnivals and fairs, embassy and official events, business and networking events, meetups, receptions, bayram and community events, and family events.
 
-Work through every group below. Within a group, check the sources that are most likely to have something new this week.
+**Weekly rhythm (keeps the daily run cheap):** on Mondays (London date), work through every group below. On other days, do only:
+- re-check tours (step under "Tours") and remove any that no longer offer Turkish;
+- remove curated events that have ended;
+- check the five sources most likely to change: Yunus Emre Institute London, Cornucopia "What's on", Dice, Ents24 and the Eventbrite organiser pages.
+
+Within a group, check the sources that are most likely to have something new this week.
 
 ### Culture and learning
 
