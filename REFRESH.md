@@ -2,13 +2,25 @@
 
 The scheduled morning run follows these steps. A person can follow them too.
 
+All the data lives in Directus, in the collections under the **turkish_events_uk** folder (`teu_*`). Never touch any other Directus collection. The scripts read `DIRECTUS_URL` and `DIRECTUS_TOKEN`; in the Claude cloud environment the Directus credential is added automatically, so no token is needed there. Nothing is committed to git: the site reads Directus and refreshes its pages every 15 minutes.
+
 ## 1. Pull Eventbrite automatically
 
 ```bash
 python3 scripts/update_events.py
 ```
 
-This rebuilds `data/events.json` and `data/events.js` from Eventbrite plus `data/curated.json`, and drops anything already over.
+This merges Eventbrite, football fixtures and Londra Kültür Kulübü with the curated events and syncs the result to `teu_events`. Events that are over or no longer listed are archived, never deleted: their pages stay online, marked as ended.
+
+Then export the hand-edited lists to work on:
+
+```bash
+mkdir -p /tmp/teu
+python3 scripts/teu_data.py export curated   > /tmp/teu/curated.json
+python3 scripts/teu_data.py export excluded  > /tmp/teu/excluded.json
+python3 scripts/teu_data.py export overrides > /tmp/teu/overrides.json
+curl -s https://turkish-events-uk.vercel.app/data/events.json > /tmp/teu/events.json   # today's live feed
+```
 
 ## 2. Curate events from other sources
 
@@ -68,7 +80,7 @@ Turkish tours that run on any day rather than on one date. Examples: London city
   - Halal Tourism Britain / Muslim History Tours ("Ottomans in Britain").
   - Open House and Open City programmes.
   - Turkish-language travel sites: search "Türkçe rehberli Londra turu".
-- **How to save one:** add it to `data/curated.json` with `"recurring": true` and `"checked": "YYYY-MM-DD"` (today), instead of fixed dates. The script shows it from today for the next 30 days.
+- **How to save one:** add it to `/tmp/teu/curated.json` with `"recurring": true` and `"checked": "YYYY-MM-DD"` (today), instead of fixed dates. The script shows it from today for the next 30 days.
 - **Extra fields to fill in when the page states them:**
   - `"schedule"` (e.g. "Daily at 10:00", "Any day, private tour (book ahead)")
   - `"duration"`
@@ -115,7 +127,7 @@ Only list matches with a confirmed London venue and date. For screenings, the ve
 
 - Dice, Skiddle, Fatsoma, Ticket Tailor, Humanitix, Resident Advisor, Biletix and Passo (Turkish tours abroad). Search for "Turkish", "Türk", "Türkçe", "meyhane", "Anatolian", "Londra".
 
-For each event that is **not** already in `data/events.json`, add an object to `data/curated.json`:
+For each event that is **not** already in `/tmp/teu/events.json`, add an object to `/tmp/teu/curated.json`:
 
 ```json
 {
@@ -147,19 +159,20 @@ Rules:
   - Set `"image"` to the event's own picture when the page has one. Usually that's the page's share image (`og:image`) or the poster or flyer on the event page.
   - Use an absolute `https://` link to the image file, and only an image of that event, its artist or its venue.
   - Never use a logo, a generic stock photo or an image from a news article about several events.
-  - If you leave it out, the script looks up the page's `og:image` itself (cached in `data/image_cache.json`). Events that still have no image get a placeholder in their category colour with the category icon.
+  - If you leave it out, the script looks up the page's `og:image` itself (cached in the `teu_image_cache` collection). Events that still have no image get a placeholder in their category colour with the category icon.
 - Only list events that the public can attend, by ticket, registration or free entry. Skip invitation-only receptions.
 - `lat`/`lng` are optional. Include the postcode in `address` and the script looks it up on postcodes.io, or reuses the location of an Eventbrite event at the same venue. Only set `lat`/`lng` yourself for a venue with no postcode, and only if you've checked them.
 - Remove curated events that ended before today.
-- If an event lands in the wrong category, add a rule to `data/overrides.json` (`{"title": "<regex>", "category": "Talk"}` or `{"id": "eb-…", "category": "…"}`) rather than editing the generated feed.
-- If an Eventbrite result is not really Turkish-related (the word only appears in passing, or "turkey" means the bird), add its `id` to `data/excluded.json`.
+- If an event lands in the wrong category, add a rule to `/tmp/teu/overrides.json` (`{"title": "<regex>", "category": "Talk"}` or `{"id": "eb-…", "category": "…"}`) rather than editing the generated feed.
+- If an Eventbrite result is not really Turkish-related (the word only appears in passing, or "turkey" means the bird), add its `id` to `/tmp/teu/excluded.json`.
 
-## 3. Rebuild, check, publish
+## 3. Save, rebuild, check
 
 ```bash
+for k in curated excluded overrides; do python3 scripts/teu_data.py import $k /tmp/teu/$k.json --dry-run; done
+# if the counts look right, save them for real:
+for k in curated excluded overrides; do python3 scripts/teu_data.py import $k /tmp/teu/$k.json; done
 python3 scripts/update_events.py
-python3 -c "import json; json.load(open('data/events.json'))"
-git add data
-git commit -m "Daily events refresh YYYY-MM-DD"
-git push
 ```
+
+`import curated` publishes every event in the file and moves curated events missing from the file to draft, so always edit a fresh export. Nothing needs committing; the site shows the changes within 15 minutes. If `update_events.py` stops with "would be archived", a source probably failed: check its output before re-running with `--force`.

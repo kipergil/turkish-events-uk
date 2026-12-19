@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Preview tool: renders Instagram post cards (1080x1350 JPEG) and captions for events in data/events.json.
+// Preview tool: renders Instagram post cards (1080x1350 JPEG) and captions for upcoming events in Directus
+// (needs DIRECTUS_TOKEN, see scripts/teu_directus.js).
 //
 //   node scripts/instagram_cards.js --sheet
 //   node scripts/instagram_cards.js --ids id1,id2 --designs auto,iznik,poster,ticket --out instagram/preview
@@ -16,7 +17,8 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
-const { ROOT, londonToday, caption, renderCard, newCardPage, nearbyVenues, cleanTitle } = require("./instagram_lib");
+const { ROOT, londonToday, caption, renderCard, newCardPage, nearbyVenues, cleanTitle, loadRestaurants } = require("./instagram_lib");
+const directus = require("./teu_directus");
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -35,7 +37,8 @@ const LABEL = { iznik: "A · İznik", poster: "B · Poster", ticket: "C · Ticke
   const today = opt.today || londonToday();
   const designs = (opt.designs || "auto").split(",");
   const out = path.resolve(ROOT, opt.out || "instagram/preview");
-  const { events } = JSON.parse(fs.readFileSync(path.join(ROOT, "data/events.json"), "utf8"));
+  const events = await directus.upcomingEvents(today);
+  await loadRestaurants();
 
   const picked = opt.ids
     ? opt.ids.split(",").map((id) => events.find((e) => e.id === id) || (() => { throw new Error(`No event ${id}`); })())

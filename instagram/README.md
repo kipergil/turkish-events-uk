@@ -9,7 +9,7 @@ not. Eventbrite and Drupal-style thumbnails are swapped for the full-size origin
 shown whole over a blurred backdrop. The card background is the `--paper` colour in `card.html`.
 
 **Slide 2: Turkish venues nearby.** When the event page lists Turkish restaurants within 3 km of the venue (up to 6,
-nearest first, from `data/restaurants.json`), the post becomes a 2-image carousel and the second slide lists them
+nearest first, from Directus `teu_restaurants`), the post becomes a 2-image carousel and the second slide lists them
 with their distance and walking time. With 3 or fewer, each gets its one-line description. Events with none within
 3 km, online events and events without a location get a single image. The caption then adds a "swipe" line.
 
@@ -22,7 +22,7 @@ with their distance and walking time. With 3 or fewer, each gets its one-line de
 2. **Render.** It makes the card and caption. Every run keeps them as the `instagram-cards` artifact.
 3. **Upload.** It force-pushes the card to a throwaway `instagram-media` branch, so Instagram can fetch it from
    `raw.githubusercontent.com`. This needs the repo to stay **public**. Main never stores the images.
-4. **Publish** through the API, then **record** the post in `data/instagram_posted.json` so it's never posted twice.
+4. **Publish** through the API, then **record** the post in the Directus `teu_instagram_posts` collection so it's never posted twice.
 5. **Every Monday,** refresh the 60-day access token.
 
 **Until the secrets below exist, it is a dry run:** cards are rendered and uploaded as an artifact, and nothing is posted.
@@ -38,10 +38,10 @@ they are listed by hand:
 { "V&A South Kensington": "123456789012345", "eb-2005743787662": "987654321098765" }
 ```
 
-- Key: the venue name exactly as in `data/events.json` (it then covers every event there), or a single event id.
+- Key: the venue name exactly as on the event (it then covers every event there), or a single event id.
 - Value: on the venue's Facebook page, **About → Page transparency → Page ID**. The page must have an address.
 - Venues not listed are posted without a location. If Instagram refuses an ID, the post goes out without it, and
-  `data/instagram_posted.json` records `"location": "refused"` so the ID can be fixed.
+  `teu_instagram_posts` records `"location": "refused"` so the ID can be fixed.
 
 ## Settings: `instagram/config.json`
 
@@ -100,4 +100,4 @@ node scripts/instagram_post.js prepare --out /tmp/ig          # exactly what the
 - Limits: the API allows 100 posts per 24 hours. 2 a day keeps the account from looking spammy.
 - Instagram captions can't contain clickable links, so posts say "link in bio".
 - Photos come from organisers' listings. If an organiser objects to their image being used, add the event id
-  to `skipIds`, or set its `image` to empty in `data/curated.json` so it gets a Ticket card.
+  to `skipIds`, or set its `image` to empty in the curated event (see REFRESH.md) so it gets a Ticket card.

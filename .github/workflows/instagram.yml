@@ -23,6 +23,8 @@ concurrency:
 env:
   IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
   IG_USER_ID: ${{ secrets.IG_USER_ID }}
+  DIRECTUS_URL: ${{ vars.DIRECTUS_URL || 'https://directus-kips-u25134.vm.elestio.app' }}
+  DIRECTUS_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
   OUT: /tmp/ig-out
   RESULTS: /tmp/ig-results.json
 
@@ -85,20 +87,7 @@ jobs:
         if: always() && steps.media.outputs.base != ''
         run: |
           if [ ! -s "$RESULTS" ] || [ "$(jq length "$RESULTS")" = "0" ]; then echo "Nothing published."; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          # Start from the latest main each attempt, so the daily refreshes never need merging
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            node scripts/instagram_post.js record --results "$RESULTS"
-            git add data/instagram_posted.json
-            git commit -m "Instagram: posted $(jq -r 'map(.id) | join(", ")' "$RESULTS")"
-            if git push origin HEAD:main; then exit 0; fi
-            sleep $((attempt * 15))
-          done
-          echo "Could not push after 3 attempts." >&2
-          exit 1
+          node scripts/instagram_post.js record --results "$RESULTS"
 
       # Long-lived tokens last 60 days; refreshing extends them. Runs on Mondays' first run.
       # If the refreshed token is a new string, it's saved back to the secret when GH_SECRETS_PAT
