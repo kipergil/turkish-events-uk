@@ -50,7 +50,7 @@ The daily feed of Turkish events across the UK, currently covering London, refre
 | Vercel | `DIRECTUS_URL` | Directus address |
 | Vercel | `DIRECTUS_TOKEN` | "Turkish Events UK Site" token (read-only) |
 | Vercel (optional) | `GOOGLE_SITE_VERIFICATION` | Google Search Console verification code |
-| GitHub Actions secret | `DIRECTUS_TOKEN` | "Turkish Events UK Service" token (read/write on `teu_*`) |
+| GitHub Actions secret | `DIRECTUS_TOKEN` | "Turkish Events UK Service" token (read/write on `teu_*`), for the daily and Instagram workflows |
 
 ## Updating
 
@@ -58,10 +58,10 @@ The daily feed of Turkish events across the UK, currently covering London, refre
 DIRECTUS_TOKEN=... python3 scripts/update_events.py
 ```
 
-The data is refreshed twice every morning, straight into Directus. The site picks it up within 15 minutes; nothing is committed.
+The data is refreshed every morning, straight into Directus. The site picks it up within 15 minutes; nothing is committed.
 
-1. **05:17 UTC, GitHub Actions** ([`.github/workflows/daily-scrape.yml`](.github/workflows/daily-scrape.yml)): runs the scraper. You can also run it from the repo's Actions tab with **Run workflow**.
-2. **06:47 London, scheduled Claude task:** follows [REFRESH.md](REFRESH.md). It runs the scraper, searches other sources (Yunus Emre Institute, Anglo-Turkish Society, community press, venues and more) for new events, adds them to the curated events, and re-runs the scraper.
+- **06:47 London, scheduled Claude task:** follows [REFRESH.md](REFRESH.md). It runs the scraper, searches other sources (Yunus Emre Institute, Anglo-Turkish Society, community press, venues and more) for new events, adds them to the curated events, and re-runs the scraper.
+- **GitHub Actions** ([`.github/workflows/daily-scrape.yml`](.github/workflows/daily-scrape.yml)) can run the same scraper, but it is disabled: Eventbrite blocks requests from GitHub's servers (HTTP 429), so every run failed. Re-enable it under Actions → Daily events refresh → Enable workflow if that changes; it needs the `DIRECTUS_TOKEN` secret.
 
 ## Development
 
