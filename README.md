@@ -4,43 +4,70 @@ The daily feed of Turkish events across the UK, currently covering London, refre
 
 - **List view:** events grouped by day. Exhibitions and courses that are already running sit under "On now". Each event has a link to its page and a "+ Calendar" (Google Calendar) button.
 - **Calendar view:** month grid starting on Monday. Click a day to see its events. On phones, days show dots instead of titles.
-- **Event pages:** each event has its own shareable page (`event.html?id=…`) with the full description, a map, Add to calendar / Venue on map / Copy link / View, more events of the same type, and **well-known Turkish restaurants nearby** (hand-picked from London food guides in `data/restaurants.json`).
+- **Event pages:** each event has its own shareable, search-friendly page (`/events/<slug>`) with the full description, a map, Add to calendar / Venue on map / Copy link / View, more events of the same type, and **well-known Turkish restaurants nearby** (hand-picked from London food guides; see [RESTAURANTS.md](RESTAURANTS.md)).
 - **Map view:** one pin per venue, grouped into clusters when zoomed out. Click a pin for an info box with each event's date, time, summary, a details link, an add-to-calendar link and an "Open in Google Maps" link. Grey pins are exhibitions and courses.
 - **Quick date filters:** Any time, Today, Tomorrow, This weekend (Friday to Sunday), This week, Next week and This month.
 - **Filters:** click a selected filter again (or its ✕) to clear it. The heading above the results describes the current selection, for example "Parties this weekend" with the dates and count.
 - **Search, date and category filters** work in all three views and are kept in the URL, for example `?when=weekend&cat=Party&view=map`, so a filtered view can be shared.
 - **Google Maps:** every in-person event has a pin icon that opens its venue in Google Maps.
+- **Ended events** never disappear: they leave the lists, map and search, but their pages stay online marked as ended, and stay in the sitemap.
 - The page also has a dark mode.
+
+## How it works
+
+- **Next.js** (App Router) on Vercel renders every page on the server, with full metadata, Open Graph tags, JSON-LD (Event, ItemList, Restaurant, BreadcrumbList, WebSite) and a generated `sitemap.xml` and `robots.txt`. Pages are regenerated from Directus every 15 minutes. The interactive parts (filters, calendar, maps) are the original scripts in `public/js/`, loaded after the page renders.
+- **Directus** holds all the content, in the collections under the `turkish_events_uk` folder (all prefixed `teu_`). The site reads them with a read-only token; the jobs write with a separate service token.
+
+| Collection | What it holds |
+| --- | --- |
+| `teu_events` | Every event ever listed: `published` (live), `archived` (ended or dropped out; page kept) or `hidden` (excluded) |
+| `teu_curated_events` | Hand-checked events from sources other than Eventbrite |
+| `teu_exclusions` | Eventbrite ids or URLs to hide (false matches) |
+| `teu_category_overrides` | Rules that fix wrong categories |
+| `teu_image_cache` | Event page images already looked up |
+| `teu_restaurants` | Hand-picked Turkish restaurants (see RESTAURANTS.md) |
+| `teu_instagram_posts` | Which events were posted to Instagram |
+| `teu_pages` | Editable page text (About) |
+| `teu_settings` | Feed update time and count, restaurant list criteria |
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `style.css`, `app.js` | The site: plain HTML, CSS and JS with no build step |
-| `data/events.json` | The generated feed |
-| `data/events.js` | The same feed as a script, so the page also works when opened from disk |
-| `data/curated.json` | Hand-checked events from sources other than Eventbrite |
-| `data/restaurants.json` | Hand-picked, well-known Turkish restaurants (from London food guides) shown near event venues; `data/restaurants.js` is generated from it |
-| `event.html`, `event.js` | The event details page |
-| `data/excluded.json` | Eventbrite event ids to hide (false matches) |
-| `scripts/update_events.py` | Scrapes Eventbrite (venue coordinates included), filters for Turkish events, merges curated events, geocodes curated venues by postcode via postcodes.io, writes the feed |
-| `REFRESH.md` | Steps for the daily morning refresh |
+| `src/app/` | The pages: `/`, `/events/[slug]`, `/explore`, `/restaurants`, `/advent`, `/about`, `sitemap.xml`, `robots.txt`, and the `/data/events.json` and `/data/restaurants.json` feeds |
+| `src/lib/` | Directus client, data loading and SEO helpers |
+| `public/` | CSS, images and the browser scripts in `public/js/` |
+| `scripts/update_events.py` | Scrapes Eventbrite, fixtures and Londra Kültür Kulübü, filters for Turkish events, merges curated events, geocodes by postcode and syncs `teu_events` |
+| `scripts/teu_data.py` | Exports and imports the hand-edited lists (curated, excluded, overrides, restaurants) as JSON |
+| `scripts/teu_directus.py`, `scripts/teu_directus.js` | Small Directus clients for the jobs |
+| `scripts/directus/apply-schema.ts` | Creates or updates the Directus collections, roles and tokens (re-runnable) |
+| `REFRESH.md`, `RESTAURANTS.md` | Steps for the scheduled refreshes |
+
+## Settings
+
+| Where | Name | What |
+| --- | --- | --- |
+| Vercel | `DIRECTUS_URL` | Directus address |
+| Vercel | `DIRECTUS_TOKEN` | "Turkish Events UK Site" token (read-only) |
+| Vercel (optional) | `GOOGLE_SITE_VERIFICATION` | Google Search Console verification code |
+| GitHub Actions secret | `DIRECTUS_TOKEN` | "Turkish Events UK Service" token (read/write on `teu_*`) |
 
 ## Updating
 
 ```bash
-python3 scripts/update_events.py
+DIRECTUS_TOKEN=... python3 scripts/update_events.py
 ```
 
-The data is refreshed twice every morning. Each refresh pushes to `main`, and Vercel redeploys the site on every push.
+The data is refreshed twice every morning, straight into Directus. The site picks it up within 15 minutes; nothing is committed.
 
-1. **05:17 UTC, GitHub Actions** ([`.github/workflows/daily-scrape.yml`](.github/workflows/daily-scrape.yml)): runs the Eventbrite scraper and commits the feed. It is free, needs no keys, and keeps the site current even if the other refresh fails. You can also run it from the repo's Actions tab with **Run workflow**.
-2. **06:47 London, scheduled Claude task:** follows [REFRESH.md](REFRESH.md). It runs the scraper, searches other sources (Yunus Emre Institute, Anglo-Turkish Society, community press, venues and more) for new events, adds them to `data/curated.json`, and commits.
+1. **05:17 UTC, GitHub Actions** ([`.github/workflows/daily-scrape.yml`](.github/workflows/daily-scrape.yml)): runs the scraper. You can also run it from the repo's Actions tab with **Run workflow**.
+2. **06:47 London, scheduled Claude task:** follows [REFRESH.md](REFRESH.md). It runs the scraper, searches other sources (Yunus Emre Institute, Anglo-Turkish Society, community press, venues and more) for new events, adds them to the curated events, and re-runs the scraper.
 
-## Preview
+## Development
 
-Open `index.html` in a browser, or serve the repo root with any static server, such as `npx serve .`.
+```bash
+pnpm install
+DIRECTUS_TOKEN=<site token> pnpm dev
+```
 
-## Deploy
-
-No build step. On **Vercel**, import the repo with Framework Preset **Other** and no build command. It also works on **GitHub Pages** (Settings → Pages → deploy from `main`, root folder), Netlify or any static host.
+`pnpm build` needs the same token. `pnpm directus:apply-schema` (with an admin `DIRECTUS_TOKEN`) creates or updates the Directus collections and permissions.

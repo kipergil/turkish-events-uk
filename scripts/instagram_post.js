@@ -8,7 +8,9 @@
 //       Publishes each queued card through the Instagram API. The image must be public at <base-url>/<id>.jpg.
 //       Needs IG_ACCESS_TOKEN and IG_USER_ID.
 //   node scripts/instagram_post.js record --results FILE
-//       Adds the published posts to data/instagram_posted.json.
+//       Adds the published posts to the teu_instagram_posts collection in Directus.
+//
+// Events, restaurants and the posted log come from Directus (DIRECTUS_TOKEN, see scripts/teu_directus.js).
 //   node scripts/instagram_post.js refresh-token [--write FILE]
 //       Extends the long-lived token by 60 days. Writes the new token to FILE only if it changed.
 //
@@ -16,13 +18,13 @@
 
 const fs = require("fs");
 const path = require("path");
-const { ROOT, londonToday, caption, renderCard, newCardPage, nearbyVenues } = require("./instagram_lib");
+const { ROOT, londonToday, caption, renderCard, newCardPage, nearbyVenues, loadRestaurants } = require("./instagram_lib");
+const directus = require("./teu_directus");
 
 // Instagram-login tokens ("IG...") use graph.instagram.com. Tokens from Meta's Business/Unified login
 // ("EAA...") use graph.facebook.com. IG_API_BASE overrides either, for testing.
 const apiBase = (token) => process.env.IG_API_BASE ||
   (String(token).startsWith("EAA") ? "https://graph.facebook.com/v22.0" : "https://graph.instagram.com/v22.0");
-const POSTED = path.join(ROOT, "data/instagram_posted.json");
 const CONFIG = path.join(ROOT, "instagram/config.json");
 const LOCATIONS = path.join(ROOT, "instagram/locations.json");
 
@@ -51,10 +53,10 @@ function args() {
 
 // ---------- choosing events ----------
 
-function pickEvents(today, count) {
+async function pickEvents(today, count) {
   const cfg = readJson(CONFIG, {});
-  const posted = readJson(POSTED, {});
-  const { events } = readJson(path.join(ROOT, "data/events.json"), { events: [] });
+  const posted = await directus.postedLog();
+  const events = await directus.upcomingEvents(today);
   const from = addDays(today, cfg.minDaysAhead ?? 1);
   const until = addDays(today, cfg.lookaheadDays ?? 28);
   const skipCat = new Set(cfg.skipCategories || []);
@@ -92,7 +94,8 @@ async function prepare(opt) {
   const cfg = readJson(CONFIG, {});
   const count = Number(opt.count || cfg.postsPerRun || 1);
   const out = path.resolve(opt.out || "instagram-out");
-  const picked = pickEvents(today, count);
+  const picked = await pickEvents(today, count);
+  await loadRestaurants();
   fs.mkdirSync(out, { recursive: true });
   const queue = [];
   if (picked.length) {
@@ -211,12 +214,10 @@ async function publish(opt) {
   if (failed) process.exitCode = 1;
 }
 
-function record(opt) {
+async function record(opt) {
   const results = readJson(path.resolve(opt.results), []);
-  const posted = readJson(POSTED, {});
-  for (const r of results) { const { id, ...rest } = r; posted[id] = rest; }
-  writeJson(POSTED, posted);
-  console.log(`recorded ${results.length} post(s); ${Object.keys(posted).length} in total`);
+  await directus.recordPosts(results);
+  console.log(`recorded ${results.length} post(s) in Directus`);
 }
 
 async function refreshToken(opt) {

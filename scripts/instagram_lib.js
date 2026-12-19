@@ -20,6 +20,8 @@ const CATEGORY_TAG = {
 // "Paper Marbling Course | In Person | Beginner" -> "Paper Marbling Course"
 const cleanTitle = (t) => t.split(/\s+\|\s+/)[0].trim() || t;
 
+const eventUrl = (e) => e.slug ? `${SITE}/events/${e.slug}` : `${SITE}/event.html?id=${encodeURIComponent(e.id)}`;
+
 function caption(e, { nearby = 0 } = {}) {
   const tags = ["#TurkishLondon", "#LondonEvents", "#TürklerLondra", "#Londra"];
   if (CATEGORY_TAG[e.category]) tags.push(CATEGORY_TAG[e.category]);
@@ -32,7 +34,7 @@ function caption(e, { nearby = 0 } = {}) {
     `🗓 ${nice(e.start)}${e.end && e.end !== e.start ? " to " + nice(e.end) : ""}${e.time ? " · " + e.time : ""}`,
     nearby ? `🍽 Swipe for ${nearby} Turkish venue${nearby > 1 ? "s" : ""} nearby` : "",
     "",
-    `Full details and tickets: link in bio, or ${SITE}/event.html?id=${encodeURIComponent(e.id)}`,
+    `Full details and tickets: link in bio, or ${eventUrl(e)}`,
     "",
     tags.join(" "),
   ].join("\n").replace(/\n{3,}/g, "\n\n");
@@ -82,13 +84,15 @@ function metres(aLat, aLng, bLat, bLng) {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
-let restaurantsCache;
+let restaurantsCache = [];
+// Call once before nearbyVenues(): loads the published restaurants from Directus.
+async function loadRestaurants() {
+  restaurantsCache = (await require("./teu_directus").restaurants()).filter((r) => r.lat != null && r.lng != null);
+}
 // Up to 6 restaurants within 3 km, nearest first. Empty when the event page would have to fall back
 // to "closest ones" further away, or the event is online / has no location: then there is no slide 2.
 function nearbyVenues(e) {
   if (e.online || e.lat == null || e.lng == null) return [];
-  restaurantsCache ??= JSON.parse(fs.readFileSync(path.join(ROOT, "data/restaurants.json"), "utf8")).restaurants
-    .filter((r) => r.lat != null && r.lng != null);
   return restaurantsCache
     .map((r) => ({ name: r.name, area: r.area, style: r.style, price: r.price, google_rating: r.google_rating, note: r.note,
                    m: metres(e.lat, e.lng, r.lat, r.lng) }))
@@ -113,4 +117,4 @@ async function newCardPage(browser) {
   return browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
 }
 
-module.exports = { nearbyVenues, cleanTitle, ROOT, SITE, londonToday, caption, bestImageUrl, renderCard, newCardPage };
+module.exports = { loadRestaurants, eventUrl, nearbyVenues, cleanTitle, ROOT, SITE, londonToday, caption, bestImageUrl, renderCard, newCardPage };

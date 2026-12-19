@@ -4,16 +4,19 @@ Paste everything below the line into a scheduled Claude task that runs on this r
 
 ---
 
-You are refreshing a curated list of **popular, well-established Turkish restaurants in London** for the `turkish-events-uk` repository. Each run produces two files:
-
-- `data/restaurants.json`: the data
-- `restaurants.html`: a standalone page with a table of the same data
+You are refreshing a curated list of **popular, well-established Turkish restaurants in London** for the `turkish-events-uk` site. The list lives in Directus, in the `teu_restaurants` collection under the **turkish_events_uk** folder; never touch any other Directus collection. You edit it as a JSON file and save it back with `scripts/teu_data.py`. The site's Venues page (`/restaurants`) and the nearby-restaurants lists on event pages read Directus directly and refresh within 15 minutes, so there is no page to build and nothing to commit.
 
 Work through the steps in order. Do not stop to ask questions; make reasonable calls and note them in the run summary.
 
 ## 1. Load what is already there
 
-If `data/restaurants.json` exists, load it. Treat it as the starting list: re-check its entries, keep the ones that still qualify, and add new ones. Don't rebuild it from nothing, and don't drop an entry just because one search failed to turn it up.
+Export the current list:
+
+```bash
+python3 scripts/teu_data.py export restaurants > /tmp/restaurants.json
+```
+
+Load that file. Treat it as the starting list: re-check its entries, keep the ones that still qualify, and add new ones. Don't rebuild it from nothing, and don't drop an entry just because one search failed to turn it up.
 
 ## 2. Decide what counts
 
@@ -110,7 +113,7 @@ Set `google_maps_url_type` to `"place"` or `"search"` so it's clear which one it
 - If a Google Maps result doesn't clearly match the restaurant (another branch, a different business with a similar name, or the wrong area), don't use it; check another way or leave the fields `null`.
 - Remove a restaurant that is permanently closed or has moved out of London. List each removal and the reason in the run summary.
 
-## 5. Write `data/restaurants.json`
+## 5. Write `/tmp/restaurants.json`
 
 ```json
 {
@@ -153,31 +156,14 @@ Set `google_maps_url_type` to `"place"` or `"search"` so it's clear which one it
 - Set `count` to the number of restaurants.
 - Use UTF-8 with 2-space indentation, and keep Turkish characters as they are (`ensure_ascii=False`).
 
-## 6. Build `restaurants.html`
+## 6. Check the output
 
-Generate the page from the JSON with a small Python script, `scripts/build_restaurants_html.py`. If the script doesn't exist yet, write it; on later runs, reuse it and improve it only if something is broken. The page must:
-
-- Be a single file with inline CSS and JS and the data embedded, so the table also works when opened from disk. The only external libraries are Leaflet and Leaflet.markercluster from cdnjs (the same versions as the rest of the site), used for the map view.
-- Have the title "Turkish Restaurants in London", a subtitle giving the count and the date it was last updated, and one line stating the criteria.
-- Show a table with these columns: **Name** (linked to the restaurant's Google Maps link), **Area**, **Address**, **Style**, **Rating** (with the review count), **Website** (a link showing the domain), and **Map** (an "Open in Google Maps" link). Every link opens in a new tab with `rel="noopener"`.
-- Offer a **Table / Map** switch. The map view shows every restaurant that matches the current search and area filter as a clustered marker with a popup (name, style, area, address, note, Google Maps and website links). `#map` in the URL opens the map view.
-- Have a search box that filters rows by name, area, address or style, plus an area or borough dropdown filter.
-- Sort a column when its header is clicked.
-- Show empty values as "—".
-- Work on a phone: the table scrolls sideways inside its own container rather than the whole page, and the side padding is 16px.
-- Follow the system light or dark setting through CSS variables and `prefers-color-scheme`.
-- Escape all data as HTML so a stray `<` or `&` in a name can't break the page.
-
-Then run `python3 scripts/build_restaurants_html.py`. It also rewrites `data/restaurants.js`, which the event pages read for their nearby-restaurants list.
-
-## 7. Check the output
-
-Run checks along these lines and fix anything that fails before you commit:
+Run checks along these lines and fix anything that fails before you save:
 
 ```bash
 python3 - <<'EOF'
 import json, re
-d = json.load(open("data/restaurants.json", encoding="utf-8"))
+d = json.load(open("/tmp/restaurants.json", encoding="utf-8"))
 r = d["restaurants"]
 assert d["count"] == len(r), "count mismatch"
 ids = [x["id"] for x in r]
@@ -189,21 +175,17 @@ for x in r:
     assert x["website"] is None or x["website"].startswith("https://"), x["id"]
 print("OK", len(r), "restaurants")
 EOF
-grep -c '^<tr><td class="name">' restaurants.html
 ```
 
-The script writes the table rows into the HTML (the page's JavaScript then takes over for search and sorting), so the `grep` count should equal `count`.
-
-## 8. Commit and push
+## 7. Save to Directus
 
 ```bash
-git add data/restaurants.json data/restaurants.js restaurants.html scripts/build_restaurants_html.py
-git commit -m "Turkish restaurants refresh YYYY-MM-DD"
-git push
+python3 scripts/teu_data.py import restaurants /tmp/restaurants.json --dry-run
+python3 scripts/teu_data.py import restaurants /tmp/restaurants.json
 ```
 
-If nothing changed apart from `updated` and `last_verified`, still commit, so the dates show the list was checked.
+The dry run prints how many restaurants will be published and how many archived (restaurants missing from the file are archived, never deleted). Check those numbers before saving. If nothing changed apart from `updated` and `last_verified`, still save, so the dates show the list was checked. Within 15 minutes, `curl -s https://turkish-events-uk.vercel.app/data/restaurants.json` shows the new count.
 
-## 9. Run summary
+## 8. Run summary
 
 End with a short summary covering: whether the Google Maps tools were used; the total count; a count per borough, naming the boroughs with no qualifying restaurant; the restaurants added, removed and changed (with reasons); entries that are missing a website or have only a search-style map link; and any sources that failed to load.

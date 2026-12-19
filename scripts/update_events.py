@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Refresh the Turkish events feed for London.
+"""Refresh the Turkish events feed for London, stored in Directus.
 
-Pulls listings from Eventbrite's London search pages, keeps only events that are
-actually Turkish-related, merges them with hand-curated events from other
-sources (data/curated.json), drops anything already over, and writes:
+Pulls listings from Eventbrite's London search pages, football fixtures and Londra Kültür
+Kulübü, keeps only events that are actually Turkish-related, merges them with hand-curated
+events (teu_curated_events), drops anything already over, and syncs the result to the
+teu_events collection:
 
-  data/events.json  - the merged feed (for tools and other sites)
-  data/events.js    - the same data as `window.EVENTS_DATA`, so index.html also
-                      works when opened straight from disk (file://)
+  - events in today's feed are stored as "published" (new ones get a permanent URL slug)
+  - published events that are no longer in the feed become "archived". They are never
+    deleted: their pages stay online (marked as ended) and stay in the sitemap.
+  - teu_settings gets the feed's update time and count.
 
-Run:  python3 scripts/update_events.py
-Standard library only; no installs needed.
+Run:  DIRECTUS_TOKEN=... python3 scripts/update_events.py [--dry-run]
+Standard library only; no installs needed. See scripts/teu_directus.py for the settings.
 """
 import datetime as dt
 import html
@@ -24,7 +26,10 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "scripts"))
+import teu_directus as directus  # noqa: E402
+
+DRY_RUN = "--dry-run" in sys.argv
 LONDON = ZoneInfo("Europe/London")
 
 SEARCH_TERMS = [
@@ -492,9 +497,24 @@ def looks_like_logo(image, page_url):
         (len(brand) > 3 and brand in re.sub(r"[^a-z0-9]", "", name))
 
 
+def load_image_cache():
+    rows = directus.get_items("teu_image_cache", fields="id,url,image,checked")
+    return {r["url"]: {"id": r["id"], "image": r.get("image") or "", "checked": r.get("checked") or "1970-01-01"}
+            for r in rows if r.get("url")}
+
+
+def save_image_cache(cache, changed):
+    if DRY_RUN or not changed:
+        return
+    new = [{"url": u, "image": cache[u]["image"], "checked": cache[u]["checked"]} for u in changed if "id" not in cache[u]]
+    old = [{"id": cache[u]["id"], "image": cache[u]["image"], "checked": cache[u]["checked"]} for u in changed if "id" in cache[u]]
+    directus.create_items("teu_image_cache", new)
+    directus.update_items("teu_image_cache", old)
+
+
 def fill_images(events, today):
-    path = DATA / "image_cache.json"
-    cache = json.loads(path.read_text()) if path.exists() else {}
+    cache = load_image_cache()
+    changed = []
     fetched = 0
     for ev in events:
         url = ev.get("url") or ""
@@ -517,9 +537,10 @@ def fill_images(events, today):
                     image = cand
         except Exception as e:
             print(f"  ! image lookup failed for {url}: {e}", file=sys.stderr)
-        cache[url] = {"image": image, "checked": today}
+        cache[url] = {**cache.get(url, {}), "image": image, "checked": today}
+        changed.append(url)
         ev["image"] = image
-    path.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    save_image_cache(cache, changed)
     # A page image shared by differently titled events (e.g. one news article announcing several
     # concerts) probably shows only one of them, so those events fall back to the placeholder.
     from_page = [e for e in events if e.get("image") and e.get("url") in cache]
@@ -560,13 +581,11 @@ def roll_recurring(curated, today):
 
 
 def apply_category_overrides(events):
-    """data/overrides.json fixes categories the automatic rules get wrong, e.g. an organiser
-    filing a talk series as a party. Each rule: {"title": "<regex>", "category": "<name>"}
-    and/or {"id": "<event id>", ...}; the first matching rule wins."""
-    path = DATA / "overrides.json"
-    if not path.exists():
-        return
-    rules = json.loads(path.read_text())
+    """teu_category_overrides fixes categories the automatic rules get wrong, e.g. an organiser
+    filing a talk series as a party. Each rule has title_pattern (a regex) and/or match_id
+    (an event id), plus the category; rules are tried in "sort" order and the first match wins."""
+    rules = [{"id": r.get("match_id"), "title": r.get("title_pattern"), "category": r["category"]}
+             for r in directus.get_items("teu_category_overrides", sort="sort") if r.get("category")]
     for ev in events:
         for rule in rules:
             by_id = rule.get("id") and rule["id"] == ev.get("id")
@@ -574,6 +593,68 @@ def apply_category_overrides(events):
             if by_id or by_title:
                 ev["category"] = rule["category"]
                 break
+
+
+def load_curated():
+    """Hand-checked events from teu_curated_events (status "published"), in the scraper's shape."""
+    out = []
+    for row in directus.get_items("teu_curated_events", filter_={"status": {"_eq": "published"}}):
+        ev = directus.from_directus_event(row)
+        if row.get("checked"):
+            ev["checked"] = str(row["checked"])[:10]
+        if not ev.get("id") or not ev.get("title") or not (ev.get("start") or ev.get("recurring")):
+            print(f"  ! curated event without id, title or start, skipped: {row.get('id')}", file=sys.stderr)
+            continue
+        out.append(ev)
+    return out
+
+
+def origin_of(ev):
+    eid = ev.get("id") or ""
+    if eid.startswith("eb-") and (ev.get("source") or "").lower() == "eventbrite":
+        return "eventbrite"
+    if eid.startswith("fx-"):
+        return "fixtures"
+    if eid.startswith("lkk-"):
+        return "londrakultur"
+    return "curated"
+
+
+MAX_ARCHIVE_SHARE = 0.5  # refuse to archive more than half the live events in one run
+
+
+def sync_events(merged, excluded, today, stamp):
+    """Store today's feed in teu_events. Events are never deleted: ones that dropped out of the
+    feed are archived, so their pages and sitemap entries stay."""
+    existing = {r["id"]: r for r in directus.get_items("teu_events", fields="id,status,slug,first_seen")}
+    live_ids = {e["id"] for e in merged}
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+    rows = []
+    for ev in merged:
+        row = directus.to_directus_event({k: v for k, v in ev.items() if k not in ("checked", "note")})
+        row.update({"status": "published", "last_seen": today, "archived_at": None, "origin": origin_of(ev)})
+        if ev["id"] not in existing:
+            row.update({"slug": directus.event_slug(ev["id"], ev["title"]), "first_seen": today})
+        rows.append(row)
+
+    gone = [r for r in existing.values() if r["status"] == "published" and r["id"] not in live_ids]
+    published = sum(1 for r in existing.values() if r["status"] == "published")
+    if published and len(gone) > MAX_ARCHIVE_SHARE * published and "--force" not in sys.argv:
+        print(f"ERROR: {len(gone)} of {published} live events would be archived; that looks like a broken "
+              "source, so nothing was changed. Re-run with --force if it is real.", file=sys.stderr)
+        sys.exit(4)
+    archive = [{"id": r["id"], "status": "hidden" if r["id"] in excluded else "archived", "archived_at": now}
+               for r in gone]
+
+    new = sum(1 for r in rows if r["id"] not in existing)
+    print(f"Directus: {new} new, {len(rows) - new} updated, {len(archive)} archived")
+    if DRY_RUN:
+        print("Dry run: nothing written.")
+        return
+    directus.upsert("teu_events", rows)
+    directus.update_items("teu_events", archive)
+    directus.update_singleton("teu_settings", {"feed_updated": stamp, "feed_count": len(merged)})
 
 
 def main():
@@ -591,13 +672,11 @@ def main():
     # Treated like fixtures: extra scraped sources that need geocoding by postcode.
     fixtures += scrape_londrakultur()
 
-    # data/excluded.json: ids or URLs of scraped events judged not Turkish enough.
-    excluded_path = DATA / "excluded.json"
-    excluded = set(json.loads(excluded_path.read_text())) if excluded_path.exists() else set()
+    # teu_exclusions: ids or URLs of scraped events judged not Turkish enough.
+    excluded = {r["value"] for r in directus.get_items("teu_exclusions", fields="value")}
     scraped = [e for e in scraped if e["id"] not in excluded and e["url"] not in excluded]
 
-    curated_path = DATA / "curated.json"
-    curated = json.loads(curated_path.read_text()) if curated_path.exists() else []
+    curated = load_curated()
     curated = roll_recurring(curated, today)
     for ev in curated:
         ev.setdefault("end", ev["start"])
@@ -637,30 +716,9 @@ def main():
             ev["image"] = safe_link(ev["image"], https_only=True)
     merged.sort(key=lambda e: (e["start"], e.get("time") or "99:99", e["title"]))
     stamp = dt.datetime.now(LONDON).isoformat(timespec="minutes")
-    feed = {"updated": stamp, "count": len(merged), "events": merged}
-
-    (DATA / "events.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n")
-    # Hand-picked Turkish restaurants for the "nearby" list on event pages (data/restaurants.json).
-    rest_path = DATA / "restaurants.json"
-    if rest_path.exists():
-        rest = json.loads(rest_path.read_text(encoding="utf-8"))
-        if isinstance(rest, dict):  # {"updated", "count", "restaurants": [...]} (see RESTAURANTS.md)
-            rest = rest.get("restaurants", [])
-        for r in rest:
-            for k in ("website", "google_maps_url"):
-                if r.get(k):
-                    r[k] = safe_link(r[k]) or None
-        (DATA / "restaurants.js").write_text(
-            "// Generated from data/restaurants.json - edit that file instead.\n"
-            "window.RESTAURANTS_DATA = " + json.dumps(rest, ensure_ascii=False) + ";\n"
-        )
-    (DATA / "events.js").write_text(
-        "// Generated by scripts/update_events.py - do not edit by hand.\n"
-        "window.EVENTS_DATA = " + json.dumps(feed, ensure_ascii=False) + ";\n"
-    )
-    print(f"Wrote {len(merged)} events ({len(scraped) - len(fixtures)} from Eventbrite, "
+    sync_events(merged, excluded, today, stamp)
+    print(f"Feed has {len(merged)} events ({len(scraped) - len(fixtures)} from Eventbrite, "
           f"{len(fixtures)} from fixtures and club sites, {len(curated)} curated).")
-
 
 if __name__ == "__main__":
     main()

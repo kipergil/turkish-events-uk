@@ -1,0 +1,259 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import {
+  CalIcon, DataBlob, ExtIcon, Styles, JsonLd, LEAFLET, LinkIcon, PinIcon, SiteFooter, SiteNav, SupportCard,
+} from "@/components/chrome";
+import { catStyle, eventHref } from "@/components/event-list";
+import { LegacyScripts } from "@/components/legacy-scripts";
+import {
+  type SiteEvent, getEventBySlug, getRestaurants, getUpcomingEvents, nearbyRestaurants, todayLondon,
+} from "@/lib/data";
+import { breadcrumbJsonLd, clip, eventDescription, eventJsonLd, placeText, shortDate, spanDays, whenText } from "@/lib/seo";
+import { abs } from "@/lib/site";
+
+export const revalidate = 900; // seconds
+export const dynamicParams = true; // archived events are rendered on first visit, then cached
+
+export async function generateStaticParams() {
+  const events = await getUpcomingEvents();
+  return events.map((e) => ({ slug: e.slug }));
+}
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const ev = await getEventBySlug((await params).slug);
+  if (!ev) return { title: "Event not found", robots: { index: false } };
+  const when = ev.recurring ? "" : ` · ${shortDate(ev.start)}`;
+  const title = clip(`${ev.title}${when}`, 70);
+  const description = eventDescription(ev);
+  const path = eventHref(ev);
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      url: path,
+      title: ev.title,
+      description,
+      ...(ev.image ? { images: [{ url: ev.image, alt: ev.title }] } : {}),
+    },
+    twitter: { card: "summary_large_image", title: ev.title, description },
+  };
+}
+
+const UTM = { utm_source: "turkish-events-uk", utm_medium: "referral" };
+function withUtm(raw: string) {
+  try {
+    const u = new URL(raw);
+    for (const [k, v] of Object.entries(UTM)) if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+    return u.toString();
+  } catch {
+    return "";
+  }
+}
+const hostOf = (u: string) => {
+  try {
+    return new URL(u).hostname.replace(/^www\./, "");
+  } catch {
+    return "the organiser's site";
+  }
+};
+const hasPlace = (e: SiteEvent) => !e.online && Boolean(e.venue || e.address || e.lat != null);
+const mapsSearch = (text: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(text)}`;
+const venueQuery = (e: SiteEvent) => `${[e.venue, e.address].filter(Boolean).join(", ")}, London`;
+
+function gcalLink(e: SiteEvent) {
+  const d = (s: string) => s.replace(/-/g, "");
+  const next = (s: string) => {
+    const x = new Date(`${s}T12:00:00Z`);
+    x.setUTCDate(x.getUTCDate() + 1);
+    return x.toISOString().slice(0, 10);
+  };
+  const dates =
+    e.time && spanDays(e) < 2
+      ? `${d(e.start)}T${e.time.replace(":", "")}00/${d(e.start)}T${e.time.replace(":", "")}00`
+      : `${d(e.start)}/${d(next(e.end || e.start))}`;
+  const p = new URLSearchParams({
+    action: "TEMPLATE", text: e.title, dates, ctz: "Europe/London",
+    location: [e.venue, e.address].filter(Boolean).join(", "), details: `${e.summary || ""}\n\n${e.url || ""}`,
+  });
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+const walk = (m: number) => Math.max(1, Math.round((m * 1.3) / 80));
+const distLabel = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
+
+export default async function EventPage({ params }: Props) {
+  const ev = await getEventBySlug((await params).slug);
+  if (!ev) notFound();
+  const [upcoming, restaurants] = await Promise.all([getUpcomingEvents(), getRestaurants()]);
+  const today = todayLondon();
+  const ended = ev.status === "archived" || (ev.end || ev.start) < today;
+  const long = spanDays(ev) >= 2;
+  const place = placeText(ev);
+  const nearby = nearbyRestaurants(ev, restaurants);
+  const more = upcoming.filter((e) => e.id !== ev.id && e.category === ev.category).slice(0, ended ? 6 : 3);
+  const pageUrl = abs(eventHref(ev));
+  const showMap = hasPlace(ev) && ev.lat != null && ev.lng != null;
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          eventJsonLd(ev, pageUrl),
+          breadcrumbJsonLd([{ name: "Events", path: "/" }, { name: ev.title, path: eventHref(ev) }]),
+        ]}
+      />
+      <Styles />
+      <a className="skip" href="#content">Skip to content</a>
+      <SiteNav active={null} />
+      <header className="masthead masthead-slim">
+        <div className="lattice" aria-hidden="true" />
+        <div className="wrap masthead-inner">
+          <p className="masthead-title"><a className="home-link" href="/">Turkish Events UK</a></p>
+          <p className="lede">The daily feed of Turkish events across the UK, currently covering London.</p>
+        </div>
+      </header>
+
+      <main className="wrap event-page" id="content" tabIndex={-1}>
+        <p className="back"><a href="/">Back to all events</a></p>
+        <div id="eventRoot">
+          {ended ? (
+            <div className="ended-note" role="note">
+              <strong>This event has ended or is no longer listed.</strong> We keep its page for reference.{" "}
+              <a href="/">See what&apos;s on now</a>
+              {more.length ? <> or browse more {ev.category.toLowerCase()} events below.</> : "."}
+            </div>
+          ) : null}
+          <article className="event-detail" style={catStyle(ev.category)}>
+            {ev.image ? (
+              <span className="hero-media has-img">
+                <img className="ev-bg" src={ev.image} alt="" aria-hidden="true" decoding="async" referrerPolicy="no-referrer" />
+                <img className="ev-img" src={ev.image} alt={ev.title} decoding="async" referrerPolicy="no-referrer" fetchPriority="high" />
+              </span>
+            ) : (
+              <span className="hero-media ph" data-cat={ev.category} />
+            )}
+            <p className="ev-tag cat"><span className="dot" aria-hidden="true" />{ev.category}</p>
+            <h1 className="event-title">{ev.title}</h1>
+            <dl className="event-facts">
+              <div>
+                <dt>When</dt>
+                <dd>
+                  <time dateTime={ev.start}>{whenText(ev)}</time>
+                  {long && !ev.recurring && !ended && ev.start <= today ? " (on now)" : ""}
+                </dd>
+              </div>
+              {ev.duration ? <div><dt>Duration</dt><dd>{ev.duration}</dd></div> : null}
+              {ev.price ? <div><dt>Price</dt><dd>{ev.price}</dd></div> : null}
+              {ev.language ? <div><dt>Language</dt><dd>{ev.language}</dd></div> : null}
+              <div>
+                <dt>Where</dt>
+                <dd>{hasPlace(ev) ? <a href={mapsSearch(venueQuery(ev))} target="_blank" rel="noopener">{place}</a> : place}</dd>
+              </div>
+              {ev.source ? <div><dt>Listed by</dt><dd>{ev.source}</dd></div> : null}
+            </dl>
+            <div className="ev-actions event-actions">
+              {!ended ? (
+                <a className="act" href={gcalLink(ev)} target="_blank" rel="noopener">
+                  <CalIcon /><span className="long">Add to calendar</span><span className="short" aria-hidden="true">Calendar</span>
+                </a>
+              ) : null}
+              {hasPlace(ev) ? (
+                <a className="act" href={mapsSearch(venueQuery(ev))} target="_blank" rel="noopener">
+                  <PinIcon /><span className="long">Venue on map</span><span className="short" aria-hidden="true">Map</span>
+                </a>
+              ) : null}
+              <button type="button" className="act" id="copyLink">
+                <LinkIcon /><span className="long">Copy link</span><span className="short" aria-hidden="true">Link</span>
+              </button>
+            </div>
+            <p className="copy-status" id="copyStatus" role="status"></p>
+            {ev.url && !ended ? (
+              <div className="origin-cta">
+                <a className="origin-btn" href={withUtm(ev.url)} target="_blank" rel="noopener">Open original event<ExtIcon /></a>
+                <p>Tickets, booking and the latest details are on {hostOf(ev.url)}. Opens in a new tab.</p>
+              </div>
+            ) : null}
+            {ev.summary && ev.summary.trim().toLowerCase() !== ev.title.trim().toLowerCase() ? (
+              <div className="event-desc">
+                <h2>About this event</h2>
+                <p>{ev.summary}</p>
+                {!ended ? (
+                  <p className="event-check">Details can change. Check the organiser&apos;s page with <strong>Open original event</strong> before you go or buy tickets.</p>
+                ) : ev.url ? (
+                  <p className="event-check">Original listing: <a href={ev.url} target="_blank" rel="noopener nofollow">{hostOf(ev.url)}</a> (it may no longer be online).</p>
+                ) : null}
+              </div>
+            ) : null}
+          </article>
+
+          {showMap ? (
+            <section className="event-section" aria-labelledby="mapTitle">
+              <h2 id="mapTitle">Venue{nearby.list.length ? " and nearby Turkish restaurants" : ""}</h2>
+              <div id="eventMap" className="event-map" role="region" aria-label={`Map of the venue${nearby.list.length ? " and nearby restaurants" : ""}`}></div>
+            </section>
+          ) : null}
+
+          {nearby.list.length ? (
+            <section className="event-section" aria-labelledby="restTitle">
+              <h2 id="restTitle">Turkish restaurants nearby</h2>
+              <p className="section-note">
+                Well-known Turkish places picked from London food guides, nearest first, for a meal before or after. {nearby.note} Distances are approximate; check opening hours before you go.
+              </p>
+              <ol className="rest-list">
+                {nearby.list.map((r, i) => (
+                  <li className="rest" key={r.id}>
+                    <span className="rest-num" aria-hidden="true">{i + 1}</span>
+                    <div className="rest-main">
+                      <h3>{r.name}</h3>
+                      <p className="rest-meta">{r.area}, {distLabel(r.m)} away (about {walk(r.m)} min walk)</p>
+                      {r.note ? <p className="rest-note">{r.note}</p> : null}
+                      <p className="rest-links">
+                        <a href={r.google_maps_url || mapsSearch(`${r.name}, ${r.address}, London`)} target="_blank" rel="noopener"><PinIcon />Directions</a>
+                        {r.website ? <a href={r.website} target="_blank" rel="noopener"><ExtIcon />Website</a> : null}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+
+          {more.length ? (
+            <section className="event-section" aria-labelledby="moreTitle">
+              <h2 id="moreTitle">{ended ? "Coming up" : "More"} {ev.category.toLowerCase()} events</h2>
+              <ul className="more-list">
+                {more.map((e) => (
+                  <li style={catStyle(e.category)} key={e.id}>
+                    <a href={eventHref(e)}>{e.title}</a>
+                    <span>{shortDate(e.start)}{e.venue ? `, ${e.venue}` : ""}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <SupportCard id="eventSupport">
+            <p>Every morning this site checks dozens of event pages so you don&apos;t have to. It&apos;s free, has no ads and is run by one person in spare time. A coffee on Ko&#8209;fi keeps it going.</p>
+          </SupportCard>
+        </div>
+      </main>
+
+      <SiteFooter active={null}>
+        Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors, so always check the organiser&apos;s page before you go or buy tickets: use <strong>Open original event</strong>.
+      </SiteFooter>
+
+      <DataBlob
+        data={{
+          page: {
+            event: { title: ev.title, venue: ev.venue, address: ev.address, category: ev.category, lat: ev.lat, lng: ev.lng, map: showMap },
+            nearby: nearby.list.map((r) => ({ name: r.name, address: r.address, note: r.note, lat: r.lat, lng: r.lng })),
+          },
+        }}
+      />
+      <LegacyScripts src={[...(showMap ? LEAFLET : []), "/js/icons.js", "/js/locate.js", "/js/event.js"]} />
+    </>
+  );
+}
