@@ -11,6 +11,10 @@
 //       Adds the published posts to the teu_instagram_posts collection in Directus.
 //
 // Events, restaurants and the posted log come from Directus (DIRECTUS_TOKEN, see scripts/teu_directus.js).
+//   node scripts/instagram_post.js check [--github-output FILE]
+//       Read-only access check (account, publishing quota). Writes ok=true|false to FILE. When Meta has
+//       blocked the app (code 200, subcode 5258005 "API access blocked") it warns and exits 0, so the
+//       workflow skips posting quietly until Meta lifts the block.
 //   node scripts/instagram_post.js refresh-token [--write FILE]
 //       Extends the long-lived token by 60 days. Writes the new token to FILE only if it changed.
 //
@@ -220,6 +224,30 @@ async function record(opt) {
   console.log(`recorded ${results.length} post(s) in Directus`);
 }
 
+const BLOCKED_SUBCODE = 5258005;
+
+async function check(opt) {
+  const { token, user } = creds();
+  const out = (k, v) => opt["github-output"] && fs.appendFileSync(opt["github-output"], `${k}=${v}\n`);
+  try {
+    const me = await api("GET", "/me", { fields: "user_id,username", access_token: token });
+    const quota = await api("GET", `/${user}/content_publishing_limit`, { fields: "quota_usage,config", access_token: token })
+      .catch((err) => ({ error: err.message }));
+    const used = quota.data?.[0]?.quota_usage, total = quota.data?.[0]?.config?.quota_total;
+    console.log(`Instagram access OK: @${me.username}${used != null ? `, ${used}/${total ?? "?"} posts used in the last 24 hours` : ""}`);
+    out("ok", "true");
+  } catch (err) {
+    out("ok", "false");
+    if (err.message.includes(`"error_subcode":${BLOCKED_SUBCODE}`)) {
+      console.log(`::warning::Meta is blocking this app ("API access blocked", subcode ${BLOCKED_SUBCODE}). ` +
+        "Nothing was posted. Check the Meta developer dashboard (developers.facebook.com/apps) for alerts or a " +
+        "'Confirm account' step, and the Instagram app for account notices. Posting resumes once Meta lifts the block.");
+      return;
+    }
+    throw err;
+  }
+}
+
 async function refreshToken(opt) {
   const { token } = creds();
   if (token.startsWith("EAA")) { console.log("Business-login token: nothing to refresh."); return; }
@@ -231,6 +259,6 @@ async function refreshToken(opt) {
 }
 
 const opt = args();
-const cmd = { prepare, publish, record, "refresh-token": refreshToken }[opt._[0]];
-if (!cmd) { console.error("Usage: instagram_post.js prepare|publish|record|refresh-token [options]"); process.exit(2); }
+const cmd = { prepare, publish, record, check, "refresh-token": refreshToken }[opt._[0]];
+if (!cmd) { console.error("Usage: instagram_post.js prepare|publish|record|check|refresh-token [options]"); process.exit(2); }
 Promise.resolve(cmd(opt)).catch((err) => { console.error(err.message); process.exit(1); });

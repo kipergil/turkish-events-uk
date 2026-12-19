@@ -12,6 +12,10 @@ on:
       count:
         description: "How many events to post in this run (blank = postsPerRun from instagram/config.json)"
         default: ""
+      check_only:
+        description: "Only check Instagram access; render and post nothing"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,15 +45,24 @@ jobs:
         with:
           node-version: "20"
 
+      # Read-only check first: if Meta blocks the app, stop here without failing or posting.
+      - name: Check Instagram access
+        id: access
+        if: env.IG_ACCESS_TOKEN != '' && env.IG_USER_ID != ''
+        run: node scripts/instagram_post.js check --github-output "$GITHUB_OUTPUT"
+
       - name: Install Playwright
+        if: steps.access.outputs.ok != 'false' && !inputs.check_only
         run: |
           npm i --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
 
       - name: Render cards
+        if: steps.access.outputs.ok != 'false' && !inputs.check_only
         run: node scripts/instagram_post.js prepare --out "$OUT" ${{ inputs.count && format('--count {0}', inputs.count) || '' }}
 
       - name: Keep the cards as a download
+        if: steps.access.outputs.ok != 'false' && !inputs.check_only
         uses: actions/upload-artifact@v4
         with:
           name: instagram-cards
@@ -65,7 +78,7 @@ jobs:
       # and links to the files by commit id.
       - name: Upload cards for Instagram to fetch
         id: media
-        if: env.IG_ACCESS_TOKEN != '' && env.IG_USER_ID != ''
+        if: env.IG_ACCESS_TOKEN != '' && env.IG_USER_ID != '' && steps.access.outputs.ok == 'true' && !inputs.check_only
         run: |
           if [ "$(jq length "$OUT/queue.json")" = "0" ]; then echo "Nothing to post."; exit 0; fi
           git config user.name "github-actions[bot]"
@@ -93,7 +106,7 @@ jobs:
       # If the refreshed token is a new string, it's saved back to the secret when GH_SECRETS_PAT
       # (a fine-grained token with "Secrets: read and write" on this repo) is set.
       - name: Refresh Instagram token (weekly)
-        if: always() && env.IG_ACCESS_TOKEN != '' && github.event.schedule == '23 10 * * *'
+        if: always() && env.IG_ACCESS_TOKEN != '' && steps.access.outputs.ok == 'true' && github.event.schedule == '23 10 * * *'
         env:
           GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
         run: |
