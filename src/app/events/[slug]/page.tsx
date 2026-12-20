@@ -9,7 +9,7 @@ import {
   type SiteEvent, getEventBySlug, getRestaurants, getUpcomingEvents, nearbyRestaurants, todayLondon,
 } from "@/lib/data";
 import { breadcrumbJsonLd, clip, eventDescription, eventJsonLd, placeText, shortDate, spanDays, whenText } from "@/lib/seo";
-import { abs } from "@/lib/site";
+import { abs, OG_BASE } from "@/lib/site";
 
 export const revalidate = 900; // seconds
 export const dynamicParams = true; // archived events are rendered on first visit, then cached
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      ...OG_BASE,
       url: path,
       title: ev.title,
       description,

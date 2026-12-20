@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_BASE } from "@/lib/site";
 import { DataBlob, JsonLd, LEAFLET, LEAFLET_CLUSTER, SiteFooter, SiteNav, Styles } from "@/components/chrome";
 import { LegacyScripts } from "@/components/legacy-scripts";
 import { type Restaurant, getRestaurants, getSettings } from "@/lib/data";
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Turkish Restaurants in London",
     description,
     alternates: { canonical: "/restaurants" },
-    openGraph: { url: "/restaurants", title: "Turkish Restaurants in London: Turkish Events UK", description },
+    openGraph: { ...OG_BASE, url: "/restaurants", title: "Turkish Restaurants in London: Turkish Events UK", description },
   };
 }
 

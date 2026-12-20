@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_BASE } from "@/lib/site";
 import { Styles, DataBlob, LEAFLET, LEAFLET_CLUSTER, SiteFooter, SiteNav } from "@/components/chrome";
 import { LegacyScripts } from "@/components/legacy-scripts";
 import { getFeed, getRestaurants } from "@/lib/data";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "See on Map",
   description: "Upcoming Turkish events and well-known Turkish restaurants in London on one map.",
   alternates: { canonical: "/explore" },
-  openGraph: { url: "/explore", title: "See on Map: Turkish Events UK", description: "Upcoming Turkish events and well-known Turkish restaurants in London on one map." },
+  openGraph: { ...OG_BASE, url: "/explore", title: "See on Map: Turkish Events UK", description: "Upcoming Turkish events and well-known Turkish restaurants in London on one map." },
 };
 
 export default async function ExplorePage() {
