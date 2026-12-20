@@ -135,6 +135,8 @@ export function siteJsonLd() {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
+      // Google uses these if it won't use `name`; the hostname last, so it never falls back to "Vercel".
+      alternateName: ["Turkish Events London", "TurkishEventsUK", "turkish-events-uk.vercel.app"],
       url: `${SITE_URL}/`,
       inLanguage: "en-GB",
       publisher: { "@id": `${SITE_URL}/#org` },

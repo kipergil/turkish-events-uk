@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_BASE } from "@/lib/site";
 import { DataBlob, SiteNav, Styles } from "@/components/chrome";
 import { LegacyScripts } from "@/components/legacy-scripts";
 import { getFeed, getRestaurants } from "@/lib/data";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   description: "Open a door every day in December to find a Turkish restaurant in London to try, plus the Turkish events on that day.",
   alternates: { canonical: "/advent" },
   openGraph: {
+      ...OG_BASE,
     url: "/advent",
     title: "Turkish London Advent Calendar",
     description: "Open a door every day in December to find a Turkish restaurant in London to try, plus the Turkish events on that day.",

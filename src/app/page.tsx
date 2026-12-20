@@ -4,7 +4,7 @@ import { EventList } from "@/components/event-list";
 import { LegacyScripts } from "@/components/legacy-scripts";
 import { getFeed, getUpcomingEvents, todayLondon } from "@/lib/data";
 import { eventListJsonLd, siteJsonLd } from "@/lib/seo";
-import { INSTAGRAM_URL, KOFI_URL } from "@/lib/site";
+import { INSTAGRAM_URL, KOFI_URL, OG_BASE } from "@/lib/site";
 
 export const revalidate = 900; // seconds; matches REVALIDATE in lib/directus.ts
 
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "What's on for the Turkish community in London: concerts, club nights, meyhane, talks, workshops, film, theatre, football, festivals, exhibitions, faith, embassy and community events. Refreshed every morning.",
   alternates: { canonical: "/" },
   openGraph: {
+      ...OG_BASE,
     url: "/",
     title: "Turkish Events UK: the Daily Feed",
     description: "Concerts, club nights, talks, workshops, film, theatre, sport, festivals, exhibitions and community events across Turkish London, refreshed every morning.",

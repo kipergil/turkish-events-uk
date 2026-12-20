@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_BASE } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { BackIcon, MapIcon, SiteFooter, SiteNav, Styles } from "@/components/chrome";
 import { getPage } from "@/lib/data";
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.title ?? "About",
     description: page?.description ?? undefined,
     alternates: { canonical: "/about" },
-    openGraph: { url: "/about", title: `${page?.title ?? "About"}: Turkish Events UK`, description: page?.description ?? undefined },
+    openGraph: { ...OG_BASE, url: "/about", title: `${page?.title ?? "About"}: Turkish Events UK`, description: page?.description ?? undefined },
   };
 }
 
