@@ -8,12 +8,15 @@ const parse = (s: string) => {
 };
 const fmtLong = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const fmtShort = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+const fmtTitleDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const fmtDayMonth = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
 export const spanDays = (e: Pick<SiteEvent, "start" | "end">) =>
   Math.round((parse(e.end || e.start).getTime() - parse(e.start).getTime()) / 864e5);
 export const longDate = (s: string) => fmtLong.format(parse(s));
 export const shortDate = (s: string) => fmtShort.format(parse(s));
+/** "23 Dec 2026", for page titles. */
+export const titleDate = (s: string) => fmtTitleDate.format(parse(s));
 export const dayMonth = (s: string) => fmtDayMonth.format(parse(s));
 
 /** "Saturday 20 December 2026, 19:30", "6 December to 9 May 2027" or the recurring schedule. */
@@ -75,16 +78,14 @@ function priceOf(raw?: string): number | null {
 }
 
 /** schema.org Event, following Google's event structured data guidelines. */
-export function eventJsonLd(ev: SiteEvent, pageUrl: string) {
+export function eventJsonLd(ev: SiteEvent, pageUrl: string, ended = false) {
   const multiDay = spanDays(ev) >= 1;
   const start = ev.recurring ? ev.start : iso(ev.start, ev.time);
   const end = ev.recurring
     ? ev.end
     : !multiDay && ev.endTime
       ? iso(ev.start, ev.endTime)
-      : ev.end && ev.end !== ev.start
-        ? ev.end
-        : undefined;
+      : ev.end || ev.start; // Google recommends an endDate on every event
   const price = priceOf(ev.price);
   const location = ev.online
     ? { "@type": "VirtualLocation", url: ev.url || pageUrl }
@@ -113,7 +114,8 @@ export function eventJsonLd(ev: SiteEvent, pageUrl: string) {
             "@type": "Offer",
             url: ev.url,
             ...(price != null ? { price, priceCurrency: "GBP" } : {}),
-            availability: "https://schema.org/InStock",
+            // An ended event isn't on sale: leave availability out rather than claim InStock.
+            ...(ended ? {} : { availability: "https://schema.org/InStock" }),
           },
         }
       : {}),
@@ -136,7 +138,7 @@ export function siteJsonLd() {
       "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
       // Google uses these if it won't use `name`; the hostname last, so it never falls back to "Vercel".
-      alternateName: ["Turkish Events London", "TurkishEventsUK", "turkish-events-uk.vercel.app"],
+      alternateName: ["Turkish Events London", "TurkishEventsUK", new URL(SITE_URL).hostname],
       url: `${SITE_URL}/`,
       inLanguage: "en-GB",
       publisher: { "@id": `${SITE_URL}/#org` },
