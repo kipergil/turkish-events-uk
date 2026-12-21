@@ -66,6 +66,13 @@ The data is refreshed every morning, straight into Directus. The site picks it u
 ## Search engines
 
 - Google reads `/sitemap.xml` (every event, including ended ones). The site is verified in Search Console.
+- Landing pages (`src/lib/hubs.ts`, `src/components/hub.tsx`), all server-rendered and in the sitemap:
+  - `/events`: index of the pages below
+  - `/whats-on/today|this-weekend|this-week|next-week`
+  - `/category/<type>`: one per category, with past events of that type
+  - `/london/central|north|east|south|west`: part of London, worked out from each event's coordinates
+  - `/archive` and `/archive/YYYY-MM`: ended events by month, so their pages stay linked
+  - A category or area with no events at all is `noindex` and left out of the sitemap.
 - Bing, Yandex and other IndexNow engines are told about new and archived event pages at the end of each refresh (`indexnow()` in `scripts/update_events.py`). The key is public by design and served at `/d4a81eb03d4823d2518942b507d682a1.txt`.
 - **Moving to a custom domain:** add the domain to the Vercel project, then set `NEXT_PUBLIC_SITE_URL` (Vercel) and `SITE_URL` (refresh task) to `https://<domain>` and redeploy. Canonical URLs, the sitemap and structured data switch to the new domain, and `turkish-events-uk.vercel.app` redirects there permanently (308). Then add the domain in Search Console and use its *Change of address* tool.
 

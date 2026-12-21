@@ -157,6 +157,23 @@ export const getEventBySlug = cache(async (slug: string): Promise<SiteEvent | nu
   return rows[0] ? toEvent(rows[0]) : null;
 });
 
+/** Events that have ended (archived, or past their end date), newest first. Their pages stay up;
+ *  the archive and category pages link to them so they aren't orphaned. */
+export const getPastEvents = cache(async (): Promise<SiteEvent[]> => {
+  const today = todayLondon();
+  const rows = await directus.request(
+    readItems("teu_events", {
+      fields: EVENT_FIELDS,
+      filter: {
+        _or: [{ status: { _eq: "archived" } }, { _and: [{ status: { _eq: "published" } }, { end: { _lt: today } }] }],
+      },
+      sort: ["-start", "title"],
+      limit: -1,
+    }),
+  );
+  return rows.map(toEvent);
+});
+
 export const getEventById = cache(async (id: string): Promise<SiteEvent | null> => {
   const rows = await directus.request(
     readItems("teu_events", { fields: EVENT_FIELDS, filter: { id: { _eq: id }, status: { _in: ["published", "archived"] } }, limit: 1 }),

@@ -119,6 +119,16 @@ export function SiteFooter({ active, children }: { active: NavKey; children: Rea
             </ul>
           </div>
           <div>
+            <h2>Browse</h2>
+            <ul>
+              <li><a href="/whats-on/this-weekend">This weekend</a></li>
+              <li><a href="/category/music">Concerts</a></li>
+              <li><a href="/london/north">North London</a></li>
+              <li><a href="/events">By type and area</a></li>
+              <li><a href="/archive">Past events</a></li>
+            </ul>
+          </div>
+          <div>
             <h2>This site</h2>
             <ul>
               <li><a href="/about" {...cur(active === "about")}>About and how to use it</a></li>

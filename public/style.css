@@ -897,3 +897,27 @@ main { padding-top: 8px; padding-bottom: 48px; outline: none; }
 .ended-note { margin: 0 0 18px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line, #E1E6EE); background: var(--sheet, #fff); color: var(--ink, #16224A); }
 .ended-note strong { display: block; margin-bottom: 2px; }
 h1.lede { font-weight: 400; font-variation-settings: normal; letter-spacing: normal; line-height: 1.5; }
+
+/* ---------- landing pages: categories, areas, dates, archive ---------- */
+.hub-head .crumbs { margin: 0 0 10px; color: rgba(255,255,255,.82); }
+.hub-head .crumbs a { color: #fff; }
+.hub-head .crumbs li + li::before { color: rgba(255,255,255,.6); }
+.hub-head h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; }
+.hub-head .lede { max-width: 68ch; }
+.hub-pills { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hub-pills a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border-radius: 999px; background: var(--cobalt-tint); color: var(--cobalt); font-weight: 600; font-size: .9375rem; text-decoration: none; }
+.hub-pills a:hover { background: var(--cobalt); color: #fff; }
+.hub-pills a[aria-current] { background: var(--cobalt); color: #fff; }
+.hub-head .hub-pills a { background: rgba(255,255,255,.14); color: #fff; }
+.hub-head .hub-pills a:hover, .hub-head .hub-pills a[aria-current] { background: #fff; color: var(--cobalt); }
+.hub-count { font-size: .8125rem; font-weight: 700; opacity: .75; }
+.hub { padding-top: 24px; padding-bottom: 48px; }
+.hub-count-line { margin: 0 0 14px; font-size: 1.25rem; }
+.browse { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.browse h3 { margin: 0; font-size: 1rem; }
+.browse .hub-pills { margin-top: 8px; }
+.home-browse { margin-bottom: 32px; }
+.past-list span { overflow-wrap: anywhere; }
+.more-list a { overflow-wrap: anywhere; min-width: 0; }
+.hub-head .masthead-inner { display: block; }
+.hub-head .lede { margin-top: 8px; }
