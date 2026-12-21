@@ -15,7 +15,7 @@ with their distance and walking time. With 3 or fewer, each gets its one-line de
 
 ## How it runs
 
-`.github/workflows/instagram.yml` runs twice a day (10:23 and 17:23 UTC) and posts 2 events per run:
+`.github/workflows/instagram.yml` runs twice a day (10:23 and 17:23 UTC) and posts 1 event per run, so at most 2 posts a day. Meta blocked the app after bursts of posts, so every run, manual ones included, also checks the Directus post log and posts nothing if the 24-hour cap is reached or the last post was too recent:
 
 1. **Pick.** It takes events starting 0–28 days from now (same-day events only until they start) that haven't been posted yet. Events in the next 3 days go first, then exhibitions already running (closing soonest first), then the rest by date. Exhibitions
    still open for at least another week also qualify.
@@ -48,6 +48,8 @@ they are listed by hand:
 | Key | Meaning |
 | --- | --- |
 | `postsPerRun` | Events per run (2 runs a day) |
+| `maxPostsPer24h` | Hard cap on posts in any rolling 24 hours, counted from Directus (default 2) |
+| `minHoursBetweenPosts` | Minimum hours since the last post; when set, a run posts at most 1 (default 5) |
 | `lookaheadDays` / `minDaysAhead` | The window of start dates to pick from |
 | `urgentDays` | Events starting within this many days go first; exhibitions already running come next |
 | `skipCategories` | Never post these categories (default: `Tour`) |

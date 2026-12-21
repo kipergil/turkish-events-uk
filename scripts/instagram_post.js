@@ -93,12 +93,33 @@ async function pickEvents(today, count) {
   return eligible.slice(0, count);
 }
 
+// Meta blocked the app after bursts of posts, so every run, scheduled or manual, stays inside
+// a rolling 24-hour cap and a minimum gap between posts, counted from the Directus post log.
+async function postingBudget(cfg, wanted) {
+  const max = Number(cfg.maxPostsPer24h ?? 2);
+  const gapHours = Number(cfg.minHoursBetweenPosts ?? 0);
+  const times = Object.values(await directus.postedLog())
+    .map((r) => Date.parse(r.posted_at)).filter(Number.isFinite);
+  const now = Date.now();
+  const last24h = times.filter((t) => now - t < 864e5).length;
+  const last = times.length ? Math.max(...times) : 0;
+  const hoursSince = (now - last) / 36e5;
+  let budget = Math.max(0, Math.min(wanted, max - last24h));
+  if (gapHours > 0) {
+    if (last && hoursSince < gapHours) budget = 0;
+    else budget = Math.min(budget, 1); // with a gap set, never more than one post per run
+  }
+  console.log(`Posting budget: ${budget} (asked ${wanted}; ${last24h}/${max} posted in the last 24 h` +
+    (last ? `, last post ${hoursSince.toFixed(1)} h ago, minimum gap ${gapHours} h)` : ")"));
+  return budget;
+}
+
 async function prepare(opt) {
   const today = opt.today || londonToday();
   const cfg = readJson(CONFIG, {});
-  const count = Number(opt.count || cfg.postsPerRun || 1);
   const out = path.resolve(opt.out || "instagram-out");
-  const picked = await pickEvents(today, count);
+  const count = await postingBudget(cfg, Number(opt.count || cfg.postsPerRun || 1));
+  const picked = count ? await pickEvents(today, count) : [];
   await loadRestaurants();
   fs.mkdirSync(out, { recursive: true });
   const queue = [];
@@ -157,11 +178,11 @@ async function waitForUrl(url, minutes = 5) {
 
 // Instagram fetches and processes media asynchronously
 async function waitForContainer(token, id) {
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 15; i++) {
     const s = await api("GET", `/${id}`, { fields: "status_code,status", access_token: token });
     if (s.status_code === "FINISHED") return;
     if (s.status_code === "ERROR" || s.status_code === "EXPIRED") throw new Error(`Container ${s.status_code}: ${s.status}`);
-    await sleep(5000);
+    await sleep(10000);
   }
   throw new Error(`Container ${id} not ready in time`);
 }

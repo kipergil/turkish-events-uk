@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: "How many events to post in this run (blank = postsPerRun from instagram/config.json)"
+        description: "How many events to post (blank = postsPerRun). Still capped by maxPostsPer24h and minHoursBetweenPosts in instagram/config.json"
         default: ""
       check_only:
         description: "Only check Instagram access; render and post nothing"
