@@ -103,8 +103,30 @@ export function SiteNav({ active }: { active: NavKey }) {
   );
 }
 
+const tabIcon = (d: string) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+
+/** Phones only: the four main places one thumb away (style.css hides it on wider screens). */
+export function TabBar({ active }: { active: NavKey | "weekend" }) {
+  const tabs = [
+    { key: "events", href: "/", label: "Events", d: "M4 6h16M4 12h16M4 18h10" },
+    { key: "weekend", href: "/whats-on/this-weekend", label: "Weekend", d: "M4 7.5h16v12H4zM4 11h16M8.5 4.5v4M15.5 4.5v4" },
+    { key: "explore", href: "/explore", label: "Map", d: "M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Zm0 0v14m6-12v14" },
+    { key: "restaurants", href: "/restaurants", label: "Venues", d: "M7 3v8m-2.5-8v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9" },
+  ];
+  return (
+    <nav className="tabbar" aria-label="Quick menu">
+      {tabs.map((t) => (
+        <a key={t.key} href={t.href} {...cur(active === t.key)}>{tabIcon(t.d)}{t.label}</a>
+      ))}
+    </nav>
+  );
+}
+
 export function SiteFooter({ active, children }: { active: NavKey; children: React.ReactNode }) {
   return (
+    <>
     <footer className="site-foot">
       <div className="site-foot-in">
         <p>{children}</p>
@@ -143,6 +165,8 @@ export function SiteFooter({ active, children }: { active: NavKey; children: Rea
         </p>
       </div>
     </footer>
+    <TabBar active={active} />
+    </>
   );
 }
 
@@ -189,6 +213,10 @@ export function DataBlob({ data }: { data: unknown }) {
 
 export const LEAFLET = [
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
+];
+export const LEAFLET_CSS = [
+  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
+  "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css",
 ];
 export const LEAFLET_CLUSTER = "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js";
 

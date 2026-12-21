@@ -21,7 +21,6 @@ export const eventHref = (e: Pick<SiteEvent, "slug">) => `/events/${e.slug}`;
 function Media({ e, cls }: { e: SiteEvent; cls: string }) {
   return e.image ? (
     <span className={`${cls} has-img`}>
-      <img className="ev-bg" src={e.image} alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
       <img className="ev-img" src={e.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
     </span>
   ) : (

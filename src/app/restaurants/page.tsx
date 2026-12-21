@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { OG_BASE } from "@/lib/site";
-import { DataBlob, JsonLd, LEAFLET, LEAFLET_CLUSTER, SiteFooter, SiteNav, Styles } from "@/components/chrome";
+import { DataBlob, JsonLd, LEAFLET, LEAFLET_CLUSTER, LEAFLET_CSS, SiteFooter, SiteNav, Styles } from "@/components/chrome";
 import { LegacyScripts } from "@/components/legacy-scripts";
 import { type Restaurant, getRestaurants, getSettings } from "@/lib/data";
 import { breadcrumbJsonLd, restaurantListJsonLd } from "@/lib/seo";
@@ -68,7 +68,7 @@ export default async function RestaurantsPage() {
   }));
   return (
     <>
-      <Styles sheets={["/restaurants.css", "/nav.css"]} />
+      <Styles sheets={["/restaurants.css", "/nav.css", ...LEAFLET_CSS]} />
       <JsonLd data={[restaurantListJsonLd(sorted), breadcrumbJsonLd([{ name: "Venues", path: "/restaurants" }])]} />
       <a className="skip" href="#rows">Skip to the restaurants</a>
       <SiteNav active="restaurants" />

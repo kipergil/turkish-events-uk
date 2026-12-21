@@ -112,3 +112,19 @@ p, li, dd { text-wrap: pretty; }
   :where(body:not(.advent-body)) :where(a, button, select, input, .chip, .tile) { transition: none; }
   :where(body:not(.advent-body)) :where(button, .page-btn, .site-kofi, .site-links a, .support-cta, .origin-btn, .support-link):active { transform: none; }
 }
+
+/* ---------- phones: bottom tab bar ---------- */
+.tabbar { display: none; }
+@media (max-width: 759px) {
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    background: var(--sheet); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(15, 23, 48, .08);
+  }
+  .tabbar a { display: grid; justify-items: center; gap: 2px; min-height: 48px; padding: 6px 2px; border-radius: 10px; color: var(--muted); font-size: .75rem; font-weight: 600; text-decoration: none; }
+  .tabbar svg { width: 22px; height: 22px; }
+  .tabbar a[aria-current="page"] { color: var(--cobalt); }
+  .tabbar a[aria-current="page"] svg { stroke-width: 2.2; }
+  body:has(.tabbar) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+@media print { .tabbar { display: none !important; } }
