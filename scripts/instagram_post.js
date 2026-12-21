@@ -230,7 +230,8 @@ async function check(opt) {
   const { token, user } = creds();
   const out = (k, v) => opt["github-output"] && fs.appendFileSync(opt["github-output"], `${k}=${v}\n`);
   try {
-    const me = await api("GET", "/me", { fields: "user_id,username", access_token: token });
+    // By account id, not /me: with a Facebook-login token (EAA...) /me is the Facebook user, not Instagram.
+    const me = await api("GET", `/${user}`, { fields: "username", access_token: token });
     const quota = await api("GET", `/${user}/content_publishing_limit`, { fields: "quota_usage,config", access_token: token })
       .catch((err) => ({ error: err.message }));
     const used = quota.data?.[0]?.quota_usage, total = quota.data?.[0]?.config?.quota_total;
