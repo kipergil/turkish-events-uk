@@ -987,3 +987,14 @@ h1.lede { font-weight: 400; font-variation-settings: normal; letter-spacing: nor
 .venue-more { font-size: .875rem; font-weight: 600; color: var(--cobalt) !important; }
 .rest h3 a { color: inherit; text-decoration: none; }
 .rest h3 a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Language switch on landing pages */
+.lang-switch { margin: 12px 0 0; }
+.lang-switch a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Dark mode: light-blue (cobalt) fills need dark text to stay readable */
+@media (prefers-color-scheme: dark) {
+  .page-btn.primary, .page-btn.primary:hover, .locate-ctl .locate-btn.on,
+  .hub-pills a:hover, .hub-pills a[aria-current] { color: #0F1730; }
+  a.support-cta, a.support-cta:hover { color: var(--masthead); }
+}

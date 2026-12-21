@@ -4,6 +4,8 @@ import { BrowseLinks, HubPage } from "@/components/hub";
 import { REGIONS, categoryByName, getBrowseData, regionBySlug, regionOf } from "@/lib/hubs";
 import { clip } from "@/lib/seo";
 import { OG_BASE } from "@/lib/site";
+import { languages, TR_PATHS } from "@/lib/i18n";
+
 
 export const revalidate = 900;
 export const dynamicParams = false;
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const empty = !n && !past.some((e) => regionOf(e)?.slug === r.slug);
   const description = clip(`${n ? `${n} upcoming. ` : ""}${r.intro} Refreshed every morning.`);
   const path = `/london/${r.slug}`;
-  return { title: r.title, description, alternates: { canonical: path }, ...(empty ? { robots: { index: false, follow: true } } : {}), openGraph: { ...OG_BASE, url: path, title: r.title, description } };
+  return { title: r.title, description, alternates: { canonical: path, languages: languages(path) }, ...(empty ? { robots: { index: false, follow: true } } : {}), openGraph: { ...OG_BASE, url: path, title: r.title, description } };
 }
 
 export default async function RegionPage({ params }: Props) {
@@ -33,6 +35,7 @@ export default async function RegionPage({ params }: Props) {
   const path = `/london/${r.slug}`;
   return (
     <HubPage
+      altPath={TR_PATHS[path]}
       path={path}
       crumbs={[{ name: "Events", path: "/events" }, { name: r.name, path }]}
       title={r.title}

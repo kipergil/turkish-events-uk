@@ -4,6 +4,8 @@ import { BrowseLinks, HubPage } from "@/components/hub";
 import { WHEN, getBrowseData, inWindow, whenBySlug, windowRange } from "@/lib/hubs";
 import { clip, shortDate } from "@/lib/seo";
 import { OG_BASE } from "@/lib/site";
+import { languages, TR_PATHS } from "@/lib/i18n";
+
 
 export const revalidate = 900;
 export const dynamicParams = false;
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = inWindow(upcoming, range).length;
   const description = clip(`${span(range)}: ${n} Turkish ${n === 1 ? "event" : "events"} in London. ${w.intro}`);
   const path = `/whats-on/${w.slug}`;
-  return { title: w.title, description, alternates: { canonical: path }, openGraph: { ...OG_BASE, url: path, title: w.title, description } };
+  return { title: w.title, description, alternates: { canonical: path, languages: languages(path) }, openGraph: { ...OG_BASE, url: path, title: w.title, description } };
 }
 
 export default async function WhenPage({ params }: Props) {
@@ -33,6 +35,7 @@ export default async function WhenPage({ params }: Props) {
   const path = `/whats-on/${w.slug}`;
   return (
     <HubPage
+      altPath={TR_PATHS[path]}
       path={path}
       crumbs={[{ name: "Events", path: "/events" }, { name: w.name, path }]}
       title={w.title}

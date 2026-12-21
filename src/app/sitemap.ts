@@ -4,6 +4,7 @@ import { abs } from "@/lib/site";
 import { CATEGORIES, REGIONS, WHEN, getBrowseData, regionOf } from "@/lib/hubs";
 import { getRestaurants } from "@/lib/data";
 import { getVenues } from "@/lib/places";
+import { TR_PATHS } from "@/lib/i18n";
 
 export const revalidate = 900; // seconds
 
@@ -51,5 +52,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     hub("/venues", 0.5),
     ...venues.map((v) => ({ url: abs(`/venues/${v.slug}`), lastModified: feedUpdated, changeFrequency: (v.upcoming.length ? "weekly" : "monthly") as "weekly" | "monthly", priority: v.upcoming.length ? 0.6 : 0.3 })),
   ];
-  return [...fixed, ...hubs, ...places, ...eventPages];
+  // Pages that exist in English and Turkish carry hreflang alternates; the Turkish copies are listed too.
+  const alt = (path: string) => ({ languages: { "en-GB": abs(path), tr: abs(TR_PATHS[path]!), "x-default": abs(path) } });
+  const pair = (list: MetadataRoute.Sitemap) =>
+    list.flatMap((item) => {
+      const path = item.url.slice(abs("/").length - 1) || "/";
+      const tr = TR_PATHS[path];
+      return tr ? [{ ...item, alternates: alt(path) }, { ...item, url: abs(tr), priority: Math.round(((item.priority ?? 0.5) - 0.1) * 10) / 10, alternates: alt(path) }] : [item];
+    });
+  return [...pair(fixed), ...pair(hubs), ...places, ...eventPages];
 }
