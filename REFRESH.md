@@ -19,7 +19,7 @@ mkdir -p /tmp/teu
 python3 scripts/teu_data.py export curated   > /tmp/teu/curated.json
 python3 scripts/teu_data.py export excluded  > /tmp/teu/excluded.json
 python3 scripts/teu_data.py export overrides > /tmp/teu/overrides.json
-curl -s https://turkish-events-uk.vercel.app/data/events.json > /tmp/teu/events.json   # today's live feed
+curl -s https://www.turkish-events-uk.xyz/data/events.json > /tmp/teu/events.json   # today's live feed
 ```
 
 ## 2. Curate events from other sources

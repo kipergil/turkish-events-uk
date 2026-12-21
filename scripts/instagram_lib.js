@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const SITE = "https://turkish-events-uk.vercel.app";
+const SITE = "https://www.turkish-events-uk.xyz";
 const CARD_HTML = "file://" + path.join(ROOT, "instagram/card.html");
 
 const londonToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
