@@ -622,7 +622,7 @@ def origin_of(ev):
 
 
 INDEXNOW_KEY = "d4a81eb03d4823d2518942b507d682a1"  # public by design: the same key is served at /<key>.txt
-SITE_URL = (os.environ.get("SITE_URL") or "https://turkish-events-uk.vercel.app").rstrip("/")
+SITE_URL = (os.environ.get("SITE_URL") or "https://www.turkish-events-uk.xyz").rstrip("/")
 
 
 def indexnow(paths):

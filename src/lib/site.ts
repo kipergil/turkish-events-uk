@@ -1,4 +1,4 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://turkish-events-uk.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.turkish-events-uk.xyz").replace(/\/$/, "");
 export const SITE_NAME = "Turkish Events UK";
 export const SITE_TAGLINE = "Turkish events and food in London, refreshed every morning.";
 export const INSTAGRAM_URL = "https://www.instagram.com/turkish.events.uk/";

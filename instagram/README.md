@@ -59,7 +59,7 @@ they are listed by hand:
 ## One-time setup (about 30 minutes)
 
 1. **Create the Instagram account** in the Instagram app, e.g. `@turkisheventsuk`. Add the profile photo
-   (`apple-touch-icon.png` works), a bio, and `https://turkish-events-uk.vercel.app` as the bio link.
+   (`apple-touch-icon.png` works), a bio, and `https://www.turkish-events-uk.xyz` as the bio link.
 2. **Switch it to a Professional account**: Settings → *Account type and tools* → *Switch to professional account*
    → choose **Creator** or **Business** (category: *Community* or *Event planner*). A Facebook Page is **not** required.
 3. **Create a Meta developer app**

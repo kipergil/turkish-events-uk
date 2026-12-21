@@ -78,7 +78,7 @@ The data is refreshed every morning, straight into Directus. The site picks it u
   - `/venues` and `/venues/<slug>`: event venues with at least two events (upcoming or past), grouped by name and merged with address-only spellings within 40 m
 - Turkish landing pages (`src/lib/i18n.ts`): `/tr`, `/tr/ne-zaman/<when>`, `/tr/kategori/<type>`, `/tr/londra/<area>`. Each is paired with its English page through `hreflang` (in the page head and the sitemap); event pages stay in their original language.
 - Bing, Yandex and other IndexNow engines are told about new and archived event pages at the end of each refresh (`indexnow()` in `scripts/update_events.py`). The key is public by design and served at `/d4a81eb03d4823d2518942b507d682a1.txt`.
-- **Moving to a custom domain:** add the domain to the Vercel project, then set `NEXT_PUBLIC_SITE_URL` (Vercel) and `SITE_URL` (refresh task) to `https://<domain>` and redeploy. Canonical URLs, the sitemap and structured data switch to the new domain, and `turkish-events-uk.vercel.app` redirects there permanently (308). Then add the domain in Search Console and use its *Change of address* tool.
+- **Domain:** the site lives at `https://www.turkish-events-uk.xyz` (`NEXT_PUBLIC_SITE_URL` in Vercel; the bare domain and `turkish-events-uk.vercel.app` both redirect there permanently, 308). Canonical URLs, the sitemap and structured data use it. The refresh task reads `SITE_URL`, which defaults to the same address.
 
 ## Development
 
