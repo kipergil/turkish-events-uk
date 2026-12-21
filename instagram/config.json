@@ -1,5 +1,7 @@
 {
-  "postsPerRun": 2,
+  "postsPerRun": 1,
+  "maxPostsPer24h": 2,
+  "minHoursBetweenPosts": 5,
   "lookaheadDays": 28,
   "minDaysAhead": 0,
   "urgentDays": 3,
