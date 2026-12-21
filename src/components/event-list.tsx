@@ -1,5 +1,6 @@
 import type { SiteEvent } from "@/lib/data";
 import { shortDate, spanDays } from "@/lib/seo";
+import { T, catName, type Lang } from "@/lib/i18n";
 
 /** Category -> CSS colour variable, as in the browser scripts. */
 const CAT_VAR: Record<string, string> = {
@@ -11,10 +12,12 @@ const CAT_VAR: Record<string, string> = {
 export const catStyle = (cat: string) => ({ "--c": `var(--c-${CAT_VAR[cat] ?? "culture"})` }) as React.CSSProperties;
 
 const parse = (s: string) => new Date(`${s}T12:00:00Z`);
-const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...o, timeZone: "UTC" });
-const fmtLong = fmt({ weekday: "long", day: "numeric", month: "long" });
-const fmtWeekday = fmt({ weekday: "short" });
-const fmtMonth = fmt({ month: "short" });
+const fmts = (locale: string) => {
+  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" });
+  return { long: f({ weekday: "long", day: "numeric", month: "long" }), weekday: f({ weekday: "short" }), month: f({ month: "short" }), short: f({ day: "numeric", month: "short" }) };
+};
+const FMT = { en: fmts("en-GB"), tr: fmts("tr-TR") };
+const until = (d: string, lang: Lang) => (lang === "tr" ? FMT.tr.short.format(parse(d)) : shortDate(d));
 
 export const eventHref = (e: Pick<SiteEvent, "slug">) => `/events/${e.slug}`;
 
@@ -28,15 +31,16 @@ function Media({ e, cls }: { e: SiteEvent; cls: string }) {
   );
 }
 
-function Row({ e }: { e: SiteEvent }) {
+function Row({ e, lang }: { e: SiteEvent; lang: Lang }) {
+  const t = T[lang];
   const long = spanDays(e) >= 2;
-  const where = e.online ? "Online event" : [e.venue, e.area].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", ");
+  const where = e.online ? t.online : [e.venue, e.area].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", ");
   return (
     <article className="row" style={catStyle(e.category)}>
       <a className="row-media-link" href={eventHref(e)} tabIndex={-1} aria-hidden="true"><Media e={e} cls="row-media" /></a>
       <div className="time">
-        {long ? <><b>Until</b><span>{shortDate(e.end)}</span></> : <b>{e.time || "All day"}</b>}
-        <span className="ev-tag cat"><span className="dot" aria-hidden="true" />{e.category}</span>
+        {long ? <><b>{t.until}</b><span>{until(e.end, lang)}</span></> : <b>{e.time || t.allDay}</b>}
+        <span className="ev-tag cat"><span className="dot" aria-hidden="true" />{catName(e.category, lang)}</span>
       </div>
       <div className="ev-main">
         <h3 className="ev-title"><a href={eventHref(e)}>{e.title}</a></h3>
@@ -52,9 +56,11 @@ function Row({ e }: { e: SiteEvent }) {
  * Search engines and visitors without JavaScript get every event and a link to its page; app.js
  * replaces it with the filterable list once it loads.
  */
-export function EventList({ events, today }: { events: SiteEvent[]; today: string }) {
+export function EventList({ events, today, lang = "en" }: { events: SiteEvent[]; today: string; lang?: Lang }) {
+  const t = T[lang];
+  const f = FMT[lang];
   if (!events.length) {
-    return <div className="empty"><strong>No upcoming events right now</strong>New events are added every morning.</div>;
+    return <div className="empty"><strong>{t.noEvents}</strong>{t.addedDaily}</div>;
   }
   const ongoing = events.filter((e) => spanDays(e) >= 2 && e.start <= today);
   const rest = events.filter((e) => !ongoing.includes(e));
@@ -63,20 +69,20 @@ export function EventList({ events, today }: { events: SiteEvent[]; today: strin
   return (
     <>
       {[...groups].map(([d, evs]) => (
-        <section className="day" aria-label={fmtLong.format(parse(d))} key={d}>
+        <section className="day" aria-label={f.long.format(parse(d))} key={d}>
           <div className="date">
             <span className="date-num">{parse(d).getUTCDate()}</span>
-            <span className="date-day">{fmtWeekday.format(parse(d))}</span>
-            <span className="date-month">{fmtMonth.format(parse(d))}</span>
+            <span className="date-day">{f.weekday.format(parse(d))}</span>
+            <span className="date-month">{f.month.format(parse(d))}</span>
           </div>
-          <div className="sheet">{evs.map((e) => <Row e={e} key={e.id} />)}</div>
+          <div className="sheet">{evs.map((e) => <Row e={e} lang={lang} key={e.id} />)}</div>
         </section>
       ))}
       {ongoing.length ? (
         <section className="strip" aria-labelledby="strip-title">
           <div className="strip-head">
-            <h2 className="section-title" id="strip-title">On now</h2>
-            <p className="section-note">Already open or bookable any day, so you can go whenever suits you</p>
+            <h2 className="section-title" id="strip-title">{t.onNow}</h2>
+            <p className="section-note">{t.onNowNote}</p>
           </div>
           <div className="tiles">
             {ongoing.map((e) => (
@@ -84,7 +90,7 @@ export function EventList({ events, today }: { events: SiteEvent[]; today: strin
                 <Media e={e} cls="tile-media" />
                 <span className="tile-body">
                   <span className="tile-title">{e.title}</span>
-                  <span className="tile-when">{e.recurring ? e.schedule || "Bookable any day" : `Until ${shortDate(e.end)}`}</span>
+                  <span className="tile-when">{e.recurring ? e.schedule || t.bookable : `${t.until} ${until(e.end, lang)}`}</span>
                 </span>
               </a>
             ))}

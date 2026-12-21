@@ -4,6 +4,7 @@ import type { SiteEvent } from "@/lib/data";
 import { CATEGORIES, REGIONS, WHEN, monthName, regionOf } from "@/lib/hubs";
 import { breadcrumbJsonLd, shortDate } from "@/lib/seo";
 import { abs } from "@/lib/site";
+import { T, TR_CAT, TR_REGION, TR_WHEN, type Lang } from "@/lib/i18n";
 
 export interface Crumb { name: string; path: string }
 export interface HubLink { label: string; href: string; count?: number; current?: boolean }
@@ -22,9 +23,9 @@ function listJsonLd(name: string, path: string, events: SiteEvent[]) {
   };
 }
 
-export function Crumbs({ items }: { items: Crumb[] }) {
+export function Crumbs({ items, lang = "en" }: { items: Crumb[]; lang?: Lang }) {
   return (
-    <nav className="crumbs" aria-label="Breadcrumb">
+    <nav className="crumbs" aria-label={T[lang].breadcrumb}>
       <ol>
         {items.map((c, i) =>
           i === items.length - 1 ? <li aria-current="page" key={c.path}>{c.name}</li> : <li key={c.path}><a href={c.path}>{c.name}</a></li>,
@@ -64,7 +65,8 @@ export function PastList({ events }: { events: SiteEvent[] }) {
 }
 
 /** Links to every kind of landing page, with live counts; used on hubs, /events and the home page. */
-export function BrowseLinks({ upcoming, today, months, windowCounts }: {
+export function BrowseLinks({ upcoming, today, months, windowCounts, lang = "en" }: {
+  lang?: Lang;
   upcoming: SiteEvent[];
   today: string;
   months: string[];
@@ -77,24 +79,26 @@ export function BrowseLinks({ upcoming, today, months, windowCounts }: {
     const r = regionOf(e);
     if (r) byRegion.set(r.slug, (byRegion.get(r.slug) ?? 0) + 1);
   }
+  const t = T[lang];
+  const tr = lang === "tr";
   return (
     <div className="browse">
       <div>
-        <h3>When</h3>
-        <LinkPills label="Events by date" links={WHEN.map((w) => ({ label: w.name, href: `/whats-on/${w.slug}`, count: windowCounts[w.slug] ?? 0 }))} />
+        <h3>{t.when}</h3>
+        <LinkPills label={t.when} links={WHEN.map((w) => ({ label: tr ? TR_WHEN[w.slug]!.name : w.name, href: tr ? `/tr/ne-zaman/${TR_WHEN[w.slug]!.slug}` : `/whats-on/${w.slug}`, count: windowCounts[w.slug] ?? 0 }))} />
       </div>
       <div>
-        <h3>Type of event</h3>
+        <h3>{t.type}</h3>
         <LinkPills
-          label="Events by type"
-          links={CATEGORIES.filter((c) => byCat.get(c.name)).map((c) => ({ label: c.name, href: `/category/${c.slug}`, count: byCat.get(c.name) }))}
+          label={t.type}
+          links={CATEGORIES.filter((c) => byCat.get(c.name)).map((c) => ({ label: tr ? TR_CAT[c.name]!.name : c.name, href: tr ? `/tr/kategori/${TR_CAT[c.name]!.slug}` : `/category/${c.slug}`, count: byCat.get(c.name) }))}
         />
       </div>
       <div>
-        <h3>Part of London</h3>
-        <LinkPills label="Events by area" links={REGIONS.map((r) => ({ label: r.name, href: `/london/${r.slug}`, count: byRegion.get(r.slug) ?? 0 }))} />
+        <h3>{t.area}</h3>
+        <LinkPills label={t.area} links={REGIONS.map((r) => ({ label: tr ? TR_REGION[r.slug]!.name : r.name, href: tr ? `/tr/londra/${TR_REGION[r.slug]!.slug}` : `/london/${r.slug}`, count: byRegion.get(r.slug) ?? 0 }))} />
       </div>
-      {months.length ? (
+      {months.length && !tr ? (
         <div>
           <h3>Past events</h3>
           <LinkPills
@@ -103,14 +107,17 @@ export function BrowseLinks({ upcoming, today, months, windowCounts }: {
           />
         </div>
       ) : null}
-      <p className="sr">Updated {today}</p>
+      <p className="sr">{tr ? "Güncelleme" : "Updated"} {today}</p>
     </div>
   );
 }
 
 export function HubPage({
-  path, crumbs, title, intro, upcoming, today, filters, past, pastTitle, related, emptyText,
+  path, crumbs, title, intro, upcoming, today, filters, past, pastTitle, related, emptyText, lang = "en", altPath,
 }: {
+  lang?: Lang;
+  /** The same page in the other language, if there is one. */
+  altPath?: string;
   path: string;
   crumbs: Crumb[];
   title: string;
@@ -123,42 +130,43 @@ export function HubPage({
   related?: React.ReactNode;
   emptyText?: string;
 }) {
+  const t = T[lang];
   return (
     <>
       <JsonLd data={[breadcrumbJsonLd(crumbs), listJsonLd(title, path, upcoming.length ? upcoming : past ?? [])]} />
       <Styles />
-      <a className="skip" href="#content">Skip to content</a>
-      <SiteNav active="events" />
+      {lang === "tr" ? <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.lang="tr"' }} /> : null}
+      <a className="skip" href="#content">{t.skip}</a>
+      <SiteNav active="events" lang={lang} />
       <header className="masthead masthead-slim hub-head">
         <div className="lattice" aria-hidden="true" />
         <div className="wrap masthead-inner">
-          <Crumbs items={crumbs} />
+          <Crumbs items={crumbs} lang={lang} />
           <h1>{title}</h1>
           <p className="lede">{intro}</p>
-          {filters?.length ? <LinkPills label="Narrow down" links={filters} /> : null}
+          {filters?.length ? <LinkPills label={t.narrow} links={filters} /> : null}
+          {altPath ? <p className="lang-switch"><a href={altPath} hrefLang={t.switchLang === "tr" ? "tr" : "en-GB"} lang={t.switchLang}>{t.switchLabel}</a></p> : null}
         </div>
       </header>
       <main className="wrap hub" id="content" tabIndex={-1}>
         {upcoming.length ? (
           <>
-            <h2 className="hub-count-line">{upcoming.length} upcoming {upcoming.length === 1 ? "event" : "events"}</h2>
-            <section className="hub-list"><EventList events={upcoming} today={today} /></section>
+            <h2 className="hub-count-line">{t.upcoming(upcoming.length)}</h2>
+            <section className="hub-list"><EventList events={upcoming} today={today} lang={lang} /></section>
           </>
         ) : emptyText ? (
-          <div className="empty"><strong>Nothing listed right now</strong>{emptyText}</div>
+          <div className="empty"><strong>{t.nothingNow}</strong>{emptyText}</div>
         ) : null}
         {past?.length ? (
           <section className="event-section" aria-labelledby="pastTitle">
-            <h2 id="pastTitle">{pastTitle ?? "Recently ended"}</h2>
+            <h2 id="pastTitle">{pastTitle ?? t.recentlyEnded}</h2>
             <PastList events={past} />
           </section>
         ) : null}
-        {related ? <section className="event-section" aria-labelledby="relTitle"><h2 id="relTitle">Browse more</h2>{related}</section> : null}
-        <SupportCard id="hubSupport" />
+        {related ? <section className="event-section" aria-labelledby="relTitle"><h2 id="relTitle">{t.browseMore}</h2>{related}</section> : null}
+        <SupportCard id="hubSupport" lang={lang} />
       </main>
-      <SiteFooter active={null}>
-        Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change, so check the organiser&apos;s page before you go or buy tickets.
-      </SiteFooter>
+      <SiteFooter active={null} lang={lang}>{t.footNote}</SiteFooter>
     </>
   );
 }

@@ -4,6 +4,8 @@ import { BrowseLinks, HubPage } from "@/components/hub";
 import { CATEGORIES, categoryBySlug, getBrowseData, regionOf } from "@/lib/hubs";
 import { clip } from "@/lib/seo";
 import { OG_BASE } from "@/lib/site";
+import { languages, TR_PATHS } from "@/lib/i18n";
+
 
 export const revalidate = 900;
 export const dynamicParams = false;
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: c.title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: languages(path) },
     // A category with nothing listed, now or before, is a thin page: keep it out of the index until it has events.
     ...(empty ? { robots: { index: false, follow: true } } : {}),
     openGraph: { ...OG_BASE, url: path, title: c.title, description },
@@ -43,6 +45,7 @@ export default async function CategoryPage({ params }: Props) {
   const path = `/category/${c.slug}`;
   return (
     <HubPage
+      altPath={TR_PATHS[path]}
       path={path}
       crumbs={[{ name: "Events", path: "/events" }, { name: c.name, path }]}
       title={c.title}

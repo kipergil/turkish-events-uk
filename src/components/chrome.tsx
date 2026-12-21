@@ -1,4 +1,5 @@
 import { INSTAGRAM_URL, KOFI_URL, SITE_NAME, SITE_TAGLINE, safeJson } from "@/lib/site";
+import { T, type Lang } from "@/lib/i18n";
 
 export type NavKey = "events" | "explore" | "restaurants" | "advent" | "about" | null;
 
@@ -74,20 +75,21 @@ export const BackIcon = () => (
   </svg>
 );
 
-export function SiteNav({ active }: { active: NavKey }) {
+export function SiteNav({ active, lang = "en" }: { active: NavKey; lang?: Lang }) {
+  const t = T[lang];
   return (
-    <nav className="site-nav" aria-label="Main menu">
+    <nav className="site-nav" aria-label={t.mainMenu}>
       <div className="site-nav-in">
-        <a className="site-brand" href="/">
+        <a className="site-brand" href={lang === "tr" ? "/tr" : "/"}>
           <img className="site-logo" src="/favicon.svg" alt="" width="32" height="32" />
           {SITE_NAME}
         </a>
         <ul className="site-links">
-          <li><a href="/" {...cur(active === "events")}>Events</a></li>
-          <li><a href="/explore" {...cur(active === "explore")}>See on Map</a></li>
-          <li><a href="/restaurants" {...cur(active === "restaurants")}>Venues</a></li>
-          <li><a href="/advent" {...cur(active === "advent")}>Advent<span className="nl-long"> calendar</span></a></li>
-          <li><a href="/about" {...cur(active === "about")}>About</a></li>
+          <li><a href={lang === "tr" ? "/tr" : "/"} {...cur(active === "events")}>{t.events}</a></li>
+          <li><a href="/explore" {...cur(active === "explore")}>{t.map}</a></li>
+          <li><a href="/restaurants" {...cur(active === "restaurants")}>{t.venues}</a></li>
+          <li><a href="/advent" {...cur(active === "advent")}>{t.advent}<span className="nl-long">{t.adventLong}</span></a></li>
+          <li><a href="/about" {...cur(active === "about")}>{t.about}</a></li>
         </ul>
         <a className="site-kofi" href={KOFI_URL} target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -96,7 +98,7 @@ export function SiteNav({ active }: { active: NavKey }) {
               <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" />
             </g>
           </svg>
-          Support
+          {t.support}
         </a>
       </div>
     </nav>
@@ -108,15 +110,17 @@ const tabIcon = (d: string) => (
 );
 
 /** Phones only: the four main places one thumb away (style.css hides it on wider screens). */
-export function TabBar({ active }: { active: NavKey | "weekend" }) {
+export function TabBar({ active, lang = "en" }: { active: NavKey | "weekend"; lang?: Lang }) {
+  const t = T[lang];
+  const tr = lang === "tr";
   const tabs = [
-    { key: "events", href: "/", label: "Events", d: "M4 6h16M4 12h16M4 18h10" },
-    { key: "weekend", href: "/whats-on/this-weekend", label: "Weekend", d: "M4 7.5h16v12H4zM4 11h16M8.5 4.5v4M15.5 4.5v4" },
-    { key: "explore", href: "/explore", label: "Map", d: "M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Zm0 0v14m6-12v14" },
-    { key: "restaurants", href: "/restaurants", label: "Venues", d: "M7 3v8m-2.5-8v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9" },
+    { key: "events", href: tr ? "/tr" : "/", label: t.events, d: "M4 6h16M4 12h16M4 18h10" },
+    { key: "weekend", href: tr ? "/tr/ne-zaman/bu-hafta-sonu" : "/whats-on/this-weekend", label: t.weekend, d: "M4 7.5h16v12H4zM4 11h16M8.5 4.5v4M15.5 4.5v4" },
+    { key: "explore", href: "/explore", label: t.mapShort, d: "M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Zm0 0v14m6-12v14" },
+    { key: "restaurants", href: "/restaurants", label: t.venues, d: "M7 3v8m-2.5-8v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9" },
   ];
   return (
-    <nav className="tabbar" aria-label="Quick menu">
+    <nav className="tabbar" aria-label={t.quickMenu}>
       {tabs.map((t) => (
         <a key={t.key} href={t.href} {...cur(active === t.key)}>{tabIcon(t.d)}{t.label}</a>
       ))}
@@ -124,38 +128,40 @@ export function TabBar({ active }: { active: NavKey | "weekend" }) {
   );
 }
 
-export function SiteFooter({ active, children }: { active: NavKey; children: React.ReactNode }) {
+export function SiteFooter({ active, children, lang = "en" }: { active: NavKey; children: React.ReactNode; lang?: Lang }) {
+  const tr = lang === "tr";
   return (
     <>
     <footer className="site-foot">
       <div className="site-foot-in">
         <p>{children}</p>
-        <nav className="foot-nav" aria-label="Footer menu">
+        <nav className="foot-nav" aria-label={tr ? "Alt menü" : "Footer menu"}>
           <div>
-            <h2>Find things to do</h2>
+            <h2>{tr ? "Yapacak bir şey bul" : "Find things to do"}</h2>
             <ul>
-              <li><a href="/" {...cur(active === "events")}>All events</a></li>
-              <li><a href="/explore" {...cur(active === "explore")}>See on Map</a></li>
-              <li><a href="/restaurants" {...cur(active === "restaurants")}>Venues</a></li>
-              <li><a href="/advent" {...cur(active === "advent")}>Advent calendar</a></li>
+              <li><a href={tr ? "/tr" : "/"} {...cur(active === "events")}>{tr ? "Tüm etkinlikler" : "All events"}</a></li>
+              <li><a href="/explore" {...cur(active === "explore")}>{tr ? "Haritada gör" : "See on Map"}</a></li>
+              <li><a href="/restaurants" {...cur(active === "restaurants")}>{tr ? "Restoranlar ve mekanlar" : "Venues"}</a></li>
+              <li><a href="/advent" {...cur(active === "advent")}>{tr ? "Advent takvimi" : "Advent calendar"}</a></li>
             </ul>
           </div>
           <div>
-            <h2>Browse</h2>
+            <h2>{tr ? "Göz at" : "Browse"}</h2>
             <ul>
-              <li><a href="/whats-on/this-weekend">This weekend</a></li>
-              <li><a href="/category/music">Concerts</a></li>
-              <li><a href="/london/north">North London</a></li>
-              <li><a href="/events">By type and area</a></li>
-              <li><a href="/venues">Event venues</a></li>
-              <li><a href="/archive">Past events</a></li>
+              <li><a href={tr ? "/tr/ne-zaman/bu-hafta-sonu" : "/whats-on/this-weekend"}>{tr ? "Bu hafta sonu" : "This weekend"}</a></li>
+              <li><a href={tr ? "/tr/kategori/muzik" : "/category/music"}>{tr ? "Konserler" : "Concerts"}</a></li>
+              <li><a href={tr ? "/tr/londra/kuzey" : "/london/north"}>{tr ? "Kuzey Londra" : "North London"}</a></li>
+              <li><a href="/events">{tr ? "Türe ve bölgeye göre (İngilizce)" : "By type and area"}</a></li>
+              <li><a href="/venues">{tr ? "Etkinlik mekanları" : "Event venues"}</a></li>
+              <li><a href="/archive">{tr ? "Geçmiş etkinlikler" : "Past events"}</a></li>
+              <li><a href={tr ? "/" : "/tr"} hrefLang={tr ? "en-GB" : "tr"} lang={tr ? "en" : "tr"}>{tr ? "In English" : "Türkçe"}</a></li>
             </ul>
           </div>
           <div>
-            <h2>This site</h2>
+            <h2>{tr ? "Bu site" : "This site"}</h2>
             <ul>
-              <li><a href="/about" {...cur(active === "about")}>About and how to use it</a></li>
-              <li><a href={KOFI_URL} target="_blank" rel="noopener">Support on Ko-fi</a></li>
+              <li><a href="/about" {...cur(active === "about")}>{tr ? "Hakkında (İngilizce)" : "About and how to use it"}</a></li>
+              <li><a href={KOFI_URL} target="_blank" rel="noopener">{tr ? "Ko-fi'de destek ol" : "Support on Ko-fi"}</a></li>
               <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram @turkish.events.uk</a></li>
             </ul>
           </div>
@@ -166,12 +172,14 @@ export function SiteFooter({ active, children }: { active: NavKey; children: Rea
         </p>
       </div>
     </footer>
-    <TabBar active={active} />
+    <TabBar active={active} lang={lang} />
     </>
   );
 }
 
-export function SupportCard({ title = "Enjoying the feed? Help keep it free", id = "supportCard", children }: { title?: string; id?: string; children?: React.ReactNode }) {
+export function SupportCard({ title, id = "supportCard", children, lang = "en" }: { title?: string; id?: string; children?: React.ReactNode; lang?: Lang }) {
+  const tr = lang === "tr";
+  title ??= tr ? "Beğendiniz mi? Ücretsiz kalmasına yardım edin" : "Enjoying the feed? Help keep it free";
   return (
     <aside className="support-card" id={id} aria-labelledby="supportTitle">
       <div className="lattice" aria-hidden="true" />
@@ -179,11 +187,15 @@ export function SupportCard({ title = "Enjoying the feed? Help keep it free", id
       <div className="support-text">
         <h2 id="supportTitle">{title}</h2>
         {children ?? (
+          tr ? (
+            <p>Bu site her sabah sizin yerinize onlarca etkinlik sayfasını tarar. Ücretsizdir, reklam yoktur ve tek bir kişi tarafından boş zamanlarında yürütülür. Ko&#8209;fi&apos;de bir kahve, sitenin devam etmesine yardım eder.</p>
+          ) : (
           <p>Every morning this site checks dozens of event pages so you don&apos;t have to. It&apos;s free, has no ads and is run by one person in spare time. A coffee on Ko&#8209;fi keeps it going and helps me build more tools like it.</p>
+          )
         )}
-        <p className="support-small">One-off or monthly, any amount helps. Thank you!</p>
+        <p className="support-small">{tr ? "Tek seferlik ya da aylık, her miktar yardımcı olur. Teşekkürler!" : "One-off or monthly, any amount helps. Thank you!"}</p>
       </div>
-      <a className="support-cta" href={KOFI_URL} target="_blank" rel="noopener"><CupIcon />Buy me a coffee</a>
+      <a className="support-cta" href={KOFI_URL} target="_blank" rel="noopener"><CupIcon />{tr ? "Bir kahve ısmarla" : "Buy me a coffee"}</a>
     </aside>
   );
 }

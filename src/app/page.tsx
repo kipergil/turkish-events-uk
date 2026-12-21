@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: { absolute: "Turkish Events UK: Turkish events in London, updated daily" },
   description:
     "What's on for the Turkish community in London: concerts, club nights, meyhane, talks, workshops, film, theatre, football, festivals, exhibitions, faith, embassy and community events. Refreshed every morning.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { "en-GB": "/", tr: "/tr", "x-default": "/" } },
   openGraph: {
       ...OG_BASE,
     url: "/",
@@ -72,6 +72,7 @@ export default async function Home() {
           />
           <div className="masthead-meta">
             <p className="updated" id="updated"></p>
+            <a className="support-link" href="/tr" hrefLang="tr" lang="tr">Türkçe</a>
             <a className="support-link advent-link" href="/advent">🎄 Advent calendar</a>
             <a className="support-link" href={KOFI_URL} target="_blank" rel="noopener"><CupIcon />Support on Ko-fi</a>
             <a className="support-link ig-link" href={INSTAGRAM_URL} target="_blank" rel="noopener"><IgIcon />Follow @turkish.events.uk</a>
