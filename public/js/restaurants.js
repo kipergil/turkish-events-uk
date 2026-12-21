@@ -16,7 +16,7 @@ function row(r) {
   const site = r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener">${esc(domain(r.website))}</a>` : dash;
   const acc = (r.accolades || []).map((a) => `<span class="tag">${esc(a)}</span>`).join(" ");
   return `<tr>
-    <td class="name">${r.google_maps_url ? `<a class="name-link" href="${esc(r.google_maps_url)}" target="_blank" rel="noopener" title="Open ${esc(r.name)} in Google Maps"><strong>${esc(r.name)}</strong></a>` : `<strong>${esc(r.name)}</strong>`}${r.group && !String(r.name).startsWith(r.group) ? `<small>${esc(r.group)}</small>` : ""}${acc ? `<div>${acc}</div>` : ""}</td>
+    <td class="name"><a class="name-link" href="/restaurants/${encodeURIComponent(r.id)}"><strong>${esc(r.name)}</strong></a>${r.group && !String(r.name).startsWith(r.group) ? `<small>${esc(r.group)}</small>` : ""}${acc ? `<div>${acc}</div>` : ""}</td>
     <td>${esc(r.area) || dash}${r.borough && r.borough !== r.area ? `<br><small>${esc(r.borough)}</small>` : ""}</td>
     <td>${esc(r.address) || dash}</td>
     <td>${esc(r.style) || dash}</td>

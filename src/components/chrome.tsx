@@ -147,6 +147,7 @@ export function SiteFooter({ active, children }: { active: NavKey; children: Rea
               <li><a href="/category/music">Concerts</a></li>
               <li><a href="/london/north">North London</a></li>
               <li><a href="/events">By type and area</a></li>
+              <li><a href="/venues">Event venues</a></li>
               <li><a href="/archive">Past events</a></li>
             </ul>
           </div>

@@ -39,7 +39,7 @@ export function LinkPills({ links, label }: { links: HubLink[]; label: string })
     <ul className="hub-pills" aria-label={label}>
       {links.map((l) => (
         <li key={l.href}>
-          <a href={l.href} {...(l.current ? { "aria-current": "page" as const } : {})}>
+          <a href={l.href} {...(l.current ? { "aria-current": "page" as const } : {})} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
             {l.label}
             {l.count != null ? <span className="hub-count">{l.count}</span> : null}
           </a>

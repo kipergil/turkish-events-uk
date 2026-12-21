@@ -32,11 +32,7 @@ function Row({ r }: { r: Restaurant }) {
   return (
     <tr>
       <td className="name">
-        {r.google_maps_url ? (
-          <a className="name-link" href={r.google_maps_url} target="_blank" rel="noopener" title={`Open ${r.name} in Google Maps`}><strong>{r.name}</strong></a>
-        ) : (
-          <strong>{r.name}</strong>
-        )}
+        <a className="name-link" href={`/restaurants/${r.id}`}><strong>{r.name}</strong></a>
         {r.group && !r.name.startsWith(r.group) ? <small>{r.group}</small> : null}
         {r.accolades.length ? <div>{r.accolades.map((a) => <span className="tag" key={a}>{a}</span>)}</div> : null}
       </td>
