@@ -120,7 +120,7 @@ export default async function Home() {
   </main>
 
       <SiteFooter active="events">
-        Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors. Click an event title or <strong>View</strong> for its details page, then use <strong>Open original event</strong> to check the organiser&apos;s page before you go or buy tickets.
+        Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors. Click an event title or <strong>View</strong> for its details page, then use <strong>Tickets and booking</strong> to check the organiser&apos;s page before you go or buy tickets.
       </SiteFooter>
 
       <DataBlob data={{ events: feed }} />
