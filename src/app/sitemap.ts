@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getSitemapEvents, getSettings, todayLondon } from "@/lib/data";
 import { abs } from "@/lib/site";
 import { CATEGORIES, REGIONS, WHEN, getBrowseData, regionOf } from "@/lib/hubs";
+import { getRestaurants } from "@/lib/data";
+import { getVenues } from "@/lib/places";
 
 export const revalidate = 900; // seconds
 
@@ -42,5 +44,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     hub("/archive", 0.4, "monthly"),
     ...months.map((m) => ({ url: abs(`/archive/${m}`), changeFrequency: "monthly" as const, priority: 0.3 })),
   ];
-  return [...fixed, ...hubs, ...eventPages];
+  const [restaurants, venues] = await Promise.all([getRestaurants(), getVenues()]);
+  const restUpdated = settings.restaurants_updated ? new Date(settings.restaurants_updated) : feedUpdated;
+  const places: MetadataRoute.Sitemap = [
+    ...restaurants.map((r) => ({ url: abs(`/restaurants/${r.id}`), lastModified: restUpdated, changeFrequency: "monthly" as const, priority: 0.5 })),
+    hub("/venues", 0.5),
+    ...venues.map((v) => ({ url: abs(`/venues/${v.slug}`), lastModified: feedUpdated, changeFrequency: (v.upcoming.length ? "weekly" : "monthly") as "weekly" | "monthly", priority: v.upcoming.length ? 0.6 : 0.3 })),
+  ];
+  return [...fixed, ...hubs, ...places, ...eventPages];
 }

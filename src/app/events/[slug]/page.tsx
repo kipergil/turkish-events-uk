@@ -11,6 +11,7 @@ import {
 import { breadcrumbJsonLd, clip, eventDescription, eventJsonLd, placeText, shortDate, spanDays, titleDate, whenText } from "@/lib/seo";
 import { abs, OG_BASE } from "@/lib/site";
 import { categoryHref, regionOf } from "@/lib/hubs";
+import { restaurantHref, venueHrefFor } from "@/lib/places";
 
 export const revalidate = 900; // seconds
 export const dynamicParams = true; // archived events are rendered on first visit, then cached
@@ -110,6 +111,7 @@ export default async function EventPage({ params }: Props) {
   const nearby = nearbyRestaurants(ev, restaurants);
   const more = relatedEvents(ev, upcoming, 6);
   const region = regionOf(ev);
+  const venueHref = await venueHrefFor(ev);
   const pageUrl = abs(eventHref(ev));
   const showMap = hasPlace(ev) && ev.lat != null && ev.lng != null;
 
@@ -178,7 +180,10 @@ export default async function EventPage({ params }: Props) {
                 </div>
                 <div>
                   <dt>Where</dt>
-                  <dd>{hasPlace(ev) ? <a href={mapsSearch(venueQuery(ev))} target="_blank" rel="noopener">{place}</a> : place}</dd>
+                  <dd>
+                    {hasPlace(ev) ? <a href={mapsSearch(venueQuery(ev))} target="_blank" rel="noopener">{place}</a> : place}
+                    {venueHref ? <><br /><a className="venue-more" href={venueHref}>More events at {ev.venue}</a></> : null}
+                  </dd>
                 </div>
                 {ev.price ? <div><dt>Price</dt><dd>{ev.price}</dd></div> : null}
                 {ev.duration ? <div><dt>Duration</dt><dd>{ev.duration}</dd></div> : null}
@@ -252,7 +257,7 @@ export default async function EventPage({ params }: Props) {
                   <li className="rest" key={r.id}>
                     <span className="rest-num" aria-hidden="true">{i + 1}</span>
                     <div className="rest-main">
-                      <h3>{r.name}</h3>
+                      <h3><a href={restaurantHref(r)}>{r.name}</a></h3>
                       <p className="rest-meta">{r.area}, {distLabel(r.m)} away (about {walk(r.m)} min walk)</p>
                       {r.note ? <p className="rest-note">{r.note}</p> : null}
                       <p className="rest-links">

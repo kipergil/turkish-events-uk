@@ -177,6 +177,7 @@ export function restaurantListJsonLd(list: Restaurant[]) {
       item: {
         "@type": "Restaurant",
         name: r.name,
+        url: abs(`/restaurants/${r.id}`),
         servesCuisine: "Turkish",
         address: {
           "@type": "PostalAddress",
@@ -188,7 +189,7 @@ export function restaurantListJsonLd(list: Restaurant[]) {
         ...(r.lat != null && r.lng != null ? { geo: { "@type": "GeoCoordinates", latitude: r.lat, longitude: r.lng } } : {}),
         ...(r.price ? { priceRange: r.price } : {}),
         ...(r.phone ? { telephone: r.phone } : {}),
-        ...(r.website ? { url: r.website } : {}),
+        ...(r.website ? { sameAs: [r.website] } : {}),
         ...(r.google_maps_url ? { hasMap: r.google_maps_url } : {}),
       },
     })),
