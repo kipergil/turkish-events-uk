@@ -17,6 +17,7 @@ Standard library only; no installs needed. See scripts/teu_directus.py for the s
 import datetime as dt
 import html
 import json
+import os
 import pathlib
 import re
 import sys
@@ -620,6 +621,27 @@ def origin_of(ev):
     return "curated"
 
 
+INDEXNOW_KEY = "d4a81eb03d4823d2518942b507d682a1"  # public by design: the same key is served at /<key>.txt
+SITE_URL = (os.environ.get("SITE_URL") or "https://turkish-events-uk.vercel.app").rstrip("/")
+
+
+def indexnow(paths):
+    """Tell Bing, Yandex and other IndexNow engines which pages changed. Google doesn't use IndexNow;
+    it reads the sitemap. Failure never stops the refresh."""
+    if not paths:
+        return
+    host = urllib.parse.urlparse(SITE_URL).netloc
+    body = json.dumps({"host": host, "key": INDEXNOW_KEY, "keyLocation": f"{SITE_URL}/{INDEXNOW_KEY}.txt",
+                       "urlList": [f"{SITE_URL}{p}" for p in paths][:10000]}).encode()
+    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, method="POST",
+                                 headers={"Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            print(f"IndexNow: {len(paths)} URL(s) submitted (HTTP {r.status})")
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! IndexNow: {e}", file=sys.stderr)
+
+
 MAX_ARCHIVE_SHARE = 0.5  # refuse to archive more than half the live events in one run
 
 
@@ -655,6 +677,10 @@ def sync_events(merged, excluded, today, stamp):
     directus.upsert("teu_events", rows)
     directus.update_items("teu_events", archive)
     directus.update_singleton("teu_settings", {"feed_updated": stamp, "feed_count": len(merged)})
+    changed = [f"/events/{r['slug']}" for r in rows if r["id"] not in existing and r.get("slug")]
+    changed += [f"/events/{existing[a['id']]['slug']}" for a in archive if existing[a["id"]].get("slug")]
+    if changed:
+        indexnow(["/", "/sitemap.xml", *changed])
 
 
 def main():

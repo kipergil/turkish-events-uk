@@ -8,7 +8,7 @@ import { LegacyScripts } from "@/components/legacy-scripts";
 import {
   type SiteEvent, getEventBySlug, getRestaurants, getUpcomingEvents, nearbyRestaurants, todayLondon,
 } from "@/lib/data";
-import { breadcrumbJsonLd, clip, eventDescription, eventJsonLd, placeText, shortDate, spanDays, whenText } from "@/lib/seo";
+import { breadcrumbJsonLd, clip, eventDescription, eventJsonLd, placeText, shortDate, spanDays, titleDate, whenText } from "@/lib/seo";
 import { abs, OG_BASE } from "@/lib/site";
 
 export const revalidate = 900; // seconds
@@ -24,8 +24,10 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ev = await getEventBySlug((await params).slug);
   if (!ev) return { title: "Event not found", robots: { index: false } };
-  const when = ev.recurring ? "" : ` · ${shortDate(ev.start)}`;
-  const title = clip(`${ev.title}${when}`, 70);
+  // "Queer Meyhane · 23 Dec 2026, Hoxton": what, when (with the year) and where in one line.
+  const when = ev.recurring ? "" : ` · ${titleDate(ev.start)}`;
+  const area = !ev.online && ev.area && !ev.title.toLowerCase().includes(ev.area.toLowerCase()) ? `, ${ev.area}` : "";
+  const title = `${ev.title}${when}`.length + area.length <= 70 ? `${ev.title}${when}${area}` : clip(`${ev.title}${when}`, 70);
   const description = eventDescription(ev);
   const path = eventHref(ev);
   return {
@@ -81,6 +83,16 @@ function gcalLink(e: SiteEvent) {
   });
   return `https://calendar.google.com/calendar/render?${p}`;
 }
+/** Up to n upcoming events: same category first, then same area, then the soonest. */
+function relatedEvents(ev: SiteEvent, upcoming: SiteEvent[], n: number) {
+  const others = upcoming.filter((e) => e.id !== ev.id);
+  const picked: SiteEvent[] = [];
+  const add = (list: SiteEvent[]) => { for (const e of list) if (picked.length < n && !picked.includes(e)) picked.push(e); };
+  add(others.filter((e) => e.category === ev.category));
+  if (ev.area && !ev.online) add(others.filter((e) => e.area === ev.area));
+  add(others);
+  return picked;
+}
 const walk = (m: number) => Math.max(1, Math.round((m * 1.3) / 80));
 const distLabel = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
 
@@ -93,7 +105,7 @@ export default async function EventPage({ params }: Props) {
   const long = spanDays(ev) >= 2;
   const place = placeText(ev);
   const nearby = nearbyRestaurants(ev, restaurants);
-  const more = upcoming.filter((e) => e.id !== ev.id && e.category === ev.category).slice(0, ended ? 6 : 3);
+  const more = relatedEvents(ev, upcoming, 6);
   const pageUrl = abs(eventHref(ev));
   const showMap = hasPlace(ev) && ev.lat != null && ev.lng != null;
 
@@ -101,7 +113,7 @@ export default async function EventPage({ params }: Props) {
     <>
       <JsonLd
         data={[
-          eventJsonLd(ev, pageUrl),
+          eventJsonLd(ev, pageUrl, ended),
           breadcrumbJsonLd([{ name: "Events", path: "/" }, { name: ev.title, path: eventHref(ev) }]),
         ]}
       />
@@ -117,13 +129,19 @@ export default async function EventPage({ params }: Props) {
       </header>
 
       <main className="wrap event-page" id="content" tabIndex={-1}>
-        <p className="back"><a href="/">Back to all events</a></p>
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Events</a></li>
+            <li>{ev.category}</li>
+            <li aria-current="page">{ev.title}</li>
+          </ol>
+        </nav>
         <div id="eventRoot">
           {ended ? (
             <div className="ended-note" role="note">
               <strong>This event has ended or is no longer listed.</strong> We keep its page for reference.{" "}
               <a href="/">See what&apos;s on now</a>
-              {more.length ? <> or browse more {ev.category.toLowerCase()} events below.</> : "."}
+              {more.length ? <> or browse similar upcoming events below.</> : "."}
             </div>
           ) : null}
           <article className="event-detail" style={catStyle(ev.category)}>
@@ -223,12 +241,12 @@ export default async function EventPage({ params }: Props) {
 
           {more.length ? (
             <section className="event-section" aria-labelledby="moreTitle">
-              <h2 id="moreTitle">{ended ? "Coming up" : "More"} {ev.category.toLowerCase()} events</h2>
+              <h2 id="moreTitle">{ended ? "Coming up instead" : "More events like this"}</h2>
               <ul className="more-list">
                 {more.map((e) => (
                   <li style={catStyle(e.category)} key={e.id}>
                     <a href={eventHref(e)}>{e.title}</a>
-                    <span>{shortDate(e.start)}{e.venue ? `, ${e.venue}` : ""}</span>
+                    <span>{e.category} · {shortDate(e.start)}{e.venue ? `, ${e.venue}` : ""}</span>
                   </li>
                 ))}
               </ul>

@@ -588,6 +588,12 @@ main { padding-top: 8px; padding-bottom: 48px; outline: none; }
 .prose p { margin: 0 0 12px; }
 .prose a { color: var(--cobalt); font-weight: 600; }
 .back { margin: 20px 0 0; }
+.crumbs { margin: 20px 0 0; font-size: .875rem; color: var(--muted); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 0; }
+.crumbs li { min-width: 0; }
+.crumbs li + li::before { content: "›"; margin: 0 8px; color: var(--muted); }
+.crumbs a { color: var(--cobalt); font-weight: 600; }
+.crumbs [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40ch; display: inline-block; vertical-align: bottom; }
 .cat-list { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 20px; }
 .cat-list li { display: flex; align-items: center; gap: 10px; }
 .cat-list .dot { width: 10px; height: 10px; }

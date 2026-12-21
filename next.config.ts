@@ -1,11 +1,20 @@
 import type { NextConfig } from "next";
 
+// Once the site has its own domain (NEXT_PUBLIC_SITE_URL), the old vercel.app address redirects
+// there permanently, so Google moves every page's ranking over. Preview deployments are untouched.
+const VERCEL_HOST = "turkish-events-uk.vercel.app";
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+const toDomain = SITE && !SITE.includes(VERCEL_HOST)
+  ? [{ source: "/:path*", has: [{ type: "host" as const, value: VERCEL_HOST }], destination: `${SITE}/:path*`, permanent: true }]
+  : [];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
   // The old static pages, moved to clean URLs. Permanent, so search engines carry their ranking over.
   async redirects() {
     return [
+      ...toDomain,
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/explore.html", destination: "/explore", permanent: true },
       { source: "/restaurants.html", destination: "/restaurants", permanent: true },

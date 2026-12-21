@@ -63,6 +63,12 @@ The data is refreshed every morning, straight into Directus. The site picks it u
 - **06:47 London, scheduled Claude task:** follows [REFRESH.md](REFRESH.md). It runs the scraper, searches other sources (Yunus Emre Institute, Anglo-Turkish Society, community press, venues and more) for new events, adds them to the curated events, and re-runs the scraper.
 - **GitHub Actions** ([`.github/workflows/daily-scrape.yml`](.github/workflows/daily-scrape.yml)) can run the same scraper, but it is disabled: Eventbrite blocks requests from GitHub's servers (HTTP 429), so every run failed. Re-enable it under Actions → Daily events refresh → Enable workflow if that changes; it needs the `DIRECTUS_TOKEN` secret.
 
+## Search engines
+
+- Google reads `/sitemap.xml` (every event, including ended ones). The site is verified in Search Console.
+- Bing, Yandex and other IndexNow engines are told about new and archived event pages at the end of each refresh (`indexnow()` in `scripts/update_events.py`). The key is public by design and served at `/d4a81eb03d4823d2518942b507d682a1.txt`.
+- **Moving to a custom domain:** add the domain to the Vercel project, then set `NEXT_PUBLIC_SITE_URL` (Vercel) and `SITE_URL` (refresh task) to `https://<domain>` and redeploy. Canonical URLs, the sitemap and structured data switch to the new domain, and `turkish-events-uk.vercel.app` redirects there permanently (308). Then add the domain in Search Console and use its *Change of address* tool.
+
 ## Development
 
 ```bash
