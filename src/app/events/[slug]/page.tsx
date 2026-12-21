@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
-  CalIcon, DataBlob, ExtIcon, Styles, JsonLd, LEAFLET, LinkIcon, PinIcon, SiteFooter, SiteNav, SupportCard,
+  CalIcon, DataBlob, ExtIcon, Styles, JsonLd, LEAFLET, LEAFLET_CSS, LinkIcon, PinIcon, SiteFooter, SiteNav, SupportCard,
 } from "@/components/chrome";
 import { catStyle, eventHref } from "@/components/event-list";
 import { LegacyScripts } from "@/components/legacy-scripts";
@@ -125,7 +125,7 @@ export default async function EventPage({ params }: Props) {
           ]),
         ]}
       />
-      <Styles />
+      <Styles sheets={["/style.css", "/nav.css", ...(showMap ? LEAFLET_CSS : [])]} />
       <a className="skip" href="#content">Skip to content</a>
       <SiteNav active={null} />
       <header className="masthead masthead-slim">

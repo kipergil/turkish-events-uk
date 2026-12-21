@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { OG_BASE } from "@/lib/site";
-import { Styles, DataBlob, LEAFLET, LEAFLET_CLUSTER, SiteFooter, SiteNav } from "@/components/chrome";
+import { Styles, DataBlob, LEAFLET, LEAFLET_CLUSTER, LEAFLET_CSS, SiteFooter, SiteNav } from "@/components/chrome";
 import { LegacyScripts } from "@/components/legacy-scripts";
 import { getFeed, getRestaurants } from "@/lib/data";
 
@@ -17,7 +17,7 @@ export default async function ExplorePage() {
   const [feed, restaurants] = await Promise.all([getFeed(), getRestaurants()]);
   return (
     <>
-      <Styles />
+      <Styles sheets={["/style.css", "/nav.css", ...LEAFLET_CSS]} />
       <a className="skip" href="#bigMap">Skip to the map</a>
       <SiteNav active="explore" />
   <header className="masthead masthead-slim explore-head">

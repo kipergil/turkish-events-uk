@@ -959,3 +959,23 @@ h1.lede { font-weight: 400; font-variation-settings: normal; letter-spacing: nor
   .event-page:has(~ .ticket-bar), body:has(.ticket-bar) .site-foot { padding-bottom: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .ticket-bar { transition: none; } }
+
+/* ---------- home: quick links, picks, lighter media ---------- */
+.masthead .hub-pills { margin-top: 14px; }
+.masthead .hub-pills a { background: rgba(255,255,255,.14); color: #fff; }
+.masthead .hub-pills a:hover { background: #fff; color: var(--cobalt); }
+.masthead .lede strong { color: #fff; }
+.picks { margin: 22px 0 8px; }
+/* list rows and tiles show one picture on a tint of the category colour (the blurred copy stays on event pages) */
+.row-media.has-img, .tile-media.has-img { background: color-mix(in srgb, var(--c, var(--cobalt)) 16%, var(--sheet)); }
+
+/* the phone tab bar's styles live in nav.css (loaded on every page); the ticket bar sits above it */
+@media (max-width: 759px) { .ticket-bar { bottom: calc(64px + env(safe-area-inset-bottom)); } }
+/* server-rendered tiles (picks and "On now" before the script takes over) */
+.tile-body { display: grid; gap: 4px; padding: 12px 14px 14px; min-width: 0; }
+.tile-when { color: var(--muted); font-size: .875rem; }
+@media (max-width: 759px) {
+  .masthead .hub-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .masthead .hub-pills::-webkit-scrollbar { display: none; }
+  .masthead .hub-pills a { white-space: nowrap; flex: none; }
+}

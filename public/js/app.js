@@ -79,7 +79,7 @@
   async function load() {
     let feed = window.EVENTS_DATA;
     if (!feed) {
-      try { feed = await (await fetch("/data/events.json", { cache: "no-store" })).json(); } catch { feed = { events: [] }; }
+      try { feed = await (await fetch("/data/events.json")).json(); } catch { feed = { events: [] }; }
     }
     events = (feed.events || []).map(cleanEvent).filter((e) => (e.end || e.start) >= todayIso);
     if (feed.updated) {
@@ -213,7 +213,7 @@
   // Event image, or a placeholder in the category colour with its icon. Broken images swap to the
   // placeholder too (see the error listener below).
   const media = (e, cls) => e.image
-    ? `<span class="${cls} has-img"><img class="ev-bg" src="${esc(e.image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><img class="ev-img" src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cat="${esc(e.category)}"></span>`
+    ? `<span class="${cls} has-img"><img class="ev-img" src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cat="${esc(e.category)}"></span>`
     : `<span class="${cls} ph" style="--c: ${cvar(e.category)}">${window.CAT_ICON ? window.CAT_ICON(e.category) : ""}</span>`;
 
   const EXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg>';
@@ -462,6 +462,20 @@
       <div class="pop-list">${items}</div>`;
   }
 
+  // Leaflet (scripts and styles) loads the first time someone opens the map, not with the page.
+  let leafletTried = false;
+  const LEAFLET = {
+    css: ["https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css"],
+    js: ["https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js", "/js/locate.js"],
+  };
+  const addScript = (src) => new Promise((ok) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ok; document.body.appendChild(s); });
+  async function loadLeaflet() {
+    leafletTried = true;
+    for (const href of LEAFLET.css) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); }
+    for (const src of LEAFLET.js) await addScript(src);
+  }
   function renderMap() {
     const list = visible();
     const placed = list.filter((e) => !e.online && e.lat != null && e.lng != null);
@@ -472,6 +486,7 @@
     if (unplaced) off.push(`${unplaced} without a confirmed venue`);
     $("#mapNote").textContent = `${placed.length} event${placed.length === 1 ? "" : "s"} on the map.` +
       (off.length ? ` ${off.join(" and ")} ${online + unplaced === 1 ? "is" : "are"} in the list view.` : "");
+    if (!window.L && !leafletTried) { $("#mapNote").textContent = "Loading the map…"; loadLeaflet().then(() => { if (state.view === "map") renderMap(); }); return; }
     if (!window.L) { $("#map").innerHTML = '<div class="empty"><strong>The map didn\'t load</strong>Check your connection, or use the list view.</div>'; return; }
     initMap();
     map.invalidateSize();

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Styles, DataBlob, IgCard, IgIcon, CupIcon, JsonLd, LEAFLET, LEAFLET_CLUSTER, SiteFooter, SiteNav, SupportCard } from "@/components/chrome";
-import { EventList } from "@/components/event-list";
-import { BrowseLinks } from "@/components/hub";
-import { getBrowseData } from "@/lib/hubs";
+import { Styles, IgCard, IgIcon, CupIcon, JsonLd, SiteFooter, SiteNav, SupportCard } from "@/components/chrome";
+import { EventList, catStyle, eventHref } from "@/components/event-list";
+import { BrowseLinks, LinkPills } from "@/components/hub";
+import { type SiteEvent } from "@/lib/data";
+import { categoryHref, getBrowseData } from "@/lib/hubs";
+import { shortDate } from "@/lib/seo";
 import { LegacyScripts } from "@/components/legacy-scripts";
-import { getFeed, getUpcomingEvents, todayLondon } from "@/lib/data";
+import { getUpcomingEvents, todayLondon } from "@/lib/data";
 import { eventListJsonLd, siteJsonLd } from "@/lib/seo";
 import { INSTAGRAM_URL, KOFI_URL, OG_BASE } from "@/lib/site";
 
@@ -23,8 +25,28 @@ export const metadata: Metadata = {
   },
 };
 
+const BIG = ["Music", "Festival", "Theatre & comedy", "Exhibition", "Party", "Food & drink"];
+
+/** "Don't miss": up to 4 pictured events in the next 6 weeks, headline types first, one per type. */
+function picks(events: SiteEvent[], today: string) {
+  const until = new Date(`${today}T12:00:00Z`);
+  until.setUTCDate(until.getUTCDate() + 42);
+  const end = until.toISOString().slice(0, 10);
+  const pool = events
+    .filter((e) => e.image && !e.recurring && e.start >= today && e.start <= end)
+    .sort((a, b) => (BIG.indexOf(a.category) + 1 || 99) - (BIG.indexOf(b.category) + 1 || 99) || a.start.localeCompare(b.start));
+  const seen = new Set<string>();
+  return pool.filter((e) => !seen.has(e.category) && seen.add(e.category)).slice(0, 4).sort((a, b) => a.start.localeCompare(b.start));
+}
+
 export default async function Home() {
-  const [events, feed, browse] = await Promise.all([getUpcomingEvents(), getFeed(), getBrowseData()]);
+  const [events, browse] = await Promise.all([getUpcomingEvents(), getBrowseData()]);
+  const today = todayLondon();
+  const featured = picks(events, today);
+  const topCats = [...new Set(events.map((e) => e.category))]
+    .map((c) => ({ c, n: events.filter((e) => e.category === c).length }))
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 4);
   return (
     <>
       <JsonLd data={[...siteJsonLd(), eventListJsonLd(events)]} />
@@ -35,8 +57,19 @@ export default async function Home() {
       <header className="masthead">
         <div className="lattice" aria-hidden="true" />
         <div className="wrap masthead-inner">
-          <h1>Turkish Events UK</h1>
-          <p className="lede">The daily feed of Turkish events across the UK, currently covering London: concerts, club nights, talks, workshops, film, theatre, sport, festivals, exhibitions and community gatherings, refreshed every morning.</p>
+          <h1>Turkish events in London</h1>
+          <p className="lede">
+            <strong>{events.length} upcoming, {browse.windowCounts["this-week"] ?? 0} this week.</strong> Concerts, club nights, meyhane, talks, workshops, film, theatre, football, festivals and community gatherings, refreshed every morning by Turkish Events UK.
+          </p>
+          <LinkPills
+            label="Quick links"
+            links={[
+              { label: "Today", href: "/whats-on/today", count: browse.windowCounts.today },
+              { label: "This weekend", href: "/whats-on/this-weekend", count: browse.windowCounts["this-weekend"] },
+              ...topCats.map(({ c, n }) => ({ label: c, href: categoryHref(c), count: n })),
+              { label: "North London", href: "/london/north" },
+            ]}
+          />
           <div className="masthead-meta">
             <p className="updated" id="updated"></p>
             <a className="support-link advent-link" href="/advent">🎄 Advent calendar</a>
@@ -90,11 +123,30 @@ export default async function Home() {
   </div>
 
   <main className="wrap" id="results" tabIndex={-1}>
+    {featured.length ? (
+      <section className="strip picks" aria-labelledby="picksTitle">
+        <div className="strip-head">
+          <h2 className="section-title" id="picksTitle">Don&apos;t miss</h2>
+          <p className="section-note">Headline events in the next few weeks</p>
+        </div>
+        <div className="tiles">
+          {featured.map((e) => (
+            <a className="tile" style={catStyle(e.category)} href={eventHref(e)} key={e.id}>
+              <span className="tile-media has-img"><img className="ev-img" src={e.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /></span>
+              <span className="tile-body">
+                <span className="tile-title">{e.title}</span>
+                <span className="tile-when">{shortDate(e.start)}{e.venue ? ` · ${e.venue}` : ""}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ) : null}
     <div className="results-head">
       <h2 id="headline" aria-live="polite">{events.length} upcoming Turkish events in London</h2>
       <p id="subline"></p>
     </div>
-    <section id="listView"><EventList events={events} today={todayLondon()} /></section>
+    <section id="listView"><EventList events={events} today={today} /></section>
     <section id="calView" hidden>
       <div className="cal-head">
         <h2 id="monthLabel"></h2>
@@ -123,8 +175,7 @@ export default async function Home() {
         Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors. Click an event title or <strong>View</strong> for its details page, then use <strong>Tickets and booking</strong> to check the organiser&apos;s page before you go or buy tickets.
       </SiteFooter>
 
-      <DataBlob data={{ events: feed }} />
-      <LegacyScripts src={[...LEAFLET, LEAFLET_CLUSTER, "/js/icons.js", "/js/locate.js", "/js/app.js"]} />
+      <LegacyScripts src={["/js/icons.js", "/js/app.js"]} />
     </>
   );
 }
