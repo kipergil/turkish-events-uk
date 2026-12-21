@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${ev.title}${when}`.length + area.length <= 70 ? `${ev.title}${when}${area}` : clip(`${ev.title}${when}`, 70);
   const description = eventDescription(ev);
   const path = eventHref(ev);
+  // A 1200x630 card per event (opengraph-image.tsx): the events' own images come in all shapes.
+  const card = { url: `${path}/opengraph-image`, width: 1200, height: 630, alt: ev.title };
   return {
     title,
     description,
@@ -40,9 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: path,
       title: ev.title,
       description,
-      ...(ev.image ? { images: [{ url: ev.image, alt: ev.title }] } : {}),
+      images: [card],
     },
-    twitter: { card: "summary_large_image", title: ev.title, description },
+    twitter: { card: "summary_large_image", title: ev.title, description, images: [card] },
   };
 }
 
@@ -151,68 +153,86 @@ export default async function EventPage({ params }: Props) {
               {more.length ? <> or browse similar upcoming events below.</> : "."}
             </div>
           ) : null}
-          <article className="event-detail" style={catStyle(ev.category)}>
-            {ev.image ? (
-              <span className="hero-media has-img">
-                <img className="ev-bg" src={ev.image} alt="" aria-hidden="true" decoding="async" referrerPolicy="no-referrer" />
-                <img className="ev-img" src={ev.image} alt={ev.title} decoding="async" referrerPolicy="no-referrer" fetchPriority="high" />
-              </span>
-            ) : (
-              <span className="hero-media ph" data-cat={ev.category} />
-            )}
-            <p className="ev-tag cat"><span className="dot" aria-hidden="true" />{ev.category}</p>
-            <h1 className="event-title">{ev.title}</h1>
-            <dl className="event-facts">
-              <div>
-                <dt>When</dt>
-                <dd>
-                  <time dateTime={ev.start}>{whenText(ev)}</time>
-                  {long && !ev.recurring && !ended && ev.start <= today ? " (on now)" : ""}
-                </dd>
-              </div>
-              {ev.duration ? <div><dt>Duration</dt><dd>{ev.duration}</dd></div> : null}
-              {ev.price ? <div><dt>Price</dt><dd>{ev.price}</dd></div> : null}
-              {ev.language ? <div><dt>Language</dt><dd>{ev.language}</dd></div> : null}
-              <div>
-                <dt>Where</dt>
-                <dd>{hasPlace(ev) ? <a href={mapsSearch(venueQuery(ev))} target="_blank" rel="noopener">{place}</a> : place}</dd>
-              </div>
-              {ev.source ? <div><dt>Listed by</dt><dd>{ev.source}</dd></div> : null}
-            </dl>
-            <div className="ev-actions event-actions">
-              {!ended ? (
-                <a className="act" href={gcalLink(ev)} target="_blank" rel="noopener">
-                  <CalIcon /><span className="long">Add to calendar</span><span className="short" aria-hidden="true">Calendar</span>
-                </a>
-              ) : null}
-              {hasPlace(ev) ? (
-                <a className="act" href={mapsSearch(venueQuery(ev))} target="_blank" rel="noopener">
-                  <PinIcon /><span className="long">Venue on map</span><span className="short" aria-hidden="true">Map</span>
-                </a>
-              ) : null}
-              <button type="button" className="act" id="copyLink">
-                <LinkIcon /><span className="long">Copy link</span><span className="short" aria-hidden="true">Link</span>
-              </button>
+          <article className="event-detail event-layout" style={catStyle(ev.category)}>
+            <div className="event-head">
+              {ev.image ? (
+                <span className="hero-media has-img">
+                  <img className="ev-bg" src={ev.image} alt="" aria-hidden="true" decoding="async" referrerPolicy="no-referrer" />
+                  <img className="ev-img" src={ev.image} alt={ev.title} decoding="async" referrerPolicy="no-referrer" fetchPriority="high" />
+                </span>
+              ) : (
+                <span className="hero-media ph" data-cat={ev.category} />
+              )}
+              <p className="ev-tag cat"><a href={categoryHref(ev.category)}><span className="dot" aria-hidden="true" />{ev.category}</a></p>
+              <h1 className="event-title">{ev.title}</h1>
             </div>
-            <p className="copy-status" id="copyStatus" role="status"></p>
-            {ev.url && !ended ? (
-              <div className="origin-cta">
-                <a className="origin-btn" href={withUtm(ev.url)} target="_blank" rel="noopener">Open original event<ExtIcon /></a>
-                <p>Tickets, booking and the latest details are on {hostOf(ev.url)}. Opens in a new tab.</p>
-              </div>
-            ) : null}
-            {ev.summary && ev.summary.trim().toLowerCase() !== ev.title.trim().toLowerCase() ? (
-              <div className="event-desc">
-                <h2>About this event</h2>
-                <p>{ev.summary}</p>
+
+            <aside className="event-card" aria-label="Event details">
+              <dl className="event-facts">
+                <div>
+                  <dt>When</dt>
+                  <dd>
+                    <time dateTime={ev.start}>{whenText(ev)}</time>
+                    {long && !ev.recurring && !ended && ev.start <= today ? " (on now)" : ""}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Where</dt>
+                  <dd>{hasPlace(ev) ? <a href={mapsSearch(venueQuery(ev))} target="_blank" rel="noopener">{place}</a> : place}</dd>
+                </div>
+                {ev.price ? <div><dt>Price</dt><dd>{ev.price}</dd></div> : null}
+                {ev.duration ? <div><dt>Duration</dt><dd>{ev.duration}</dd></div> : null}
+                {ev.language ? <div><dt>Language</dt><dd>{ev.language}</dd></div> : null}
+                {ev.source ? <div><dt>Listed by</dt><dd>{ev.source}</dd></div> : null}
+              </dl>
+              {ev.url && !ended ? (
+                <div className="origin-cta" id="ticketCta">
+                  <a className="origin-btn" href={withUtm(ev.url)} target="_blank" rel="noopener">Tickets and booking<ExtIcon /></a>
+                  <p>On {hostOf(ev.url)}, which has the latest details. Opens in a new tab.</p>
+                </div>
+              ) : null}
+              <div className="ev-actions event-actions">
                 {!ended ? (
-                  <p className="event-check">Details can change. Check the organiser&apos;s page with <strong>Open original event</strong> before you go or buy tickets.</p>
-                ) : ev.url ? (
-                  <p className="event-check">Original listing: <a href={ev.url} target="_blank" rel="noopener nofollow">{hostOf(ev.url)}</a> (it may no longer be online).</p>
+                  <a className="act" href={gcalLink(ev)} target="_blank" rel="noopener">
+                    <CalIcon /><span className="long">Add to calendar</span><span className="short" aria-hidden="true">Calendar</span>
+                  </a>
                 ) : null}
+                {hasPlace(ev) ? (
+                  <a className="act" href={mapsSearch(venueQuery(ev))} target="_blank" rel="noopener">
+                    <PinIcon /><span className="long">Venue on map</span><span className="short" aria-hidden="true">Map</span>
+                  </a>
+                ) : null}
+                <button type="button" className="act" id="copyLink">
+                  <LinkIcon /><span className="long">Copy link</span><span className="short" aria-hidden="true">Link</span>
+                </button>
               </div>
-            ) : null}
+              <p className="copy-status" id="copyStatus" role="status"></p>
+            </aside>
+
+            <div className="event-body">
+              {ev.summary && ev.summary.trim().toLowerCase() !== ev.title.trim().toLowerCase() ? (
+                <div className="event-desc">
+                  <h2>About this event</h2>
+                  <p>{ev.summary}</p>
+                  {!ended ? (
+                    <p className="event-check">Details can change. Check the organiser&apos;s page with <strong>Tickets and booking</strong> before you go or buy tickets.</p>
+                  ) : ev.url ? (
+                    <p className="event-check">Original listing: <a href={ev.url} target="_blank" rel="noopener nofollow">{hostOf(ev.url)}</a> (it may no longer be online).</p>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
           </article>
+
+          {ev.url && !ended ? (
+            <div className="ticket-bar" aria-hidden="true">
+              <span className="ticket-bar-when">
+                <b>{ev.recurring ? "Any day" : long ? `Until ${shortDate(ev.end)}` : shortDate(ev.start)}</b>
+                {ev.price ? <span>{clip(ev.price, 28)}</span> : ev.time ? <span>{ev.time}</span> : null}
+              </span>
+              <a className="origin-btn" href={withUtm(ev.url)} target="_blank" rel="noopener" tabIndex={-1}>Tickets<ExtIcon /></a>
+            </div>
+          ) : null}
 
           {showMap ? (
             <section className="event-section" aria-labelledby="mapTitle">
@@ -272,7 +292,7 @@ export default async function EventPage({ params }: Props) {
       </main>
 
       <SiteFooter active={null}>
-        Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors, so always check the organiser&apos;s page before you go or buy tickets: use <strong>Open original event</strong>.
+        Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors, so always check the organiser&apos;s page before you go or buy tickets: use <strong>Tickets and booking</strong>.
       </SiteFooter>
 
       <DataBlob

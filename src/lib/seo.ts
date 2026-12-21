@@ -1,5 +1,5 @@
 import type { Restaurant, SiteEvent } from "@/lib/data";
-import { INSTAGRAM_URL, KOFI_URL, OG_IMAGE, SITE_NAME, SITE_URL, abs } from "@/lib/site";
+import { INSTAGRAM_URL, KOFI_URL, SITE_NAME, SITE_URL, abs } from "@/lib/site";
 
 // ---------- dates ----------
 const parse = (s: string) => {
@@ -105,7 +105,8 @@ export function eventJsonLd(ev: SiteEvent, pageUrl: string, ended = false) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: ev.online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
     location,
-    image: [ev.image || abs(OG_IMAGE.url)],
+    // The event's own picture first, then its 1200x630 card (Google prefers several sizes).
+    image: [...(ev.image ? [ev.image] : []), abs(`/events/${ev.slug}/opengraph-image`)],
     url: pageUrl,
     ...(ev.language ? { inLanguage: ev.language } : {}),
     ...(ev.url

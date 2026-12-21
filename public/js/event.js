@@ -69,3 +69,12 @@
     if (pts.length > 1) map.fitBounds(pts, { padding: [36, 36], maxZoom: 16 });
   }
 })();
+
+// Phones: a ticket bar slides up once the main "Tickets and booking" button is out of view.
+(() => {
+  const bar = document.querySelector(".ticket-bar");
+  const cta = document.getElementById("ticketCta");
+  if (!bar || !cta || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e]) => bar.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0))
+    .observe(cta);
+})();
