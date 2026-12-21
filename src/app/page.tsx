@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Styles, DataBlob, IgCard, IgIcon, CupIcon, JsonLd, LEAFLET, LEAFLET_CLUSTER, SiteFooter, SiteNav, SupportCard } from "@/components/chrome";
 import { EventList } from "@/components/event-list";
+import { BrowseLinks } from "@/components/hub";
+import { getBrowseData } from "@/lib/hubs";
 import { LegacyScripts } from "@/components/legacy-scripts";
 import { getFeed, getUpcomingEvents, todayLondon } from "@/lib/data";
 import { eventListJsonLd, siteJsonLd } from "@/lib/seo";
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [events, feed] = await Promise.all([getUpcomingEvents(), getFeed()]);
+  const [events, feed, browse] = await Promise.all([getUpcomingEvents(), getFeed(), getBrowseData()]);
   return (
     <>
       <JsonLd data={[...siteJsonLd(), eventListJsonLd(events)]} />
@@ -108,6 +110,10 @@ export default async function Home() {
     <section id="mapView" hidden>
       <p id="mapNote" className="map-note"></p>
       <div id="map" role="region" aria-label="Map of events"></div>
+    </section>
+    <section className="event-section home-browse" aria-labelledby="browseTitle">
+      <h2 id="browseTitle">Browse Turkish events in London</h2>
+      <BrowseLinks {...browse} />
     </section>
     <SupportCard />
     <IgCard />

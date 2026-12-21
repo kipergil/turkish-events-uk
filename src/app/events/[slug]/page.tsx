@@ -10,6 +10,7 @@ import {
 } from "@/lib/data";
 import { breadcrumbJsonLd, clip, eventDescription, eventJsonLd, placeText, shortDate, spanDays, titleDate, whenText } from "@/lib/seo";
 import { abs, OG_BASE } from "@/lib/site";
+import { categoryHref, regionOf } from "@/lib/hubs";
 
 export const revalidate = 900; // seconds
 export const dynamicParams = true; // archived events are rendered on first visit, then cached
@@ -106,6 +107,7 @@ export default async function EventPage({ params }: Props) {
   const place = placeText(ev);
   const nearby = nearbyRestaurants(ev, restaurants);
   const more = relatedEvents(ev, upcoming, 6);
+  const region = regionOf(ev);
   const pageUrl = abs(eventHref(ev));
   const showMap = hasPlace(ev) && ev.lat != null && ev.lng != null;
 
@@ -114,7 +116,11 @@ export default async function EventPage({ params }: Props) {
       <JsonLd
         data={[
           eventJsonLd(ev, pageUrl, ended),
-          breadcrumbJsonLd([{ name: "Events", path: "/" }, { name: ev.title, path: eventHref(ev) }]),
+          breadcrumbJsonLd([
+            { name: "Events", path: "/events" },
+            { name: ev.category, path: categoryHref(ev.category) },
+            { name: ev.title, path: eventHref(ev) },
+          ]),
         ]}
       />
       <Styles />
@@ -131,8 +137,9 @@ export default async function EventPage({ params }: Props) {
       <main className="wrap event-page" id="content" tabIndex={-1}>
         <nav className="crumbs" aria-label="Breadcrumb">
           <ol>
-            <li><a href="/">Events</a></li>
-            <li>{ev.category}</li>
+            <li><a href="/events">Events</a></li>
+            <li><a href={categoryHref(ev.category)}>{ev.category}</a></li>
+            {region ? <li><a href={`/london/${region.slug}`}>{region.name}</a></li> : null}
             <li aria-current="page">{ev.title}</li>
           </ol>
         </nav>
@@ -242,6 +249,11 @@ export default async function EventPage({ params }: Props) {
           {more.length ? (
             <section className="event-section" aria-labelledby="moreTitle">
               <h2 id="moreTitle">{ended ? "Coming up instead" : "More events like this"}</h2>
+              <p className="section-note">
+                More in <a href={categoryHref(ev.category)}>{ev.category.toLowerCase()}</a>
+                {region ? <>, <a href={`/london/${region.slug}`}>{region.name}</a></> : null}
+                {" "}or <a href="/whats-on/this-weekend">this weekend</a>.
+              </p>
               <ul className="more-list">
                 {more.map((e) => (
                   <li style={catStyle(e.category)} key={e.id}>

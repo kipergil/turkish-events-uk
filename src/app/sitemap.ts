@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSitemapEvents, getSettings, todayLondon } from "@/lib/data";
 import { abs } from "@/lib/site";
+import { CATEGORIES, REGIONS, WHEN, getBrowseData, regionOf } from "@/lib/hubs";
 
 export const revalidate = 900; // seconds
 
@@ -28,5 +29,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: upcoming ? 0.8 : 0.3,
     };
   });
-  return [...fixed, ...eventPages];
+  const { months, upcoming, past } = await getBrowseData();
+  const all = [...upcoming, ...past];
+  const hub = (path: string, priority: number, changeFrequency: "daily" | "monthly" = "daily") =>
+    ({ url: abs(path), lastModified: feedUpdated, changeFrequency, priority });
+  const hubs: MetadataRoute.Sitemap = [
+    hub("/events", 0.8),
+    ...WHEN.map((w) => hub(`/whats-on/${w.slug}`, 0.8)),
+    // Only landing pages with something on them (empty ones are noindex).
+    ...CATEGORIES.filter((c) => all.some((e) => e.category === c.name)).map((c) => hub(`/category/${c.slug}`, 0.7)),
+    ...REGIONS.filter((r) => all.some((e) => regionOf(e)?.slug === r.slug)).map((r) => hub(`/london/${r.slug}`, 0.7)),
+    hub("/archive", 0.4, "monthly"),
+    ...months.map((m) => ({ url: abs(`/archive/${m}`), changeFrequency: "monthly" as const, priority: 0.3 })),
+  ];
+  return [...fixed, ...hubs, ...eventPages];
 }
