@@ -5,8 +5,8 @@ name: Instagram posts
 
 on:
   schedule:
-    - cron: "23 10 * * *" # 10:23 UTC
-    - cron: "23 17 * * *" # 17:23 UTC
+    - cron: "23 08 * * *" # 10:23 UTC
+    - cron: "23 18 * * *" # 17:23 UTC
   workflow_dispatch:
     inputs:
       count:
