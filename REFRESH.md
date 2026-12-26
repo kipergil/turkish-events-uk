@@ -31,6 +31,7 @@ Work through every group below. Within a group, check the sources that are most 
 ### Culture and learning
 
 - Yunus Emre Institute London: yeelondon.org.uk, and its Eventbrite organiser page
+- SOFOS: sofos.com.tr, for Turkish-language museum tours and talks in London (see Tours below)
 - Anglo-Turkish Society: angloturkishsociety.org.uk
 - Cornucopia "What's on": cornucopia.net/events
 - LSE Contemporary Turkish Studies: lse.ac.uk/contemporary-turkish-studies
@@ -78,6 +79,7 @@ Turkish tours that run on any day rather than on one date. Examples: London city
   - Withlocals, GetYourGuide, Viator, Civitatis, ToursByLocals and Airbnb Experiences: search "Turkish" plus "London".
   - Guide London (Blue Badge guides who speak Turkish).
   - Halal Tourism Britain / Muslim History Tours ("Ottomans in Britain").
+  - SOFOS (sofos.com.tr, *SofoslaGez* tours and *SofoslaOgren* talks): Turkish-language museum and art tours in London on fixed dates, e.g. with art historian Feride Bozcu (her guide page: sofos.com.tr/SofoslaGez/Tour/GuideList/01969115-6970-76b6-a1a9-c8683ca9747a). List only London visits (not packages departing from Turkey) as dated `Tour` events with `"source": "SOFOS"`.
   - Open House and Open City programmes.
   - Turkish-language travel sites: search "Türkçe rehberli Londra turu".
 - **How to save one:** add it to `/tmp/teu/curated.json` with `"recurring": true` and `"checked": "YYYY-MM-DD"` (today), instead of fixed dates. The script shows it from today for the next 30 days.
