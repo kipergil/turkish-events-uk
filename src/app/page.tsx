@@ -73,7 +73,6 @@ export default async function Home() {
           <div className="masthead-meta">
             <p className="updated" id="updated"></p>
             <a className="support-link" href="/tr" hrefLang="tr" lang="tr">Türkçe</a>
-            <a className="support-link advent-link" href="/advent">🎄 Advent calendar</a>
             <a className="support-link" href={KOFI_URL} target="_blank" rel="noopener"><CupIcon />Support on Ko-fi</a>
             <a className="support-link ig-link" href={INSTAGRAM_URL} target="_blank" rel="noopener"><IgIcon />Follow @turkish.events.uk</a>
           </div>
