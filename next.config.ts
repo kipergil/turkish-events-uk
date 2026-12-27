@@ -11,6 +11,13 @@ const toDomain = SITE && !SITE.includes(VERCEL_HOST)
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
+  // The advent calendar stays online but hidden from search engines (also set in the page's metadata).
+  async headers() {
+    return [
+      { source: "/advent", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/js/advent.js", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
+  },
   // The old static pages, moved to clean URLs. Permanent, so search engines carry their ranking over.
   async redirects() {
     return [

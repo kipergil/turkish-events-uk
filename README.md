@@ -34,7 +34,7 @@ The daily feed of Turkish events across the UK, currently covering London, refre
 
 | Path | What it is |
 | --- | --- |
-| `src/app/` | The pages: `/`, `/events/[slug]`, `/explore`, `/restaurants`, `/advent`, `/about`, `sitemap.xml`, `robots.txt`, and the `/data/events.json` and `/data/restaurants.json` feeds |
+| `src/app/` | The pages: `/`, `/events/[slug]`, `/explore`, `/restaurants`, `/advent` (hidden: noindex, not linked), `/about`, `sitemap.xml`, `robots.txt`, and the `/data/events.json` and `/data/restaurants.json` feeds |
 | `src/lib/` | Directus client, data loading and SEO helpers |
 | `public/` | CSS, images and the browser scripts in `public/js/` |
 | `scripts/update_events.py` | Scrapes Eventbrite, fixtures and Londra Kültür Kulübü, filters for Turkish events, merges curated events, geocodes by postcode and syncs `teu_events` |
