@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: abs("/restaurants"), lastModified: settings.restaurants_updated ? new Date(settings.restaurants_updated) : feedUpdated, changeFrequency: "weekly", priority: 0.7 },
     { url: abs("/advent"), changeFrequency: "yearly", priority: 0.4 },
     { url: abs("/about"), changeFrequency: "monthly", priority: 0.3 },
+    { url: abs("/advertise"), changeFrequency: "monthly", priority: 0.3 },
   ];
   const eventPages: MetadataRoute.Sitemap = events.map((e) => {
     const upcoming = e.status === "published" && (e.end || e.start) >= today;

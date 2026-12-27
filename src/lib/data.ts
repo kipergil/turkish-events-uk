@@ -2,8 +2,17 @@ import "server-only";
 import { cache } from "react";
 import { readItems, readSingleton } from "@directus/sdk";
 import { directus } from "@/lib/directus";
+import { applySponsors, getSponsorships } from "@/lib/sponsors";
 
 export type EventStatus = "published" | "archived" | "hidden";
+
+/** A sponsored (format 1, with an optional reader offer: format 7) or community (format 12) slot. */
+export interface Sponsor {
+  kind: "featured" | "community";
+  offer?: string;
+  code?: string;
+  until?: string;
+}
 
 /** An event as the site and its browser scripts use it (same shape as the old data/events.json). */
 export interface SiteEvent {
@@ -33,6 +42,7 @@ export interface SiteEvent {
   language?: string;
   updated?: string | null;
   archivedAt?: string | null;
+  sponsor?: Sponsor;
 }
 
 export interface Restaurant {
@@ -142,7 +152,7 @@ export const getUpcomingEvents = cache(async (): Promise<SiteEvent[]> => {
       limit: -1,
     }),
   );
-  return rows.map(toEvent).sort(sortEvents);
+  return applySponsors(rows.map(toEvent).sort(sortEvents), await getSponsorships(today));
 });
 
 /** One event page: published or archived (archived pages stay up, marked as ended). */
@@ -154,7 +164,15 @@ export const getEventBySlug = cache(async (slug: string): Promise<SiteEvent | nu
       limit: 1,
     }),
   );
-  return rows[0] ? toEvent(rows[0]) : null;
+  if (!rows[0]) return null;
+  const ev = toEvent(rows[0]);
+  const today = todayLondon();
+  if (ev.status === "published" && ev.end >= today) {
+    const s = (await getSponsorships(today)).get(ev.id);
+    // Same one-per-day rule as the lists: only show it if the lists show it.
+    if (s && (await getUpcomingEvents()).find((e) => e.id === ev.id)?.sponsor) ev.sponsor = s;
+  }
+  return ev;
 });
 
 /** Events that have ended (archived, or past their end date), newest first. Their pages stay up;

@@ -161,6 +161,7 @@ export function SiteFooter({ active, children, lang = "en" }: { active: NavKey; 
             <h2>{tr ? "Bu site" : "This site"}</h2>
             <ul>
               <li><a href="/about" {...cur(active === "about")}>{tr ? "Hakkında (İngilizce)" : "About and how to use it"}</a></li>
+              <li><a href="/advertise">{tr ? "Reklam ve sponsorluk" : "Advertise and sponsor"}</a></li>
               <li><a href={KOFI_URL} target="_blank" rel="noopener">{tr ? "Ko-fi'de destek ol" : "Support on Ko-fi"}</a></li>
               <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram @turkish.events.uk</a></li>
             </ul>
