@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="alternate" type="application/json" href="/data/events.json" title="Events feed (JSON)" />
         <script async src="https://umami-kips-u25134.vm.elestio.app/script.js" data-website-id="ad96eba0-dabf-4c5b-87c1-26567e4b8c0e" data-domains="www.turkish-events-uk.xyz,turkish-events-uk.xyz,turkish-events-uk.vercel.app" />
         <script defer src="/js/sponsor.js" />
+        <script defer src="/js/track.js" />
         <script defer src="https://kipergil.github.io/feedback/feedback.js?v=1" data-endpoint="https://directus-kips-u25134.vm.elestio.app" data-app="Turkish Events UK" data-position="left" />
       </head>
       {/* Pages may add a class to <body> before first paint (the advent calendar does). */}
