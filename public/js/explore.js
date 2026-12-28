@@ -73,6 +73,7 @@
     return;
   }
   const map = L.map("bigMap", { scrollWheelZoom: true, zoomControl: false, zoomSnap: 0.5 }).setView([51.507, -0.128], 11);
+  if (window.teuPins) teuPins(map);
   L.control.zoom({ position: "topright" }).addTo(map);
   if (window.addLocateControl) addLocateControl(map, "topright");
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {

@@ -6,6 +6,7 @@ import { type SiteEvent } from "@/lib/data";
 import { categoryHref, getBrowseData } from "@/lib/hubs";
 import { shortDate } from "@/lib/seo";
 import { LegacyScripts } from "@/components/legacy-scripts";
+import { getDontMiss } from "@/lib/sponsors";
 import { getUpcomingEvents, todayLondon } from "@/lib/data";
 import { eventListJsonLd, siteJsonLd } from "@/lib/seo";
 import { INSTAGRAM_URL, KOFI_URL, OG_BASE } from "@/lib/site";
@@ -28,21 +29,24 @@ export const metadata: Metadata = {
 const BIG = ["Music", "Festival", "Theatre & comedy", "Exhibition", "Party", "Food & drink"];
 
 /** "Don't miss": up to 4 pictured events in the next 6 weeks, headline types first, one per type. */
-function picks(events: SiteEvent[], today: string) {
+function picks(events: SiteEvent[], today: string, booked: string[] = []): (SiteEvent & { dontMiss?: boolean })[] {
   const until = new Date(`${today}T12:00:00Z`);
   until.setUTCDate(until.getUTCDate() + 42);
   const end = until.toISOString().slice(0, 10);
   const pool = events
     .filter((e) => e.image && !e.recurring && e.start >= today && e.start <= end)
     .sort((a, b) => (BIG.indexOf(a.category) + 1 || 99) - (BIG.indexOf(b.category) + 1 || 99) || a.start.localeCompare(b.start));
+  // Format 2: at most one sponsored card, always first; the other three stay editorial.
+  const paid = booked.map((id) => events.find((e) => e.id === id && e.image && e.start <= end)).find(Boolean);
   const seen = new Set<string>();
-  return pool.filter((e) => !seen.has(e.category) && seen.add(e.category)).slice(0, 4).sort((a, b) => a.start.localeCompare(b.start));
+  const editorial = pool.filter((e) => e.id !== paid?.id && !seen.has(e.category) && seen.add(e.category)).slice(0, paid ? 3 : 4).sort((a, b) => a.start.localeCompare(b.start));
+  return paid ? [{ ...paid, dontMiss: true }, ...editorial] : editorial;
 }
 
 export default async function Home() {
   const [events, browse] = await Promise.all([getUpcomingEvents(), getBrowseData()]);
   const today = todayLondon();
-  const featured = picks(events, today);
+  const featured = picks(events, today, await getDontMiss(today));
   const topCats = [...new Set(events.map((e) => e.category))]
     .map((c) => ({ c, n: events.filter((e) => e.category === c).length }))
     .sort((a, b) => b.n - a.n)
@@ -131,9 +135,11 @@ export default async function Home() {
         </div>
         <div className="tiles">
           {featured.map((e) => (
-            <a className="tile" style={catStyle(e.category)} href={eventHref(e)} key={e.id}>
+            <a className={`tile${e.dontMiss ? " sp" : ""}`} style={catStyle(e.category)} href={eventHref(e)} key={e.id}
+              {...(e.dontMiss ? { "data-sponsor": "dontmiss", "data-sponsor-id": e.id } : {})}>
               <span className="tile-media has-img"><img className="ev-img" src={e.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /></span>
               <span className="tile-body">
+                {e.dontMiss ? <span className="sp-tag"><span aria-hidden="true">★</span>Sponsored</span> : null}
                 <span className="tile-title">{e.title}</span>
                 <span className="tile-when">{shortDate(e.start)}{e.venue ? ` · ${e.venue}` : ""}</span>
               </span>
@@ -175,7 +181,7 @@ export default async function Home() {
         Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change or contain errors. Click an event title or <strong>View</strong> for its details page, then use <strong>Tickets and booking</strong> to check the organiser&apos;s page before you go or buy tickets.
       </SiteFooter>
 
-      <LegacyScripts src={["/js/icons.js", "/js/app.js"]} />
+      <LegacyScripts src={["/js/icons.js", "/js/pins.js", "/js/app.js"]} />
     </>
   );
 }

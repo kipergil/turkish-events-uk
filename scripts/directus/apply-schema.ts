@@ -301,15 +301,52 @@ const COLLECTIONS: CollectionDef[] = [
       field("status", "string", { required: true, default: "active", choices: choices("active", "draft"), width: "half" }),
       field("format", "string", {
         required: true, default: "featured", width: "half",
-        choices: [{ text: "Featured (paid, labelled Sponsored)", value: "featured" }, { text: "Community pick (free)", value: "community" }],
+        choices: [
+          { text: "Featured event (paid, labelled Sponsored)", value: "featured" },
+          { text: "Community pick (free)", value: "community" },
+          { text: "Don't miss card on the home page", value: "dontmiss" },
+          { text: "Restaurant before the event", value: "restaurant" },
+          { text: "Gold pin on the maps", value: "pin" },
+        ],
       }),
-      field("event_id", "string", { required: true, note: "teu_events id, e.g. eb-123 or a curated id" }),
+      field("event_id", "string", { note: "teu_events id, e.g. eb-123 or a curated id (featured, community, dontmiss)" }),
+      field("restaurant_id", "string", { note: "teu_restaurants id (restaurant; or pin, to pin a listed restaurant)" }),
+      field("pin_name", "string", { note: "Pin for a place that isn't a listed restaurant, e.g. a market or bakery", width: "half" }),
+      field("pin_kind", "string", { note: "Shown under the name, e.g. Turkish market", width: "half" }),
+      field("pin_lat", "float", { width: "half" }),
+      field("pin_lng", "float", { width: "half" }),
+      field("pin_address", "string"),
+      field("pin_url", "string", { note: "The place's own website (https)" }),
       field("starts_on", "date", { note: "First day shown (empty: from now)", width: "half" }),
       field("ends_on", "date", { note: "Last day shown (empty: until the event ends)", width: "half" }),
       field("offer", "string", { note: "Reader offer shown with the code, e.g. 15% off early-bird tickets (featured only)" }),
       field("promo_code", "string", { width: "half", note: "Discount code readers copy" }),
       field("offer_until", "date", { width: "half", note: "Last day the code works" }),
       field("sponsor", "string", { note: "Who paid; internal, never shown" }),
+      field("note", "text", { note: "Internal notes; never shown" }),
+      updatedAt(),
+    ],
+  },
+  {
+    collection: "teu_event_extras",
+    note: "Organiser-supplied extras for an event page (sponsorship format 4): video, programme, FAQ, more pictures. Shown while status is active.",
+    icon: "auto_awesome",
+    archive: { field: "status", value: "draft", unarchive: "active" },
+    template: "{{event_id}}",
+    fields: [
+      stringPk("event_id", "teu_events id"),
+      field("status", "string", { required: true, default: "active", choices: choices("active", "draft"), width: "half" }),
+      field("paid", "boolean", { default: false, width: "half", note: "Paid enrichment: adds 'prepared with the organiser' to the page" }),
+      field("intro", "text", { note: "Longer description from the organiser (plain text; blank lines start new paragraphs)" }),
+      field("video_url", "string", { note: "YouTube or Vimeo link" }),
+      field("lineup", "text", { note: "Programme, one line each, e.g. 19:30 Doors open" }),
+      { ...field("faq", "json"), meta: { interface: "list", note: "Questions and answers", options: { fields: [
+        { field: "q", name: "Question", type: "string", meta: { interface: "input", width: "full" } },
+        { field: "a", name: "Answer", type: "text", meta: { interface: "input-multiline", width: "full" } },
+      ] } } },
+      field("gallery", "json", { tags: true, note: "Extra picture links (https), up to 6" }),
+      field("age_limit", "string", { width: "half", note: "e.g. 18+" }),
+      field("accessibility", "string", { width: "half", note: "e.g. Step-free access, accessible toilets" }),
       field("note", "text", { note: "Internal notes; never shown" }),
       updatedAt(),
     ],
@@ -370,7 +407,7 @@ async function ensureCollections() {
   }
 }
 
-const SITE_READ = ["teu_events", "teu_restaurants", "teu_pages", "teu_settings", "teu_sponsorships"];
+const SITE_READ = ["teu_events", "teu_restaurants", "teu_pages", "teu_settings", "teu_sponsorships", "teu_event_extras"];
 const ALL = COLLECTIONS.map((c) => c.collection);
 
 interface Account {

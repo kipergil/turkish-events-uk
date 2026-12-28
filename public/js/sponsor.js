@@ -32,6 +32,25 @@
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   scan();
 
+  // Organiser video (format 4): load the player only when asked.
+  document.querySelectorAll(".video[data-id]").forEach((box) => {
+    const btn = box.querySelector(".video-play");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const id = encodeURIComponent(box.dataset.id);
+      const src = box.dataset.provider === "vimeo"
+        ? `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`
+        : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      const f = document.createElement("iframe");
+      f.src = src;
+      f.title = btn.getAttribute("aria-label") || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      box.replaceChildren(f);
+    }, { once: true });
+  });
+
   // Reader offer: copy the code.
   const btn = document.getElementById("promoCopy"), code = document.getElementById("promoCode");
   if (btn && code) btn.addEventListener("click", async () => {
