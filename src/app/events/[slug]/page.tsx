@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import {
   CalIcon, DataBlob, ExtIcon, Styles, JsonLd, LEAFLET, LEAFLET_CSS, LinkIcon, PinIcon, SiteFooter, SiteNav, SupportCard,
 } from "@/components/chrome";
-import { catStyle, eventHref } from "@/components/event-list";
+import { SponsorTag, catStyle, eventHref } from "@/components/event-list";
 import { LegacyScripts } from "@/components/legacy-scripts";
 import {
   type SiteEvent, getEventBySlug, getRestaurants, getUpcomingEvents, nearbyRestaurants, todayLondon,
@@ -166,6 +166,7 @@ export default async function EventPage({ params }: Props) {
                 <span className="hero-media ph" data-cat={ev.category} />
               )}
               <p className="ev-tag cat"><a href={categoryHref(ev.category)}><span className="dot" aria-hidden="true" />{ev.category}</a></p>
+              <SponsorTag e={ev} />
               <h1 className="event-title">{ev.title}</h1>
             </div>
 
@@ -192,7 +193,20 @@ export default async function EventPage({ params }: Props) {
               </dl>
               {ev.url && !ended ? (
                 <div className="origin-cta" id="ticketCta">
-                  <a className="origin-btn" href={withUtm(ev.url)} target="_blank" rel="noopener">Tickets and booking<ExtIcon /></a>
+                  {ev.sponsor?.offer || ev.sponsor?.code ? (
+                    <div className="promo" data-sponsor-id={ev.id} data-sponsor="offer">
+                      <p className="promo-head"><span aria-hidden="true">★ </span>Reader offer{ev.sponsor.offer ? `: ${ev.sponsor.offer}` : ""}</p>
+                      {ev.sponsor.code ? (
+                        <p className="promo-code">
+                          <code id="promoCode">{ev.sponsor.code}</code>
+                          <button type="button" className="act" id="promoCopy" data-umami-event="promo-copy" data-umami-event-event={ev.id}>Copy code</button>
+                        </p>
+                      ) : null}
+                      {ev.sponsor.until ? <p className="promo-until">Until {shortDate(ev.sponsor.until)}. Use it on the ticket page.</p> : null}
+                    </div>
+                  ) : null}
+                  <a className="origin-btn" href={withUtm(ev.url)} target="_blank" rel={ev.sponsor?.kind === "featured" ? "sponsored noopener" : "noopener"}
+                    {...(ev.sponsor ? { "data-umami-event": "sponsor-ticket", "data-umami-event-event": ev.id, "data-umami-event-kind": ev.sponsor.kind } : {})}>Tickets and booking<ExtIcon /></a>
                   <p>On {hostOf(ev.url)}, which has the latest details. Opens in a new tab.</p>
                 </div>
               ) : null}
@@ -219,6 +233,13 @@ export default async function EventPage({ params }: Props) {
                 <div className="event-desc">
                   <h2>About this event</h2>
                   <p>{ev.summary}</p>
+                  {ev.sponsor ? (
+                    <p className="sp-note">
+                      {ev.sponsor.kind === "featured"
+                        ? <>This event is <strong>sponsored</strong>: the organiser paid for it to appear first on its day. The details come from the organiser&apos;s page as for every other event. <a href="/advertise">How sponsorship works</a></>
+                        : <>This is a <strong>community pick</strong>: a free highlight we give each week to charities, schools and volunteer groups. <a href="/advertise">How it works</a></>}
+                    </p>
+                  ) : null}
                   {!ended ? (
                     <p className="event-check">Details can change. Check the organiser&apos;s page with <strong>Tickets and booking</strong> before you go or buy tickets.</p>
                   ) : ev.url ? (
@@ -235,7 +256,8 @@ export default async function EventPage({ params }: Props) {
                 <b>{ev.recurring ? "Any day" : long ? `Until ${shortDate(ev.end)}` : shortDate(ev.start)}</b>
                 {ev.price ? <span>{clip(ev.price, 28)}</span> : ev.time ? <span>{ev.time}</span> : null}
               </span>
-              <a className="origin-btn" href={withUtm(ev.url)} target="_blank" rel="noopener" tabIndex={-1}>Tickets<ExtIcon /></a>
+              <a className="origin-btn" href={withUtm(ev.url)} target="_blank" rel={ev.sponsor?.kind === "featured" ? "sponsored noopener" : "noopener"} tabIndex={-1}
+                {...(ev.sponsor ? { "data-umami-event": "sponsor-ticket", "data-umami-event-event": ev.id, "data-umami-event-kind": ev.sponsor.kind } : {})}>Tickets<ExtIcon /></a>
             </div>
           ) : null}
 

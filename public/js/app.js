@@ -227,6 +227,15 @@
     </div>`;
   }
 
+  // Sponsored (format 1) and community (format 12) slots: always-visible label, data for the tracker.
+  const spTag = (e) => !e.sponsor ? "" : e.sponsor.kind === "featured"
+    ? '<span class="sp-tag"><span aria-hidden="true">★</span>Sponsored</span>'
+    : '<span class="sp-tag cp"><span aria-hidden="true">♥</span>Community pick</span>';
+  const spAttr = (e) => e.sponsor ? ` data-sponsor="${esc(e.sponsor.kind)}" data-sponsor-id="${esc(e.id)}"` : "";
+  const spCls = (e) => !e.sponsor ? "" : e.sponsor.kind === "featured" ? " sp" : " cp";
+  const spOffer = (e) => e.sponsor && (e.sponsor.offer || e.sponsor.code)
+    ? `<p class="sp-offer"><b>Reader offer:</b> ${esc(e.sponsor.offer || "")}${e.sponsor.code ? ` · code <code>${esc(e.sponsor.code)}</code>` : ""}</p>` : "";
+
   // One event in the agenda: time, then what/where, then quiet icon actions. The title is the link.
   function row(e) {
     const long = spanDays(e) >= 2;
@@ -239,13 +248,13 @@
     const where = hasPlace(e)
       ? `<a href="${esc(gmapsUrl(e))}" target="_blank" rel="noopener">${esc(place(e))}</a>`
       : esc(place(e));
-    return `<article class="row" style="--c: ${cvar(e.category)}">
+    return `<article class="row${spCls(e)}" style="--c: ${cvar(e.category)}"${spAttr(e)}>
       <a class="row-media-link" href="${detailUrl(e)}" tabindex="-1" aria-hidden="true">${media(e, "row-media")}</a>
       <div class="time">${time}<span class="ev-tag cat" title="${esc(e.category)}">${dot(e.category)}${esc(TAG_LABEL[e.category] || e.category)}</span></div>
       <div class="ev-main">
-        <h3 class="ev-title">${title}</h3>
+        ${spTag(e)}<h3 class="ev-title">${title}</h3>
         ${where ? `<div class="ev-where">${where}</div>` : ""}
-        ${e.summary ? `<p class="ev-sum">${esc(e.summary)}</p>` : ""}
+        ${spOffer(e)}${e.summary ? `<p class="ev-sum">${esc(e.summary)}</p>` : ""}
         ${actions(e)}
       </div>
     </article>`;
@@ -258,13 +267,13 @@
       ? esc(e.schedule || "Bookable any day")
       : `${e.start > todayIso ? `From ${esc(fmtShort.format(parse(e.start)))} to` : "Until"} ${esc(fmtShort.format(parse(e.end)))}`;
     const extra = [e.duration, e.price].filter(Boolean).join(", ");
-    const inner = `${media(e, "tile-media")}<span class="tile-until">${when}</span>
+    const inner = `${media(e, "tile-media")}${spTag(e)}<span class="tile-until">${when}</span>
       <span class="tile-title">${esc(e.title)}</span>
       <span class="tile-where">${esc(place(e))}</span>
       ${extra ? `<span class="tile-extra">${esc(extra)}</span>` : ""}
       <span class="tile-foot"><span class="ev-tag cat">${dot(e.category)}${esc(e.category)}</span><span class="tile-view">Details</span></span>`;
     // Tiles open the details page, like event titles.
-    return `<a class="tile" style="--c: ${cvar(e.category)}" href="${detailUrl(e)}">${inner}</a>`;
+    return `<a class="tile${e.sponsor ? " sp" : ""}" style="--c: ${cvar(e.category)}" href="${detailUrl(e)}"${spAttr(e)}>${inner}</a>`;
   }
 
   function relLabel(dIso) {

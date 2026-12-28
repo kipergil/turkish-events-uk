@@ -103,6 +103,7 @@ export const T = {
     narrow: "Narrow down",
     footNote: "Listings are gathered automatically from public event pages and refreshed every morning. Dates, times, prices and availability can change, so check the organiser's page before you go or buy tickets.",
     when: "When", type: "Type of event", area: "Part of London", switchLabel: "Türkçe", switchLang: "tr",
+    sponsored: "Sponsored", community: "Community pick", offer: "Reader offer", code: "code",
   },
   tr: {
     locale: "tr-TR",
@@ -116,5 +117,6 @@ export const T = {
     narrow: "Daralt",
     footNote: "Etkinlikler herkese açık etkinlik sayfalarından otomatik toplanır ve her sabah yenilenir. Tarih, saat, fiyat ve bilet durumu değişebilir; gitmeden ya da bilet almadan önce düzenleyicinin sayfasına bakın. Etkinlik sayfaları orijinal dillerinde (çoğunlukla İngilizce) gösterilir.",
     when: "Ne zaman", type: "Etkinlik türü", area: "Londra'nın bölgesi", switchLabel: "English", switchLang: "en",
+    sponsored: "Sponsorlu", community: "Topluluk desteği", offer: "Okura özel", code: "kod",
   },
 } as const;

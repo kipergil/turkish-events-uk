@@ -998,3 +998,24 @@ h1.lede { font-weight: 400; font-variation-settings: normal; letter-spacing: nor
   .hub-pills a:hover, .hub-pills a[aria-current] { color: #0F1730; }
   a.support-cta, a.support-cta:hover { color: var(--masthead); }
 }
+
+/* Sponsored (format 1), reader offer (format 7) and community (format 12) slots */
+.sp-tag { display: inline-flex; align-items: center; gap: 4px; width: fit-content; margin: 0 0 4px; padding: 2px 9px; border-radius: 999px; background: #F2B84B; color: #4A3000; font-size: .75rem; font-weight: 700; line-height: 1.5; }
+.sp-tag.cp { background: #D6F1EA; color: #0F5A4D; }
+.row.sp { border-color: #F2B84B; box-shadow: 0 0 0 3px rgba(242, 184, 75, .28); background: color-mix(in srgb, #F2B84B 7%, var(--sheet)); }
+.row.cp { border-color: #6CC7B2; background: color-mix(in srgb, #6CC7B2 7%, var(--sheet)); }
+.tile.sp { outline: 3px solid #F2B84B; outline-offset: -3px; }
+.tile .sp-tag { position: relative; z-index: 1; margin: 8px 10px 0; }
+.sp-offer { margin: 4px 0 6px; font-size: .875rem; }
+.sp-offer code, .promo code { font-family: ui-monospace, Menlo, monospace; font-weight: 700; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, #F2B84B 22%, var(--sheet)); border: 1px dashed #C99318; }
+.event-hero .sp-tag, .event-head .sp-tag { margin-bottom: 8px; }
+.promo { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #C99318; background: color-mix(in srgb, #F2B84B 10%, var(--sheet)); }
+.promo p { margin: 0; }
+.promo-head { font-weight: 700; }
+.promo-code { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px !important; }
+.promo-code code { font-size: 1.05rem; padding: 6px 10px; }
+.promo-until { margin-top: 6px !important; font-size: .8125rem; color: var(--muted, inherit); opacity: .85; }
+.sp-note { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--cobalt-tint); font-size: .875rem; }
+@media (prefers-color-scheme: dark) {
+  .sp-tag.cp { background: #1E4A42; color: #BFF0E3; }
+}

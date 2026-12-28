@@ -291,6 +291,30 @@ const COLLECTIONS: CollectionDef[] = [
     ],
   },
   {
+    collection: "teu_sponsorships",
+    note: "Sponsored and community slots on the site (sponsorship formats 1, 7 and 12). One row per slot; the site shows it between starts_on and ends_on while status is active.",
+    icon: "campaign",
+    archive: { field: "status", value: "draft", unarchive: "active" },
+    template: "{{format}}: {{event_id}}",
+    fields: [
+      intPk(),
+      field("status", "string", { required: true, default: "active", choices: choices("active", "draft"), width: "half" }),
+      field("format", "string", {
+        required: true, default: "featured", width: "half",
+        choices: [{ text: "Featured (paid, labelled Sponsored)", value: "featured" }, { text: "Community pick (free)", value: "community" }],
+      }),
+      field("event_id", "string", { required: true, note: "teu_events id, e.g. eb-123 or a curated id" }),
+      field("starts_on", "date", { note: "First day shown (empty: from now)", width: "half" }),
+      field("ends_on", "date", { note: "Last day shown (empty: until the event ends)", width: "half" }),
+      field("offer", "string", { note: "Reader offer shown with the code, e.g. 15% off early-bird tickets (featured only)" }),
+      field("promo_code", "string", { width: "half", note: "Discount code readers copy" }),
+      field("offer_until", "date", { width: "half", note: "Last day the code works" }),
+      field("sponsor", "string", { note: "Who paid; internal, never shown" }),
+      field("note", "text", { note: "Internal notes; never shown" }),
+      updatedAt(),
+    ],
+  },
+  {
     collection: "teu_settings",
     note: "One row of site-wide values written by the jobs.",
     icon: "settings",
@@ -346,7 +370,7 @@ async function ensureCollections() {
   }
 }
 
-const SITE_READ = ["teu_events", "teu_restaurants", "teu_pages", "teu_settings"];
+const SITE_READ = ["teu_events", "teu_restaurants", "teu_pages", "teu_settings", "teu_sponsorships"];
 const ALL = COLLECTIONS.map((c) => c.collection);
 
 interface Account {
