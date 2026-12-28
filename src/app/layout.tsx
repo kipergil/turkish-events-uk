@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* Pages may add a class to <body> before first paint (the advent calendar does). */}
       <body suppressHydrationWarning>
         {children}
-        <Analytics />
       </body>
     </html>
   );
