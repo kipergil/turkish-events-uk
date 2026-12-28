@@ -88,7 +88,6 @@ export function SiteNav({ active, lang = "en" }: { active: NavKey; lang?: Lang }
           <li><a href={lang === "tr" ? "/tr" : "/"} {...cur(active === "events")}>{t.events}</a></li>
           <li><a href="/explore" {...cur(active === "explore")}>{t.map}</a></li>
           <li><a href="/restaurants" {...cur(active === "restaurants")}>{t.venues}</a></li>
-          <li><a href="/advent" {...cur(active === "advent")}>{t.advent}<span className="nl-long">{t.adventLong}</span></a></li>
           <li><a href="/about" {...cur(active === "about")}>{t.about}</a></li>
         </ul>
         <a className="site-kofi" href={KOFI_URL} target="_blank" rel="noopener">
@@ -142,7 +141,6 @@ export function SiteFooter({ active, children, lang = "en" }: { active: NavKey; 
               <li><a href={tr ? "/tr" : "/"} {...cur(active === "events")}>{tr ? "Tüm etkinlikler" : "All events"}</a></li>
               <li><a href="/explore" {...cur(active === "explore")}>{tr ? "Haritada gör" : "See on Map"}</a></li>
               <li><a href="/restaurants" {...cur(active === "restaurants")}>{tr ? "Restoranlar ve mekanlar" : "Venues"}</a></li>
-              <li><a href="/advent" {...cur(active === "advent")}>{tr ? "Advent takvimi" : "Advent calendar"}</a></li>
             </ul>
           </div>
           <div>

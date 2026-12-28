@@ -20,7 +20,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: abs("/"), lastModified: feedUpdated, changeFrequency: "daily", priority: 1 },
     { url: abs("/explore"), lastModified: feedUpdated, changeFrequency: "daily", priority: 0.7 },
     { url: abs("/restaurants"), lastModified: settings.restaurants_updated ? new Date(settings.restaurants_updated) : feedUpdated, changeFrequency: "weekly", priority: 0.7 },
-    { url: abs("/advent"), changeFrequency: "yearly", priority: 0.4 },
     { url: abs("/about"), changeFrequency: "monthly", priority: 0.3 },
     { url: abs("/advertise"), changeFrequency: "monthly", priority: 0.3 },
   ];
