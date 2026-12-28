@@ -5,8 +5,10 @@ import {
 } from "@/components/chrome";
 import { SponsorTag, catStyle, eventHref } from "@/components/event-list";
 import { LegacyScripts } from "@/components/legacy-scripts";
+import { OrganiserExtras } from "@/components/event-extras";
+import { getEventExtras, getRestaurantSlots, PAIR_RADIUS_M } from "@/lib/sponsors";
 import {
-  type SiteEvent, getEventBySlug, getRestaurants, getUpcomingEvents, nearbyRestaurants, todayLondon,
+  type SiteEvent, getEventBySlug, getRestaurants, getUpcomingEvents, metres, nearbyRestaurants, todayLondon,
 } from "@/lib/data";
 import { breadcrumbJsonLd, clip, eventDescription, eventJsonLd, placeText, shortDate, spanDays, titleDate, whenText } from "@/lib/seo";
 import { abs, OG_BASE } from "@/lib/site";
@@ -108,7 +110,17 @@ export default async function EventPage({ params }: Props) {
   const ended = ev.status === "archived" || (ev.end || ev.start) < today;
   const long = spanDays(ev) >= 2;
   const place = placeText(ev);
-  const nearby = nearbyRestaurants(ev, restaurants);
+  const [extras, pairSlots] = await Promise.all([getEventExtras(ev.id), ended ? null : getRestaurantSlots(today)]);
+  // Format 5: the nearest paid restaurant within a short walk, shown above the usual list.
+  const pair = pairSlots && ev.lat != null && ev.lng != null && !ev.online
+    ? restaurants
+        .filter((r) => pairSlots.has(r.id) && r.lat != null && r.lng != null)
+        .map((r) => ({ r, m: metres(ev.lat!, ev.lng!, r.lat!, r.lng!), slot: pairSlots.get(r.id)! }))
+        .filter((x) => x.m <= PAIR_RADIUS_M)
+        .sort((a, b) => a.m - b.m)[0] ?? null
+    : null;
+  const nearbyAll = nearbyRestaurants(ev, restaurants);
+  const nearby = pair ? { ...nearbyAll, list: nearbyAll.list.filter((r) => r.id !== pair.r.id) } : nearbyAll;
   const more = relatedEvents(ev, upcoming, 6);
   const region = regionOf(ev);
   const venueHref = await venueHrefFor(ev);
@@ -167,6 +179,7 @@ export default async function EventPage({ params }: Props) {
               )}
               <p className="ev-tag cat"><a href={categoryHref(ev.category)}><span className="dot" aria-hidden="true" />{ev.category}</a></p>
               <SponsorTag e={ev} />
+              {extras ? <span className="org-tag"><span aria-hidden="true">✓</span>Updated by the organiser</span> : null}
               <h1 className="event-title">{ev.title}</h1>
             </div>
 
@@ -189,6 +202,8 @@ export default async function EventPage({ params }: Props) {
                 {ev.price ? <div><dt>Price</dt><dd>{ev.price}</dd></div> : null}
                 {ev.duration ? <div><dt>Duration</dt><dd>{ev.duration}</dd></div> : null}
                 {ev.language ? <div><dt>Language</dt><dd>{ev.language}</dd></div> : null}
+                {extras?.ageLimit ? <div><dt>Age</dt><dd>{extras.ageLimit}</dd></div> : null}
+                {extras?.accessibility ? <div><dt>Access</dt><dd>{extras.accessibility}</dd></div> : null}
                 {ev.source ? <div><dt>Listed by</dt><dd>{ev.source}</dd></div> : null}
               </dl>
               {ev.url && !ended ? (
@@ -247,6 +262,7 @@ export default async function EventPage({ params }: Props) {
                   ) : null}
                 </div>
               ) : null}
+              {extras ? <OrganiserExtras x={extras} title={ev.title} /> : null}
             </div>
           </article>
 
@@ -265,6 +281,25 @@ export default async function EventPage({ params }: Props) {
             <section className="event-section" aria-labelledby="mapTitle">
               <h2 id="mapTitle">Venue{nearby.list.length ? " and nearby Turkish restaurants" : ""}</h2>
               <div id="eventMap" className="event-map" role="region" aria-label={`Map of the venue${nearby.list.length ? " and nearby restaurants" : ""}`}></div>
+            </section>
+          ) : null}
+
+          {pair ? (
+            <section className="event-section pair" aria-labelledby="pairTitle" data-sponsor="restaurant" data-sponsor-id={pair.r.id}>
+              <h2 id="pairTitle">Eat before the event</h2>
+              <div className="pair-card">
+                <span className="sp-tag"><span aria-hidden="true">★</span>Sponsored</span>
+                <h3><a href={restaurantHref(pair.r)}>{pair.r.name}</a></h3>
+                <p className="rest-meta">{pair.r.style ? `${pair.r.style}, ` : ""}{distLabel(pair.m)} from the venue (about {walk(pair.m)} min walk)</p>
+                {pair.slot.offer || pair.slot.code ? (
+                  <p className="sp-offer"><b>Reader offer:</b> {pair.slot.offer}{pair.slot.code ? <> · code <code>{pair.slot.code}</code></> : null}{pair.slot.until ? ` (until ${shortDate(pair.slot.until)})` : ""}</p>
+                ) : null}
+                <p className="rest-links">
+                  <a href={pair.r.google_maps_url || mapsSearch(`${pair.r.name}, ${pair.r.address}, London`)} target="_blank" rel="sponsored noopener" data-umami-event="pair-directions" data-umami-event-restaurant={pair.r.id}><PinIcon />Directions</a>
+                  {pair.r.website ? <a href={pair.r.website} target="_blank" rel="sponsored noopener" data-umami-event="pair-website" data-umami-event-restaurant={pair.r.id}><ExtIcon />Website</a> : null}
+                  {pair.r.phone ? <a href={`tel:${pair.r.phone.replace(/[^+\d]/g, "")}`} data-umami-event="pair-phone" data-umami-event-restaurant={pair.r.id}>Call</a> : null}
+                </p>
+              </div>
             </section>
           ) : null}
 

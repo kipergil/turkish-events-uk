@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ExtIcon, JsonLd, PinIcon, SiteFooter, SiteNav, Styles } from "@/components/chrome";
 import { catStyle, eventHref } from "@/components/event-list";
 import { Crumbs } from "@/components/hub";
-import { getRestaurants, getUpcomingEvents } from "@/lib/data";
+import { getRestaurants, getUpcomingEvents, todayLondon } from "@/lib/data";
+import { getRestaurantSlots } from "@/lib/sponsors";
 import { eventsNear, getRestaurantById, restaurantHref, restaurantsNear } from "@/lib/places";
 import { breadcrumbJsonLd, clip, shortDate } from "@/lib/seo";
 import { abs, OG_BASE } from "@/lib/site";
@@ -34,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RestaurantPage({ params }: Props) {
   const r = await getRestaurantById((await params).id);
   if (!r) notFound();
-  const [all, upcoming] = await Promise.all([getRestaurants(), getUpcomingEvents()]);
+  const [all, upcoming, slots] = await Promise.all([getRestaurants(), getUpcomingEvents(), getRestaurantSlots(todayLondon())]);
+  const slot = slots.get(r.id);
   const near = restaurantsNear(r.lat, r.lng, all, 2500, 6);
   const events = eventsNear(r.lat, r.lng, upcoming, 2500, 6);
   const path = restaurantHref(r);
@@ -76,6 +78,13 @@ export default async function RestaurantPage({ params }: Props) {
       <main className="wrap hub place" id="content" tabIndex={-1}>
         <div className="place-grid">
           <div>
+            {slot && (slot.offer || slot.code) ? (
+              <div className="promo" data-sponsor="restaurant" data-sponsor-id={r.id}>
+                <p className="promo-head"><span className="sp-tag"><span aria-hidden="true">★</span>Sponsored</span> Reader offer{slot.offer ? `: ${slot.offer}` : ""}</p>
+                {slot.code ? <p className="promo-code"><code>{slot.code}</code></p> : null}
+                {slot.until ? <p className="promo-until">Until {shortDate(slot.until)}.</p> : null}
+              </div>
+            ) : null}
             {r.note ? <p className="place-note">{r.note}</p> : null}
             {r.accolades.length ? <ul className="hub-pills" aria-label="Recognition">{r.accolades.map((a) => <li key={a}><span className="pill-static">{a}</span></li>)}</ul> : null}
             <dl className="event-facts place-facts">

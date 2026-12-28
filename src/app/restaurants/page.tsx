@@ -108,7 +108,7 @@ export default async function RestaurantsPage() {
         Restaurants come from well-known London food guides and are checked by hand; check opening hours before you visit.
       </SiteFooter>
       <DataBlob data={{ restaurants: slim }} />
-      <LegacyScripts src={[...LEAFLET, LEAFLET_CLUSTER, "/js/locate.js", "/js/restaurants.js"]} />
+      <LegacyScripts src={[...LEAFLET, LEAFLET_CLUSTER, "/js/locate.js", "/js/pins.js", "/js/restaurants.js"]} />
     </>
   );
 }

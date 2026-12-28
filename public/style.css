@@ -1005,7 +1005,7 @@ h1.lede { font-weight: 400; font-variation-settings: normal; letter-spacing: nor
 .row.sp { border-color: #F2B84B; box-shadow: 0 0 0 3px rgba(242, 184, 75, .28); background: color-mix(in srgb, #F2B84B 7%, var(--sheet)); }
 .row.cp { border-color: #6CC7B2; background: color-mix(in srgb, #6CC7B2 7%, var(--sheet)); }
 .tile.sp { outline: 3px solid #F2B84B; outline-offset: -3px; }
-.tile .sp-tag { position: relative; z-index: 1; margin: 8px 10px 0; }
+.tile .sp-tag { position: relative; z-index: 1; margin: 0 0 6px; }
 .sp-offer { margin: 4px 0 6px; font-size: .875rem; }
 .sp-offer code, .promo code { font-family: ui-monospace, Menlo, monospace; font-weight: 700; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, #F2B84B 22%, var(--sheet)); border: 1px dashed #C99318; }
 .event-hero .sp-tag, .event-head .sp-tag { margin-bottom: 8px; }
@@ -1018,4 +1018,39 @@ h1.lede { font-weight: 400; font-variation-settings: normal; letter-spacing: nor
 .sp-note { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--cobalt-tint); font-size: .875rem; }
 @media (prefers-color-scheme: dark) {
   .sp-tag.cp { background: #1E4A42; color: #BFF0E3; }
+}
+
+/* Sponsorship phase 2: organiser extras (4), restaurant pairing (5), gold pins (6) */
+.org-tag { display: inline-flex; align-items: center; gap: 4px; width: fit-content; margin: 0 0 8px 6px; padding: 2px 9px; border-radius: 999px; background: var(--cobalt-tint); color: var(--cobalt); font-size: .75rem; font-weight: 700; line-height: 1.5; }
+.extras { margin-top: 28px; }
+.extras h2 { margin: 0 0 10px; }
+.extras h3 { margin: 22px 0 8px; font-size: 1.0625rem; }
+.extras p { max-width: 65ch; }
+.video { margin: 16px 0; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0F1730; }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-play { position: relative; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #0F1730; color: #fff; }
+.video-play img { width: 100%; height: 100%; object-fit: cover; opacity: .85; display: block; }
+.video-icon { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; border-radius: 12px; background: rgba(15, 23, 48, .85); display: grid; place-items: center; font-size: 1.4rem; }
+.video-play:hover .video-icon, .video-play:focus-visible .video-icon { background: var(--cobalt); }
+.video-note { position: absolute; left: 12px; bottom: 10px; font-size: .75rem; background: rgba(15, 23, 48, .75); padding: 2px 8px; border-radius: 6px; }
+.lineup { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.lineup li { padding: 8px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 16px 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
+.faq details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin: 8px 0 0; }
+.extras-note { margin-top: 18px; font-size: .875rem; color: var(--muted); }
+.pair-card { padding: 16px 18px; border-radius: 14px; border: 1.5px solid #F2B84B; background: color-mix(in srgb, #F2B84B 8%, var(--sheet)); }
+.pair-card h3 { margin: 4px 0 2px; font-size: 1.125rem; }
+.pair-card h3 a { color: inherit; }
+.pair-card .rest-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; }
+.place .promo { margin-bottom: 16px; }
+.place .promo .sp-tag { margin: 0 6px 0 0; vertical-align: middle; }
+.gold-pin { width: 38px; height: 38px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #F2B84B; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(15, 23, 48, .45); display: grid; place-items: center; }
+.gold-pin span { transform: rotate(45deg); color: #4A3000; font-size: 1.05rem; line-height: 1; }
+.pop-kind-sp { color: #8A5A00; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .org-tag { color: #C9D6FF; }
+  .pop-kind-sp { color: #F2B84B; }
 }

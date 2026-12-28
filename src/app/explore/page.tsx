@@ -54,7 +54,7 @@ export default async function ExplorePage() {
         Events are gathered automatically from public event pages and refreshed every morning, so always check the organiser&apos;s page before you go. Restaurants come from well-known London food guides; check opening hours before you visit.
       </SiteFooter>
       <DataBlob data={{ events: feed, restaurants }} />
-      <LegacyScripts src={[...LEAFLET, LEAFLET_CLUSTER, "/js/locate.js", "/js/explore.js"]} />
+      <LegacyScripts src={[...LEAFLET, LEAFLET_CLUSTER, "/js/locate.js", "/js/pins.js", "/js/explore.js"]} />
     </>
   );
 }
