@@ -93,7 +93,7 @@ export const catName = (name: string, lang: Lang) => (lang === "tr" ? TR_CAT[nam
 export const T = {
   en: {
     locale: "en-GB",
-    skip: "Skip to content", events: "Events", map: "See on Map", venues: "Venues",
+    skip: "Skip to content", events: "Events", map: "See on Map", restaurants: "Restaurants",
     about: "About", support: "Support", weekend: "Weekend", mapShort: "Map", mainMenu: "Main menu", quickMenu: "Quick menu",
     allDay: "All day", until: "Until", online: "Online event", onNow: "On now", bookable: "Bookable any day",
     onNowNote: "Already open or bookable any day, so you can go whenever suits you",
@@ -107,7 +107,7 @@ export const T = {
   },
   tr: {
     locale: "tr-TR",
-    skip: "İçeriğe geç", events: "Etkinlikler", map: "Harita", venues: "Mekanlar",
+    skip: "İçeriğe geç", events: "Etkinlikler", map: "Harita", restaurants: "Restoranlar",
     about: "Hakkında", support: "Destek ol", weekend: "Hafta sonu", mapShort: "Harita", mainMenu: "Ana menü", quickMenu: "Hızlı menü",
     allDay: "Tüm gün", until: "Bitiş", online: "Çevrimiçi etkinlik", onNow: "Şu an açık", bookable: "Her gün rezervasyon",
     onNowNote: "Zaten açık ya da her gün rezerve edilebilir, istediğiniz zaman gidebilirsiniz",
