@@ -1054,3 +1054,7 @@ h1.lede { font-weight: 400; font-variation-settings: normal; letter-spacing: nor
   .org-tag { color: #C9D6FF; }
   .pop-kind-sp { color: #F2B84B; }
 }
+
+/* "Claim this listing" box on restaurant and event pages */
+.claim-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin: 36px 0 8px; padding: 16px 18px; border: 1px dashed var(--line); border-radius: 14px; }
+.claim-cta p { margin: 0; max-width: 62ch; font-size: .9375rem; }

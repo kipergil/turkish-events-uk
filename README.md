@@ -48,9 +48,26 @@ The daily feed of Turkish events across the UK, currently covering London, refre
 | Where | Name | What |
 | --- | --- | --- |
 | Vercel | `DIRECTUS_URL` | Directus address |
-| Vercel | `DIRECTUS_TOKEN` | "Turkish Events UK Site" token (read-only) |
+| Vercel | `DIRECTUS_TOKEN` | "Turkish Events UK Site" token: read-only, except it can add and update claims, owner changes and members, and queue emails |
+| Vercel | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Clerk app "Turkish Events UK" (production instance on turkish-events-uk.xyz) |
+| Vercel | `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | `/sign-in`, `/sign-up` |
+| Vercel | `ADMIN_EMAILS` | Comma-separated emails allowed to use `/admin/queue` |
+| Vercel | `ADMIN_NOTIFICATION_EMAIL` | Where new claims and changes are emailed |
+| Vercel (optional) | `CLERK_WEBHOOK_SIGNING_SECRET` | Turns on `/api/webhooks/clerk` (members are also synced every time they sign in) |
 | Vercel (optional) | `GOOGLE_SITE_VERIFICATION` | Google Search Console verification code |
 | GitHub Actions secret | `DIRECTUS_TOKEN` | "Turkish Events UK Service" token (read/write on `teu_*`), for the daily and Instagram workflows |
+
+## Owners and organisers
+
+Restaurant owners and event organisers can claim their listing and suggest changes to it. Nothing goes live without the admin approving it.
+
+1. **Claim:** "Claim this listing" at the bottom of a restaurant or upcoming event page leads to `/claim/{restaurant|event}/{id}`. Sign-in is through Clerk, email code only. The claimant says how they're connected and how we can confirm it (max 5 pending claims each).
+2. **Review:** the admin gets an email and approves or rejects it at `/admin/queue`, optionally with a note. Only one approved owner per listing.
+3. **Edit:** an approved owner opens `/my-listings/{claimId}` and sends changes (restaurants: description, style, price, website, phone; events: name, description, times, price, ticket link, poster, language). A new change replaces one still waiting.
+4. **Publish:** the admin sees a from → to diff in the queue. Approving writes the values to `teu_owner_content`, and the site lays them over the scraped data, so the morning refresh never overwrites them. The page updates straight away.
+5. Owners can give a listing up, and the admin can remove access. Every step emails the people involved.
+
+Directus collections (all in the `turkish_events_uk` folder): `teu_app_users` (members, mirrored from Clerk by id), `teu_ownership_claims`, `teu_owner_edits`, `teu_owner_content` and `teu_email_outbox`. Each outbox row is sent by the Directus flow "Turkish Events UK — send outbox email" (`pnpm directus:apply-flows`). Member pages are dynamic and noindex; all public pages stay static.
 
 ## Updating
 

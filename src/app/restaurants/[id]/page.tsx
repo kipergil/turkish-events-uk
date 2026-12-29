@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { claimPath } from "@/lib/ownership";
 import { ExtIcon, JsonLd, PinIcon, SiteFooter, SiteNav, Styles } from "@/components/chrome";
 import { catStyle, eventHref } from "@/components/event-list";
 import { Crumbs } from "@/components/hub";
@@ -10,7 +11,7 @@ import { breadcrumbJsonLd, clip, shortDate } from "@/lib/seo";
 import { abs, OG_BASE } from "@/lib/site";
 
 export const revalidate = 900;
-export const dynamicParams = false;
+export const dynamicParams = true; // lets on-demand revalidation (owner edits) rebuild the page; unknown ids still 404
 export async function generateStaticParams() {
   return (await getRestaurants()).map((r) => ({ id: r.id }));
 }
@@ -132,6 +133,10 @@ export default async function RestaurantPage({ params }: Props) {
           </section>
         ) : null}
         <p className="back"><a href="/restaurants">All Turkish restaurants in London</a></p>
+        <aside className="claim-cta" aria-label="For the owner">
+          <p><strong>Is this your restaurant?</strong> Claim it to keep its description, website and phone number right. We check every claim by hand.</p>
+          <a className="act" href={claimPath("restaurant", r.id)} rel="nofollow">Claim this listing</a>
+        </aside>
       </main>
       <SiteFooter active="restaurants">
         Restaurants are picked from London food guides and checked against Google Maps. Opening hours, prices and ratings change, so check before you go.
