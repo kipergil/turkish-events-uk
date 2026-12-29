@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { claimPath } from "@/lib/ownership";
 import {
   CalIcon, DataBlob, ExtIcon, Styles, JsonLd, LEAFLET, LEAFLET_CSS, LinkIcon, PinIcon, SiteFooter, SiteNav, SupportCard,
 } from "@/components/chrome";
@@ -351,6 +352,12 @@ export default async function EventPage({ params }: Props) {
             <p>Every morning this site checks dozens of event pages so you don&apos;t have to. It&apos;s free, has no ads and is run by one person in spare time. A coffee on Ko&#8209;fi keeps it going.</p>
           </SupportCard>
         </div>
+        {!ended ? (
+          <aside className="claim-cta" aria-label="For the organiser">
+            <p><strong>Are you the organiser?</strong> Claim this event to fix its details, times, price or ticket link. We check every claim and change by hand.</p>
+            <a className="act" href={claimPath("event", ev.id)} rel="nofollow">Claim this listing</a>
+          </aside>
+        ) : null}
       </main>
 
       <SiteFooter active={null}>

@@ -1,0 +1,74 @@
+/* Member pages: sign-in, claims, owner edits, moderation */
+.account-bar { background: var(--sheet); border-bottom: 1px solid var(--line); }
+.account-bar-inner { display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-height: 52px; }
+.account-home { font-weight: 600; color: var(--ink, inherit); }
+.account { padding-top: 12px; padding-bottom: 56px; min-height: 60vh; }
+.account-auth { display: grid; justify-items: center; gap: 8px; padding-top: 8px; text-align: center; }
+.account-auth .account-lede { max-width: 46ch; }
+.account-lede { color: var(--muted); max-width: 65ch; }
+.acc-narrow { max-width: 720px; }
+.acc-crumb { margin: 18px 0 0; font-size: .875rem; color: var(--muted); }
+.acc-back { margin-top: 24px; font-size: .9375rem; }
+.acc-form { display: grid; gap: 16px; margin-top: 20px; max-width: 640px; }
+.acc-form label { display: grid; gap: 6px; font-weight: 600; }
+.acc-form input[type="text"], .acc-form input[type="email"], .acc-form input[type="tel"], .acc-form input[type="url"], .acc-form textarea, .mod-form textarea {
+  font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: inherit; width: 100%; box-sizing: border-box;
+}
+.acc-form input:focus-visible, .acc-form textarea:focus-visible, .mod-form textarea:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.acc-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0; display: grid; gap: 8px; }
+.acc-form legend { font-weight: 700; padding: 0 6px; }
+.acc-form .radio { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.form-hint { font-size: .8125rem; font-weight: 400; color: var(--muted); margin: 0; }
+.acc-form button[type="submit"] { justify-self: start; border: 0; cursor: pointer; font: inherit; }
+.acc-form button[disabled] { opacity: .6; cursor: progress; }
+.form-status { padding: 10px 14px; border-radius: 10px; margin: 12px 0; }
+.form-status.error { background: #FDE7E7; color: #8A1C1C; }
+.form-status.success { background: #E2F5EC; color: #0F5A3A; }
+.form-status.info { background: var(--cobalt-tint); }
+.acc-list { list-style: none; padding: 0; display: grid; gap: 14px; margin: 20px 0; }
+.acc-item { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--sheet); margin-bottom: 14px; }
+.acc-item h2, .acc-item h3 { margin: 6px 0; font-size: 1.125rem; }
+.acc-item-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .8125rem; color: var(--muted); }
+.acc-kind { text-transform: capitalize; font-weight: 600; }
+.acc-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .75rem; font-weight: 700; background: var(--cobalt-tint); color: var(--cobalt); }
+.acc-badge.st-approved { background: #E2F5EC; color: #0F5A3A; }
+.acc-badge.st-rejected, .acc-badge.st-revoked { background: #FDE7E7; color: #8A1C1C; }
+.acc-badge.st-released, .acc-badge.st-withdrawn, .acc-badge.st-superseded { background: var(--line); color: var(--muted); }
+.acc-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.acc-actions form { margin: 0; }
+.acc-actions button { cursor: pointer; font: inherit; }
+.acc-note { color: var(--muted); font-size: .9375rem; }
+.acc-empty { border: 1px dashed var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
+.acc-empty-line { color: var(--muted); }
+.acc-admin-link { margin: 0 0 8px; }
+.acc-history { margin-top: 36px; }
+.acc-history ul { padding-left: 18px; }
+.acc-history li { margin: 6px 0; }
+.mod-sec { margin: 28px 0; }
+.mod-facts { display: grid; gap: 6px; margin: 10px 0; }
+.mod-facts div { display: grid; grid-template-columns: 140px 1fr; gap: 10px; }
+.mod-facts dt { color: var(--muted); }
+.mod-facts dd { margin: 0; }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mod-form { display: grid; gap: 8px; margin-top: 10px; }
+.mod-form label { display: grid; gap: 4px; font-size: .875rem; color: var(--muted); }
+.diff { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .9375rem; table-layout: fixed; }
+.diff th, .diff td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+.diff thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.diff tbody th { width: 22%; }
+.diff .old { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(138, 28, 28, .5); }
+.diff .new { background: color-mix(in srgb, #2FA36B 8%, transparent); }
+.diff-img { display: block; max-width: 160px; margin-top: 6px; border-radius: 8px; }
+@media (max-width: 640px) {
+  .mod-facts div { grid-template-columns: 1fr; gap: 2px; }
+  .diff, .diff tbody, .diff tr, .diff th, .diff td { display: block; width: auto; }
+  .diff thead { display: none; }
+  .diff td.old::before { content: "Now: "; font-weight: 600; }
+  .diff td.new::before { content: "Proposed: "; font-weight: 600; }
+}
+@media (prefers-color-scheme: dark) {
+  .form-status.error { background: #4A1F25; color: #FFD5D5; }
+  .form-status.success, .acc-badge.st-approved { background: #173D2C; color: #C8F2DC; }
+  .acc-badge.st-rejected, .acc-badge.st-revoked { background: #4A1F25; color: #FFD5D5; }
+  .acc-badge { color: #C9D6FF; }
+}

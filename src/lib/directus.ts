@@ -23,3 +23,12 @@ export const directus = createDirectus<any>(url)
     }),
   )
   .with(staticToken(token));
+
+/**
+ * The same account, uncached: for member data (claims, edits) that must be read back fresh and
+ * for writes. Never used for public pages.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const directusLive = createDirectus<any>(url)
+  .with(rest({ onRequest: (options) => ({ ...options, cache: "no-store" }) as RequestInit }))
+  .with(staticToken(token));

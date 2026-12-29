@@ -3,6 +3,7 @@ import { cache } from "react";
 import { readItems, readSingleton } from "@directus/sdk";
 import { directus } from "@/lib/directus";
 import { applySponsors, getSponsorships } from "@/lib/sponsors";
+import { getOwnerContent, overlay, ownerKey } from "@/lib/owner-content";
 
 export type EventStatus = "published" | "archived" | "hidden";
 
@@ -43,6 +44,8 @@ export interface SiteEvent {
   updated?: string | null;
   archivedAt?: string | null;
   sponsor?: Sponsor;
+  /** True when an approved owner edit is laid over the scraped record. */
+  owned?: boolean;
 }
 
 export interface Restaurant {
@@ -137,6 +140,18 @@ function toEvent(r: any): SiteEvent {
   return ev;
 }
 
+/** Owner edits (approved at /admin/queue) win over the scraped fields. */
+async function owned(events: SiteEvent[]): Promise<SiteEvent[]> {
+  const content = await getOwnerContent();
+  if (!content.size) return events;
+  return events.map((e) => {
+    const v = content.get(ownerKey("event", e.id));
+    if (!v) return e;
+    const o = overlay(e, v);
+    return { ...o, url: safeUrl(o.url), image: safeUrl(o.image, true), owned: true };
+  });
+}
+
 const sortEvents = (a: SiteEvent, b: SiteEvent) =>
   a.start.localeCompare(b.start) || (a.time || "99:99").localeCompare(b.time || "99:99") || a.title.localeCompare(b.title);
 
@@ -152,7 +167,7 @@ export const getUpcomingEvents = cache(async (): Promise<SiteEvent[]> => {
       limit: -1,
     }),
   );
-  return applySponsors(rows.map(toEvent).sort(sortEvents), await getSponsorships(today));
+  return applySponsors((await owned(rows.map(toEvent))).sort(sortEvents), await getSponsorships(today));
 });
 
 /** One event page: published or archived (archived pages stay up, marked as ended). */
@@ -165,7 +180,7 @@ export const getEventBySlug = cache(async (slug: string): Promise<SiteEvent | nu
     }),
   );
   if (!rows[0]) return null;
-  const ev = toEvent(rows[0]);
+  const ev = (await owned([toEvent(rows[0])]))[0]!;
   const today = todayLondon();
   if (ev.status === "published" && ev.end >= today) {
     const s = (await getSponsorships(today)).get(ev.id);
@@ -189,14 +204,14 @@ export const getPastEvents = cache(async (): Promise<SiteEvent[]> => {
       limit: -1,
     }),
   );
-  return rows.map(toEvent);
+  return owned(rows.map(toEvent));
 });
 
 export const getEventById = cache(async (id: string): Promise<SiteEvent | null> => {
   const rows = await directus.request(
     readItems("teu_events", { fields: EVENT_FIELDS, filter: { id: { _eq: id }, status: { _in: ["published", "archived"] } }, limit: 1 }),
   );
-  return rows[0] ? toEvent(rows[0]) : null;
+  return rows[0] ? (await owned([toEvent(rows[0])]))[0]! : null;
 });
 
 /** Every event page that exists (listed and archived), for the sitemap. Never shrinks. */
@@ -217,7 +232,7 @@ export const getRestaurants = cache(async (): Promise<Restaurant[]> => {
     readItems("teu_restaurants", { filter: { status: { _eq: "published" } }, sort: ["name"], limit: -1 }),
   );
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return rows.map((r: any) => ({
+  const list: Restaurant[] = rows.map((r: any) => ({
     id: r.id,
     name: r.name,
     address: r.address ?? "",
@@ -242,6 +257,14 @@ export const getRestaurants = cache(async (): Promise<Restaurant[]> => {
     sources: Array.isArray(r.sources) ? r.sources : [],
     last_verified: r.last_verified ?? null,
   }));
+  const content = await getOwnerContent();
+  if (!content.size) return list;
+  return list.map((r) => {
+    const v = content.get(ownerKey("restaurant", r.id));
+    if (!v) return r;
+    const o = overlay(r, v, true);
+    return { ...o, website: safeUrl(o.website ?? "") || null };
+  });
 });
 
 export const getPage = cache(async (slug: string): Promise<Page | null> => {

@@ -352,6 +352,93 @@ const COLLECTIONS: CollectionDef[] = [
     ],
   },
   {
+    collection: "teu_app_users",
+    note: "Members who signed in with Clerk (the site's own accounts, separate from Directus users). Kept in sync by /api/webhooks/clerk and on sign-in.",
+    icon: "group",
+    template: "{{email}}",
+    fields: [
+      stringPk("id", "Clerk user id (user_...)"),
+      field("email", "string", { required: true }),
+      field("first_name", "string", { width: "half" }),
+      field("last_name", "string", { width: "half" }),
+      field("created_at", "timestamp", { readonly: true, width: "half" }),
+      field("updated_at", "timestamp", { readonly: true, width: "half" }),
+    ],
+  },
+  {
+    collection: "teu_ownership_claims",
+    note: "Members asking to manage a restaurant or event. Moderated at /admin/queue on the site.",
+    icon: "verified_user",
+    template: "{{subject_name}} ({{status}})",
+    fields: [
+      intPk(),
+      field("status", "string", {
+        required: true, default: "pending", width: "half",
+        choices: choices("pending", "approved", "rejected", "revoked", "released", "withdrawn"),
+      }),
+      field("subject_kind", "string", { required: true, width: "half", choices: choices("restaurant", "event") }),
+      field("subject_id", "string", { required: true, width: "half" }),
+      field("subject_name", "string", { width: "half" }),
+      field("user_id", "string", { required: true, note: "teu_app_users id" }),
+      field("relationship", "string", { width: "half" }),
+      field("contact_email", "string", { width: "half" }),
+      field("contact_phone", "string", { width: "half" }),
+      field("evidence", "text", { note: "How we can confirm it's theirs" }),
+      field("admin_note", "text", { note: "Shown to the member with the decision" }),
+      field("created_at", "timestamp", { readonly: true, width: "half" }),
+      field("reviewed_at", "timestamp", { readonly: true, width: "half" }),
+      field("released_at", "timestamp", { readonly: true, width: "half" }),
+    ],
+  },
+  {
+    collection: "teu_owner_edits",
+    note: "Changes an approved owner asked for. Nothing goes live until an admin approves it at /admin/queue.",
+    icon: "edit_note",
+    template: "{{subject_name}} ({{status}})",
+    fields: [
+      intPk(),
+      field("status", "string", { required: true, default: "pending", width: "half", choices: choices("pending", "approved", "rejected", "superseded") }),
+      field("claim_id", "integer", { width: "half" }),
+      field("subject_kind", "string", { width: "half", choices: choices("restaurant", "event") }),
+      field("subject_id", "string", { width: "half" }),
+      field("subject_name", "string"),
+      field("user_id", "string", { width: "half" }),
+      field("owner_email", "string", { width: "half" }),
+      field("changes", "json", { note: "{ field: { from, to } }" }),
+      field("admin_note", "text"),
+      field("created_at", "timestamp", { readonly: true, width: "half" }),
+      field("reviewed_at", "timestamp", { readonly: true, width: "half" }),
+    ],
+  },
+  {
+    collection: "teu_owner_content",
+    note: "Approved owner changes, laid over the scraped record when the site reads it, so the daily refresh never overwrites them.",
+    icon: "layers",
+    template: "{{id}}",
+    fields: [
+      stringPk("id", "kind:id, e.g. restaurant:kibele-fitzrovia or event:eb-123"),
+      field("subject_kind", "string", { width: "half", choices: choices("restaurant", "event") }),
+      field("subject_id", "string", { width: "half" }),
+      field("values", "json", { note: "Field values that replace the scraped ones" }),
+      field("last_edit", "integer", { width: "half", note: "teu_owner_edits id" }),
+      updatedAt(),
+    ],
+  },
+  {
+    collection: "teu_email_outbox",
+    note: "Emails the site asks Directus to send (claim and edit notifications). The 'Turkish Events UK — send outbox email' flow mails each new row.",
+    icon: "outgoing_mail",
+    template: "{{subject}}",
+    fields: [
+      intPk(),
+      field("to", "string", { required: true }),
+      field("subject", "string", { required: true }),
+      { ...field("body", "text"), meta: { interface: "input-rich-text-html", note: "HTML body" } },
+      field("kind", "string", { width: "half" }),
+      field("created_at", "timestamp", { readonly: true, width: "half" }),
+    ],
+  },
+  {
     collection: "teu_settings",
     note: "One row of site-wide values written by the jobs.",
     icon: "settings",
@@ -408,6 +495,7 @@ async function ensureCollections() {
 }
 
 const SITE_READ = ["teu_events", "teu_restaurants", "teu_pages", "teu_settings", "teu_sponsorships", "teu_event_extras"];
+const SITE_WRITE = ["teu_app_users", "teu_ownership_claims", "teu_owner_edits", "teu_owner_content"];
 const ALL = COLLECTIONS.map((c) => c.collection);
 
 interface Account {
@@ -423,7 +511,12 @@ const ACCOUNTS: Account[] = [
     email: "site@turkish-events-uk.dev",
     icon: "public",
     tokenKey: "SITE_TOKEN",
-    perms: SITE_READ.map((collection) => ({ collection, action: "read" as const })),
+    perms: [
+      ...SITE_READ.map((collection) => ({ collection, action: "read" as const })),
+      // Member accounts and ownership: the site writes these from signed-in, server-checked actions.
+      ...SITE_WRITE.flatMap((collection) => (["create", "read", "update"] as const).map((action) => ({ collection, action }))),
+      { collection: "teu_email_outbox", action: "create" as const },
+    ],
   },
   {
     name: "Turkish Events UK Service",
