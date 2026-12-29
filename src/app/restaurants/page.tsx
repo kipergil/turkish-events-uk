@@ -65,11 +65,11 @@ export default async function RestaurantsPage() {
   return (
     <>
       <Styles sheets={["/restaurants.css", "/nav.css", ...LEAFLET_CSS]} />
-      <JsonLd data={[restaurantListJsonLd(sorted), breadcrumbJsonLd([{ name: "Venues", path: "/restaurants" }])]} />
+      <JsonLd data={[restaurantListJsonLd(sorted), breadcrumbJsonLd([{ name: "Restaurants", path: "/restaurants" }])]} />
       <a className="skip" href="#rows">Skip to the restaurants</a>
       <SiteNav active="restaurants" />
       <main className="wrap" id="content">
-        <h1>Turkish Venues in London</h1>
+        <h1>Turkish Restaurants in London</h1>
         <p className="sub">{list.length} restaurants{updated ? ` · last updated ${updated}` : ""}</p>
         {settings.restaurants_criteria ? <p className="criteria">{settings.restaurants_criteria}</p> : null}
         <div className="controls">

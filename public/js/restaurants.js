@@ -1,4 +1,4 @@
-// Venues page (/restaurants): search, area filter, sorting and the map view. The table is
+// Restaurants page (/restaurants): search, area filter, sorting and the map view. The table is
 // rendered on the server; this re-renders it as you filter.
 (() => {
 const DATA = (window.RESTAURANTS_DATA || []);

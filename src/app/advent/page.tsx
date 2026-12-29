@@ -87,7 +87,7 @@ export default async function AdventPage() {
     <div className="site-foot-in">
       <p>Restaurants come from well-known London food guides; check opening hours before you visit. Events are gathered from public event pages, so check the organiser's page before you go.</p>
       <p className="foot-links"><button type="button" className="linkish" id="resetBtn">Close all my doors</button></p>
-      <nav className="foot-nav" aria-label="Footer menu"><div><h2>Find things to do</h2><ul><li><a href="/">All events</a></li><li><a href="/explore">See on Map</a></li><li><a href="/restaurants">Venues</a></li></ul></div><div><h2>This site</h2><ul><li><a href="/about">About and how to use it</a></li><li><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></li><li><a href="https://www.instagram.com/turkish.events.uk/" target="_blank" rel="noopener">Instagram @turkish.events.uk</a></li></ul></div></nav>
+      <nav className="foot-nav" aria-label="Footer menu"><div><h2>Find things to do</h2><ul><li><a href="/">All events</a></li><li><a href="/explore">See on Map</a></li><li><a href="/restaurants">Restaurants</a></li></ul></div><div><h2>This site</h2><ul><li><a href="/about">About and how to use it</a></li><li><a href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Support on Ko-fi</a></li><li><a href="https://www.instagram.com/turkish.events.uk/" target="_blank" rel="noopener">Instagram @turkish.events.uk</a></li></ul></div></nav>
       <p className="site-foot-base"><img className="site-foot-logo" src="/favicon.svg" alt="" width="28" height="28" /><span><strong>Turkish Events UK</strong> · Turkish events and food in London, refreshed every morning.</span></p>
     </div>
   </footer>

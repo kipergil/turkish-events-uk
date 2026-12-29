@@ -87,7 +87,7 @@ export function SiteNav({ active, lang = "en" }: { active: NavKey; lang?: Lang }
         <ul className="site-links">
           <li><a href={lang === "tr" ? "/tr" : "/"} {...cur(active === "events")}>{t.events}</a></li>
           <li><a href="/explore" {...cur(active === "explore")}>{t.map}</a></li>
-          <li><a href="/restaurants" {...cur(active === "restaurants")}>{t.venues}</a></li>
+          <li><a href="/restaurants" {...cur(active === "restaurants")}>{t.restaurants}</a></li>
           <li><a href="/about" {...cur(active === "about")}>{t.about}</a></li>
         </ul>
         <a className="site-kofi" href={KOFI_URL} target="_blank" rel="noopener">
@@ -116,7 +116,7 @@ export function TabBar({ active, lang = "en" }: { active: NavKey | "weekend"; la
     { key: "events", href: tr ? "/tr" : "/", label: t.events, d: "M4 6h16M4 12h16M4 18h10" },
     { key: "weekend", href: tr ? "/tr/ne-zaman/bu-hafta-sonu" : "/whats-on/this-weekend", label: t.weekend, d: "M4 7.5h16v12H4zM4 11h16M8.5 4.5v4M15.5 4.5v4" },
     { key: "explore", href: "/explore", label: t.mapShort, d: "M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Zm0 0v14m6-12v14" },
-    { key: "restaurants", href: "/restaurants", label: t.venues, d: "M7 3v8m-2.5-8v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9" },
+    { key: "restaurants", href: "/restaurants", label: t.restaurants, d: "M7 3v8m-2.5-8v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9" },
   ];
   return (
     <nav className="tabbar" aria-label={t.quickMenu}>
@@ -140,7 +140,7 @@ export function SiteFooter({ active, children, lang = "en" }: { active: NavKey; 
             <ul>
               <li><a href={tr ? "/tr" : "/"} {...cur(active === "events")}>{tr ? "Tüm etkinlikler" : "All events"}</a></li>
               <li><a href="/explore" {...cur(active === "explore")}>{tr ? "Haritada gör" : "See on Map"}</a></li>
-              <li><a href="/restaurants" {...cur(active === "restaurants")}>{tr ? "Restoranlar ve mekanlar" : "Venues"}</a></li>
+              <li><a href="/restaurants" {...cur(active === "restaurants")}>{tr ? "Restoranlar" : "Restaurants"}</a></li>
             </ul>
           </div>
           <div>
