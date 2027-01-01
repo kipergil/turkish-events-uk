@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
+const googleCodes = (process.env.GOOGLE_SITE_VERIFICATION ?? "").split(",").map((c) => c.trim()).filter(Boolean);
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME}: the Daily Feed`, template: `%s: ${SITE_NAME}` },
@@ -11,7 +13,8 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_GB", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
+  // Comma-separated: one code per Search Console property (keep old ones so they stay verified).
+  ...(googleCodes.length ? { verification: { google: googleCodes } } : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#2348B8", width: "device-width", initialScale: 1 };
