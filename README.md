@@ -54,7 +54,7 @@ The daily feed of Turkish events across the UK, currently covering London, refre
 | Vercel | `ADMIN_EMAILS` | Comma-separated emails allowed to use `/admin/queue` |
 | Vercel | `ADMIN_NOTIFICATION_EMAIL` | Where new claims and changes are emailed |
 | Vercel (optional) | `CLERK_WEBHOOK_SIGNING_SECRET` | Turns on `/api/webhooks/clerk` (members are also synced every time they sign in) |
-| Vercel (optional) | `GOOGLE_SITE_VERIFICATION` | Google Search Console verification code |
+| Vercel (optional) | `GOOGLE_SITE_VERIFICATION` | Google Search Console verification codes, comma-separated (one per property) |
 | GitHub Actions secret | `DIRECTUS_TOKEN` | "Turkish Events UK Service" token (read/write on `teu_*`), for the daily and Instagram workflows |
 
 ## Owners and organisers
